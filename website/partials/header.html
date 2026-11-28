@@ -1,0 +1,45 @@
+<a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header" data-header>
+      <div class="site-header__inner container">
+        <a class="brand" href="/" aria-label="Underune home">
+          <img class="brand__logo" src="/images/logo.svg" alt="" width="34" height="34" />
+          <span class="brand__name">Underune</span>
+        </a>
+        <nav class="site-nav" aria-label="Main">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="/features/" data-nav="/features/">Features</a></li>
+            <li><a class="site-nav__link" href="/preview/" data-nav="/preview/">Preview</a></li>
+            <li><a class="site-nav__link" href="/guide/" data-nav="/guide/">Guide</a></li>
+            <li><a class="site-nav__link" href="/changelog/" data-nav="/changelog/">Changelog</a></li>
+            <li><a class="site-nav__link" href="/faq/" data-nav="/faq/">FAQ</a></li>
+            <li><a class="site-nav__link" href="/about/" data-nav="/about/">About</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <a class="btn btn--primary btn--sm" href="/download/" data-nav="/download/">
+            <i data-icon="download" data-size="16"></i><span>Download</span><span class="btn__tag">v%%VERSION%%</span>
+          </a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-toggle>
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav aria-label="Mobile">
+          <ul>
+            <li><a href="/" data-nav="/">Home</a></li>
+            <li><a href="/features/" data-nav="/features/">Features</a></li>
+            <li><a href="/preview/" data-nav="/preview/">Preview</a></li>
+            <li><a href="/download/" data-nav="/download/">Download</a></li>
+            <li><a href="/guide/" data-nav="/guide/">Installation guide</a></li>
+            <li><a href="/changelog/" data-nav="/changelog/">Changelog</a></li>
+            <li><a href="/faq/" data-nav="/faq/">FAQ</a></li>
+            <li><a href="/about/" data-nav="/about/">About</a></li>
+          </ul>
+        </nav>
+        <a class="btn btn--primary btn--block" href="%%DOWNLOAD_URL%%" data-download-link>
+          <i data-icon="download" data-size="18"></i><span>Download for Windows</span>
+        </a>
+        <p class="mobile-menu__meta">Version %%VERSION%% · Windows 10/11 (64-bit) · %%SIZE_MB%% MB</p>
+      </div>
+    </header>

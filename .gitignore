@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Build output
+out/
+release/
+dist/
+.vite/
+
+# Test output
+test-results/
+playwright-report/
+coverage/
+
+# Local data, logs and secrets
+*.db
+*.db-shm
+*.db-wal
+*.log
+.env
+.env.*
+.netlify/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.obsidian/workspace*.json

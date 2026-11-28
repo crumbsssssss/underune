@@ -1,0 +1,273 @@
+/**
+ * Small reusable building blocks used by every page.
+ */
+import { useEffect, useRef, useState, type ReactNode, type ButtonHTMLAttributes } from 'react';
+import { createPortal } from 'react-dom';
+import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
+import type { InstallStatus } from '@shared/types';
+import type { ThemeId } from '@shared/settings';
+import { useApp } from '../store';
+import logoUrl from '../assets/logo.svg';
+import logoBlossomUrl from '../assets/logo-blossom.svg';
+import logoCrimsonUrl from '../assets/logo-crimson.svg';
+
+// ---------------------------------------------------------------- Logo
+
+/** Each theme shows the logo in its own colours (purple is the default and the app icon). */
+const LOGOS: Record<ThemeId, string> = {
+  purple: logoUrl,
+  blossom: logoBlossomUrl,
+  dark: logoBlossomUrl,
+  white: logoBlossomUrl,
+  crimson: logoCrimsonUrl
+};
+
+/**
+ * Original Underune mark: a faceted rune-stone gem with a carved "U". The
+ * artwork lives in assets/logo*.svg so the app icon (scripts/make-icons.cjs)
+ * and the UI always use the exact same design.
+ */
+export function Logo({ size = 34, glow = false }: { size?: number; glow?: boolean }) {
+  const theme = useApp((s) => s.settings?.appearance.theme) ?? 'purple';
+  return (
+    <img
+      src={LOGOS[theme] ?? logoUrl}
+      width={size}
+      height={size}
+      alt=""
+      aria-hidden="true"
+      draggable={false}
+      style={{ flexShrink: 0, filter: glow ? 'drop-shadow(0 6px 18px rgba(var(--rgb-primary), 0.5))' : 'drop-shadow(0 3px 8px rgba(var(--rgb-deep), 0.35))' }}
+    />
+  );
+}
+
+// ---------------------------------------------------------------- Button
+
+type BtnProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: 'primary' | 'white' | 'ghost' | 'danger' | 'default';
+  size?: 'sm' | 'lg' | 'md';
+  icon?: ReactNode;
+  busy?: boolean;
+  iconOnly?: boolean;
+};
+
+export function Button({ variant = 'default', size = 'md', icon, busy, iconOnly, children, className = '', disabled, ...rest }: BtnProps) {
+  const cls = ['btn', variant !== 'default' ? variant : '', size !== 'md' ? size : '', iconOnly ? 'icon' : '', className].filter(Boolean).join(' ');
+  return (
+    <button className={cls} disabled={disabled || busy} {...rest}>
+      {busy ? <span className="spinner" /> : icon}
+      {children}
+    </button>
+  );
+}
+
+// ---------------------------------------------------------------- Badges
+
+export function Badge({ tone = 'neutral', children, icon }: { tone?: 'ok' | 'warn' | 'bad' | 'info' | 'accent' | 'neutral' | 'solid'; children: ReactNode; icon?: ReactNode }) {
+  return (
+    <span className={`badge ${tone}`}>
+      {icon}
+      {children}
+    </span>
+  );
+}
+
+const STATUS_TEXT: Record<InstallStatus, { text: string; tone: 'ok' | 'warn' | 'bad' | 'info' | 'neutral' }> = {
+  installed: { text: 'Installed', tone: 'ok' },
+  'not-installed': { text: 'Not installed', tone: 'neutral' },
+  scanning: { text: 'Scanning…', tone: 'info' },
+  'needs-verification': { text: 'Verification required', tone: 'warn' },
+  'invalid-path': { text: 'Invalid location', tone: 'bad' },
+  'files-missing': { text: 'Game files missing', tone: 'bad' }
+};
+
+export function StatusBadge({ status }: { status: InstallStatus }) {
+  const s = STATUS_TEXT[status];
+  return (
+    <Badge tone={s.tone} icon={status === 'scanning' ? <span className="spinner" style={{ width: 11, height: 11 }} /> : undefined}>
+      {s.text}
+    </Badge>
+  );
+}
+
+// ---------------------------------------------------------------- feedback
+
+export function Spinner({ size = 18 }: { size?: number }) {
+  return <span className="spinner" style={{ width: size, height: size }} />;
+}
+
+export function Progress({ value, active = false, large = false }: { value: number | null; active?: boolean; large?: boolean }) {
+  const indeterminate = value === null;
+  return (
+    <div className={`progress ${active ? 'active' : ''} ${indeterminate ? 'indeterminate' : ''} ${large ? 'lg' : ''}`}>
+      <span style={{ width: `${Math.round((value ?? 0) * 100)}%` }} />
+    </div>
+  );
+}
+
+export function EmptyState({ icon, title, children, action }: { icon: ReactNode; title: string; children?: ReactNode; action?: ReactNode }) {
+  return (
+    <div className="empty">
+      <div className="empty-icon">{icon}</div>
+      <h3>{title}</h3>
+      {children && <p>{children}</p>}
+      {action && <div style={{ marginTop: 6 }}>{action}</div>}
+    </div>
+  );
+}
+
+export function Notice({ tone = 'info', title, children }: { tone?: 'info' | 'warn' | 'bad' | 'ok'; title?: string; children: ReactNode }) {
+  const Icon = tone === 'warn' ? TriangleAlert : tone === 'bad' ? CircleAlert : tone === 'ok' ? CircleCheck : Info;
+  return (
+    <div className={`notice ${tone}`}>
+      <Icon size={18} />
+      <div>
+        {title && <div className="notice-title">{title}</div>}
+        <div className="muted" style={{ color: 'var(--c-text-2)' }}>
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- inputs
+
+export function Toggle({ on, onChange, disabled, label }: { on: boolean; onChange: (v: boolean) => void; disabled?: boolean; label?: string }) {
+  return <button type="button" role="switch" aria-checked={on} aria-label={label} className={`toggle ${on ? 'on' : ''}`} disabled={disabled} onClick={() => onChange(!on)} />;
+}
+
+export function Segmented<T extends string>({ value, options, onChange }: { value: T; options: { value: T; label: ReactNode; icon?: ReactNode }[]; onChange: (v: T) => void }) {
+  return (
+    <div className="segmented" role="tablist">
+      {options.map((o) => (
+        <button key={o.value} role="tab" aria-selected={o.value === value} className={o.value === value ? 'active' : ''} onClick={() => onChange(o.value)}>
+          {o.icon}
+          {o.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Field({ label, help, children }: { label: string; help?: ReactNode; children: ReactNode }) {
+  return (
+    <div className="field">
+      <label>{label}</label>
+      {children}
+      {help && <div className="help">{help}</div>}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------- overlays
+
+export function Modal({ title, subtitle, icon, onClose, children, footer, wide }: { title: string; subtitle?: string; icon?: ReactNode; onClose: () => void; children: ReactNode; footer?: ReactNode; wide?: boolean }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [onClose]);
+  // Rendered into <body> through a portal: a parent with `transform` (e.g. a
+  // hovered card) would otherwise trap the fixed-position overlay inside it.
+  return createPortal(
+    <div className="modal-backdrop" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+      <div className={`modal ${wide ? 'wide' : ''}`} role="dialog" aria-modal="true" aria-label={title}>
+        <div className="modal-head">
+          {icon && <div className="card-head" style={{ margin: 0 }}><div className="icon-tile">{icon}</div></div>}
+          <div className="grow">
+            <h2>{title}</h2>
+            {subtitle && <p className="muted" style={{ marginTop: 4 }}>{subtitle}</p>}
+          </div>
+          <Button variant="ghost" iconOnly size="sm" onClick={onClose} aria-label="Close" icon={<X size={16} />} />
+        </div>
+        {children}
+        {footer && <div className="modal-foot">{footer}</div>}
+      </div>
+    </div>,
+    document.body
+  );
+}
+
+export interface MenuItem {
+  label: string;
+  icon?: ReactNode;
+  onClick?: () => void;
+  danger?: boolean;
+  disabled?: boolean;
+  divider?: boolean;
+}
+
+export function Menu({ trigger, items }: { trigger: (open: () => void) => ReactNode; items: MenuItem[] }) {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => {
+      if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
+    };
+    window.addEventListener('mousedown', close);
+    return () => window.removeEventListener('mousedown', close);
+  }, [open]);
+  return (
+    <div className="menu-anchor" ref={ref}>
+      {trigger(() => setOpen((o) => !o))}
+      {open && (
+        <div className="menu" role="menu">
+          {items.map((it, i) =>
+            it.divider ? (
+              <hr key={i} />
+            ) : (
+              <button
+                key={i}
+                role="menuitem"
+                className={it.danger ? 'danger' : ''}
+                disabled={it.disabled}
+                onClick={() => {
+                  setOpen(false);
+                  it.onClick?.();
+                }}
+              >
+                {it.icon}
+                {it.label}
+              </button>
+            )
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Confirm({ title, message, confirmLabel, danger, onConfirm, onClose }: { title: string; message: ReactNode; confirmLabel: string; danger?: boolean; onConfirm: () => Promise<unknown> | void; onClose: () => void }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <Modal
+      title={title}
+      onClose={onClose}
+      footer={
+        <>
+          <Button onClick={onClose}>Cancel</Button>
+          <Button
+            variant={danger ? 'danger' : 'primary'}
+            busy={busy}
+            onClick={async () => {
+              setBusy(true);
+              try {
+                await onConfirm();
+              } finally {
+                setBusy(false);
+                onClose();
+              }
+            }}
+          >
+            {confirmLabel}
+          </Button>
+        </>
+      }
+    >
+      <div className="muted" style={{ color: 'var(--c-text-2)' }}>{message}</div>
+    </Modal>
+  );
+}

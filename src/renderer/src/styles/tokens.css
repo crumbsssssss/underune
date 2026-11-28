@@ -1,0 +1,284 @@
+/* ==========================================================================
+   Underune design tokens
+   Themes only override tokens, so every component follows the selected theme:
+     purple (default)   the original purple-and-white look
+     blossom            Cherry Blossom: blush-white surfaces, pastel pink gradients
+     dark               Night Blossom: deep rose-black with pink accents
+     white              Pure White: white surfaces with pink accents
+     crimson            Crimson: black surfaces, red accents, white text
+   --rgb-* tokens hold "r, g, b" triplets so components can write
+   rgba(var(--rgb-primary), 0.3) and still follow the theme.
+   ========================================================================== */
+
+:root {
+  /* brand */
+  --c-primary: #8b5cf6; /* the user-selectable accent (Settings → Appearance) */
+  --c-primary-dark: #5b21b6;
+  --c-primary-light: #c4b5fd;
+  --c-accent-fg: #c4b5fd; /* icons, links and small accents, readable on the surface */
+  --c-white: #ffffff;
+  --rgb-primary: 139, 92, 246;
+  --rgb-deep: 91, 33, 182;
+  --rgb-light: 196, 181, 253;
+  --rgb-muted: 168, 157, 187;
+  --rgb-scrim: 16, 13, 25; /* shade over game artwork */
+  --rgb-on-art: 221, 213, 240; /* soft text on game artwork */
+
+  /* surfaces */
+  --c-bg: #100d19;
+  --c-bg-2: #191426;
+  --c-card: #211a32;
+  --c-card-2: #2a2140;
+  --c-card-hover: #2c2344;
+  --c-elevated: #1c1630;
+  --c-text: #f7f4ff;
+  --c-text-2: #ddd5f0;
+  --c-muted: #a89dbb;
+  --c-faint: #6f6488;
+  --c-border: rgba(196, 181, 253, 0.1);
+  --c-border-strong: rgba(196, 181, 253, 0.22);
+  --c-overlay: rgba(10, 7, 18, 0.72);
+
+  /* fills for buttons, fields and quiet panels */
+  --c-fill: rgba(42, 33, 64, 0.7);
+  --c-field: rgba(16, 13, 25, 0.55);
+  --c-fill-quiet: rgba(33, 26, 50, 0.55);
+  --c-fill-hover: rgba(139, 92, 246, 0.1);
+
+  /* status */
+  --c-success: #34d399;
+  --c-warning: #fbbf24;
+  --c-danger: #f87171;
+  --c-info: #7dd3fc;
+
+  /* gradients */
+  --grad-brand: linear-gradient(135deg, #5b21b6 0%, #8b5cf6 48%, #c4b5fd 100%);
+  --grad-button: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 55%, #a78bfa 100%);
+  --grad-button-hover: linear-gradient(135deg, #7c3aed 0%, #9b6bff 55%, #c4b5fd 100%);
+  --grad-text: linear-gradient(95deg, #a78bfa 0%, #c4b5fd 40%, #ffffff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(139, 92, 246, 0.24), rgba(196, 181, 253, 0.06));
+  --grad-card: linear-gradient(160deg, rgba(42, 33, 64, 0.95) 0%, rgba(33, 26, 50, 0.95) 100%);
+  --grad-footer: linear-gradient(90deg, #5b21b6 0%, #8b5cf6 30%, #c4b5fd 66%, #ffffff 100%);
+  --grad-banner: radial-gradient(600px 260px at 90% 0%, rgba(196, 181, 253, 0.22), transparent 70%),
+    linear-gradient(120deg, rgba(91, 33, 182, 0.55) 0%, rgba(139, 92, 246, 0.22) 55%, rgba(255, 255, 255, 0.04) 100%);
+  --grad-sidebar: linear-gradient(180deg, rgba(25, 20, 38, 0.92), rgba(16, 13, 25, 0.96));
+  --grad-skeleton: linear-gradient(90deg, rgba(42, 33, 64, 0.6) 0, rgba(60, 48, 92, 0.75) 40%, rgba(42, 33, 64, 0.6) 80%);
+  --grad-thumb: radial-gradient(circle at 30% 20%, rgba(196, 181, 253, 0.35), transparent 50%), linear-gradient(135deg, #2e1065, #5b21b6);
+  --art-1: #2e1065; /* generated artwork when Steam has none */
+  --art-2: #5b21b6;
+  --art-3: #8b5cf6;
+  --glow-1: rgba(139, 92, 246, 0.16);
+  --glow-2: rgba(91, 33, 182, 0.14);
+  --c-footer-text: #1a0b3a;
+  --c-footer-icon: #3b0f8a;
+
+  /* shape & depth */
+  --radius-xs: 8px;
+  --radius-s: 10px;
+  --radius-m: 14px;
+  --radius-l: 20px;
+  --radius-xl: 28px;
+  --shadow-card: 0 12px 32px rgba(4, 2, 10, 0.42);
+  --shadow-pop: 0 24px 60px rgba(4, 2, 10, 0.6);
+  --shadow-glow: 0 10px 34px rgba(139, 92, 246, 0.38);
+
+  /* type */
+  --font-body: 'Inter Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Outfit Variable', 'Inter Variable', 'Segoe UI', sans-serif;
+  --font-mono: 'Cascadia Code', Consolas, monospace;
+
+  /* layout */
+  --sidebar-w: 258px;
+  --sidebar-w-collapsed: 82px;
+  --titlebar-h: 64px;
+  --footer-h: 28px;
+  --gutter: 32px;
+
+  /* motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 120ms;
+  --t-med: 220ms;
+
+  color-scheme: dark;
+}
+
+/* Pink family (Cherry Blossom, Night Blossom, Pure White): shared brand tokens */
+:root[data-theme='blossom'],
+:root[data-theme='dark'],
+:root[data-theme='white'] {
+  --c-primary: #ec4899;
+  --c-primary-dark: #be185d;
+  --c-primary-light: #f9a8d4;
+  --rgb-primary: 236, 72, 153;
+  --rgb-deep: 190, 24, 93;
+  --rgb-light: 249, 168, 212;
+  --rgb-muted: 193, 155, 173;
+  --rgb-scrim: 36, 12, 26;
+  --rgb-on-art: 255, 236, 244;
+  --grad-button: linear-gradient(135deg, #f472b6 0%, #ec4899 52%, #db2777 100%);
+  --grad-button-hover: linear-gradient(135deg, #f78cc4 0%, #f05aa5 52%, #e0357f 100%);
+  --grad-footer: linear-gradient(90deg, #ec4899 0%, #f472b6 30%, #fbcfe8 66%, #ffffff 100%);
+  --art-1: #500724;
+  --art-2: #be185d;
+  --art-3: #f472b6;
+  --glow-1: rgba(244, 114, 182, 0.18);
+  --glow-2: rgba(249, 168, 212, 0.22);
+  --c-footer-text: #4a0d27;
+  --c-footer-icon: #be185d;
+  --shadow-glow: 0 10px 30px rgba(236, 72, 153, 0.32);
+}
+
+/* Light themes (Cherry Blossom, Pure White) */
+:root[data-theme='blossom'],
+:root[data-theme='white'] {
+  --c-accent-fg: #db2777;
+  --c-bg: #fff6f9;
+  --c-bg-2: #ffffff;
+  --c-card: #ffffff;
+  --c-card-2: #fff0f5;
+  --c-card-hover: #ffe8f1;
+  --c-elevated: #ffffff;
+  --c-text: #3d2330;
+  --c-text-2: #5c3a4a;
+  --c-muted: #8a6575;
+  --c-faint: #b8949f;
+  --c-border: rgba(219, 39, 119, 0.12);
+  --c-border-strong: rgba(219, 39, 119, 0.24);
+  --c-overlay: rgba(74, 20, 46, 0.32);
+  --c-fill: #ffffff;
+  --c-field: #ffffff;
+  --c-fill-quiet: #fff7fa;
+  --c-fill-hover: rgba(236, 72, 153, 0.08);
+  --c-success: #059669;
+  --c-warning: #d97706;
+  --c-danger: #e11d48;
+  --c-info: #0284c7;
+  --grad-brand: linear-gradient(135deg, #db2777 0%, #ec4899 45%, #f9a8d4 100%);
+  --grad-text: linear-gradient(95deg, #be185d 0%, #ec4899 55%, #f472b6 100%);
+  --grad-soft: linear-gradient(135deg, rgba(249, 168, 212, 0.38), rgba(255, 240, 246, 0.7));
+  --grad-card: linear-gradient(160deg, #ffffff 0%, #fff8fb 100%);
+  --grad-banner: radial-gradient(600px 260px at 88% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+    linear-gradient(120deg, #f9a8d4 0%, #fbcfe8 45%, #fff1f7 100%);
+  --grad-sidebar: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(255, 240, 246, 0.94));
+  --grad-skeleton: linear-gradient(90deg, #fdeef4 0, #fbdce9 40%, #fdeef4 80%);
+  --grad-thumb: radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.75), transparent 50%), linear-gradient(135deg, #fce7f3, #f9a8d4);
+  --shadow-card: 0 10px 30px rgba(190, 24, 93, 0.08);
+  --shadow-pop: 0 24px 60px rgba(131, 24, 67, 0.18);
+  color-scheme: light;
+}
+
+/* Night Blossom */
+:root[data-theme='dark'] {
+  --c-accent-fg: #f9a8d4;
+  --c-bg: #130d11;
+  --c-bg-2: #1b1318;
+  --c-card: #221820;
+  --c-card-2: #2b1f29;
+  --c-card-hover: #30232e;
+  --c-elevated: #1e151b;
+  --c-text: #fff4f8;
+  --c-text-2: #f3d9e5;
+  --c-muted: #c19bad;
+  --c-faint: #826273;
+  --c-border: rgba(249, 168, 212, 0.1);
+  --c-border-strong: rgba(249, 168, 212, 0.22);
+  --c-overlay: rgba(12, 5, 9, 0.72);
+  --c-fill: rgba(43, 31, 41, 0.7);
+  --c-field: rgba(19, 13, 17, 0.55);
+  --c-fill-quiet: rgba(34, 24, 32, 0.55);
+  --c-fill-hover: rgba(236, 72, 153, 0.1);
+  --c-danger: #fb7185;
+  --grad-brand: linear-gradient(135deg, #be185d 0%, #ec4899 48%, #f9a8d4 100%);
+  --grad-text: linear-gradient(95deg, #f472b6 0%, #f9a8d4 45%, #ffffff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(236, 72, 153, 0.24), rgba(249, 168, 212, 0.06));
+  --grad-card: linear-gradient(160deg, rgba(43, 31, 41, 0.95) 0%, rgba(34, 24, 32, 0.95) 100%);
+  --grad-banner: radial-gradient(600px 260px at 90% 0%, rgba(249, 168, 212, 0.2), transparent 70%),
+    linear-gradient(120deg, rgba(157, 23, 77, 0.6) 0%, rgba(236, 72, 153, 0.22) 55%, rgba(255, 255, 255, 0.04) 100%);
+  --grad-sidebar: linear-gradient(180deg, rgba(30, 21, 27, 0.92), rgba(19, 13, 17, 0.96));
+  --grad-skeleton: linear-gradient(90deg, rgba(43, 31, 41, 0.6) 0, rgba(66, 46, 60, 0.75) 40%, rgba(43, 31, 41, 0.6) 80%);
+  --grad-thumb: radial-gradient(circle at 30% 20%, rgba(249, 168, 212, 0.35), transparent 50%), linear-gradient(135deg, #500724, #9d174d);
+  --shadow-card: 0 12px 32px rgba(8, 2, 6, 0.42);
+  --shadow-pop: 0 24px 60px rgba(8, 2, 6, 0.6);
+  --shadow-glow: 0 10px 34px rgba(236, 72, 153, 0.36);
+}
+
+/* Pure White: whiter surfaces than Cherry Blossom */
+:root[data-theme='white'] {
+  --c-bg: #fbfafb;
+  --c-card-2: #fbf6f8;
+  --c-card-hover: #fdf0f5;
+  --c-text: #2a2227;
+  --c-text-2: #4a3f46;
+  --c-muted: #7c6e76;
+  --c-faint: #ab9da6;
+  --c-border: rgba(42, 34, 39, 0.08);
+  --c-border-strong: rgba(42, 34, 39, 0.16);
+  --c-fill-quiet: #fcf9fa;
+  --grad-card: #ffffff;
+  --grad-banner: linear-gradient(120deg, #fde4ef 0%, #fff6fa 45%, #ffffff 100%);
+  --grad-sidebar: #ffffff;
+  --grad-skeleton: linear-gradient(90deg, #f7f2f4 0, #efe4e9 40%, #f7f2f4 80%);
+  --shadow-card: 0 8px 26px rgba(42, 34, 39, 0.06);
+  --shadow-pop: 0 24px 60px rgba(42, 34, 39, 0.16);
+}
+
+/* Crimson: black, red and white */
+:root[data-theme='crimson'] {
+  --c-primary: #dc2626;
+  --c-primary-dark: #991b1b;
+  --c-primary-light: #fca5a5;
+  --c-accent-fg: #f87171;
+  --rgb-primary: 220, 38, 38;
+  --rgb-deep: 127, 29, 29;
+  --rgb-light: 252, 165, 165;
+  --rgb-muted: 163, 163, 163;
+  --rgb-scrim: 10, 8, 8;
+  --rgb-on-art: 245, 235, 235;
+  --c-bg: #0a0a0a;
+  --c-bg-2: #121212;
+  --c-card: #171717;
+  --c-card-2: #1f1f1f;
+  --c-card-hover: #252525;
+  --c-elevated: #141414;
+  --c-text: #ffffff;
+  --c-text-2: #e7e5e5;
+  --c-muted: #a3a3a3;
+  --c-faint: #6b6b6b;
+  --c-border: rgba(255, 255, 255, 0.08);
+  --c-border-strong: rgba(255, 255, 255, 0.16);
+  --c-overlay: rgba(0, 0, 0, 0.75);
+  --c-fill: rgba(32, 32, 32, 0.8);
+  --c-field: rgba(0, 0, 0, 0.45);
+  --c-fill-quiet: rgba(255, 255, 255, 0.03);
+  --c-fill-hover: rgba(220, 38, 38, 0.12);
+  --c-danger: #fb923c;
+  --grad-brand: linear-gradient(135deg, #7f1d1d 0%, #dc2626 50%, #f87171 100%);
+  --grad-button: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);
+  --grad-button-hover: linear-gradient(135deg, #dc2626 0%, #ef4444 55%, #f87171 100%);
+  --grad-text: linear-gradient(95deg, #ef4444 0%, #fca5a5 45%, #ffffff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(255, 255, 255, 0.03));
+  --grad-card: linear-gradient(160deg, #1a1a1a 0%, #141414 100%);
+  --grad-footer: linear-gradient(90deg, #991b1b 0%, #dc2626 30%, #fca5a5 66%, #ffffff 100%);
+  --grad-banner: radial-gradient(600px 260px at 90% 0%, rgba(239, 68, 68, 0.22), transparent 70%),
+    linear-gradient(120deg, rgba(127, 29, 29, 0.75) 0%, rgba(220, 38, 38, 0.22) 55%, rgba(255, 255, 255, 0.03) 100%);
+  --grad-sidebar: linear-gradient(180deg, #111111, #0a0a0a);
+  --grad-skeleton: linear-gradient(90deg, #1a1a1a 0, #262626 40%, #1a1a1a 80%);
+  --grad-thumb: radial-gradient(circle at 30% 20%, rgba(252, 165, 165, 0.3), transparent 50%), linear-gradient(135deg, #1a0505, #7f1d1d);
+  --art-1: #1a0505;
+  --art-2: #7f1d1d;
+  --art-3: #dc2626;
+  --glow-1: rgba(220, 38, 38, 0.14);
+  --glow-2: rgba(127, 29, 29, 0.16);
+  --c-footer-text: #2a0505;
+  --c-footer-icon: #7f1d1d;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 24px 60px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 10px 34px rgba(220, 38, 38, 0.35);
+}
+
+:root[data-animations='off'] *,
+:root[data-animations='off'] *::before,
+:root[data-animations='off'] *::after {
+  transition: none !important;
+  animation: none !important;
+}

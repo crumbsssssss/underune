@@ -1,0 +1,85 @@
+# Netlify configuration for the Underune website.
+# Docs: https://docs.netlify.com/configure-builds/file-based-configuration/
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Set UNDERUNE_DOWNLOAD_URL in Netlify (Site configuration -> Environment variables)
+  # to the public URL of Underune-Setup-<version>.exe, e.g. a GitHub Release asset.
+  # SITE_URL is optional; Netlify's own URL variable is used when it is not set.
+
+# ---------------------------------------------------------------- redirects
+# The site is multi-page static HTML (no client-side router), so every page is a
+# real file and refreshing any URL works. These are only friendly aliases.
+[[redirects]]
+  from = "/downloads"
+  to = "/download/"
+  status = 301
+
+[[redirects]]
+  from = "/downloads/"
+  to = "/download/"
+  status = 301
+  force = false
+
+[[redirects]]
+  from = "/install"
+  to = "/guide/"
+  status = 301
+
+[[redirects]]
+  from = "/installation"
+  to = "/guide/"
+  status = 301
+
+[[redirects]]
+  from = "/setup"
+  to = "/guide/"
+  status = 301
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/release-notes"
+  to = "/changelog/"
+  status = 301
+
+# Unknown paths fall through to Netlify's default handling, which serves /404.html with status 404.
+
+# ---------------------------------------------------------------- headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+
+# Vite fingerprints everything in /assets, so it can be cached forever.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/screenshots/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*.exe"
+  [headers.values]
+    Content-Type = "application/vnd.microsoft.portable-executable"
+    Content-Disposition = "attachment"

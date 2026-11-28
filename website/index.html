@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>Underune - Launcher &amp; Mod Manager for Undertale and Deltarune</title>
+    <meta name="description" content="Underune finds Undertale and Deltarune in your Steam libraries, launches any Deltarune chapter directly, and installs mods into separate instances without touching your original game. For Windows 10/11." />
+    <meta property="og:title" content="Underune - Launcher & Mod Manager for Undertale and Deltarune" />
+    <meta property="og:description" content="Steam detection, direct Deltarune chapter launch, isolated instances, one-click mods and modpacks. For Windows 10/11." />
+    <!-- @include head -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Underune",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Windows 10, Windows 11 (64-bit)",
+        "softwareVersion": "%%VERSION%%",
+        "datePublished": "%%RELEASE_DATE%%",
+        "fileSize": "%%SIZE_MB%% MB",
+        "description": "Launcher, mod manager, modpack installer and community hub for Undertale and Deltarune.",
+        "author": [{ "@type": "Person", "name": "Crumbs" }, { "@type": "Person", "name": "21kid" }],
+        "url": "%%SITE_URL%%/"
+      }
+    </script>
+  </head>
+  <body data-page="home">
+    <!-- @include header -->
+    <main id="main">
+      <!-- ============================================================ HERO -->
+      <section class="hero">
+        <div class="container hero__inner">
+          <a class="hero__badge" href="/changelog/" data-reveal>
+            <span class="pill pill--purple">New</span>
+            <span>Underune %%VERSION%% is here &mdash; read the release notes</span>
+            <i data-icon="arrowRight" data-size="15"></i>
+          </a>
+          <h1 class="hero__title" data-reveal style="--delay:.05s">
+            Every chapter. Every mod.<br /><span class="grad-text">One launcher.</span>
+          </h1>
+          <p class="hero__lead" data-reveal style="--delay:.12s">
+            Underune finds <strong class="ut-text">Undertale</strong> and <strong class="dr-text">Deltarune</strong> in your Steam libraries,
+            starts any Deltarune chapter directly and installs mods into separate instances &mdash; so your original game is never touched.
+          </p>
+          <div class="hero__cta" data-reveal style="--delay:.2s">
+            <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link>
+              <i data-icon="download" data-size="20"></i>
+              <span class="btn__stack"><span>Download for Windows</span><span class="btn__sub">v%%VERSION%% · %%SIZE_MB%% MB</span></span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="/preview/">
+              <i data-icon="monitorPlay" data-size="20"></i><span>Try the live preview</span>
+            </a>
+          </div>
+          <ul class="hero__meta" data-reveal style="--delay:.28s">
+            <li><i data-icon="monitor" data-size="15"></i> Windows 10/11 (64-bit)</li>
+            <li><i data-icon="gamepad" data-size="15"></i> Works with your own Steam copies</li>
+            <li><i data-icon="shield" data-size="15"></i> No game files included</li>
+          </ul>
+        </div>
+
+        <div class="hero__stage container container--wide" data-reveal="fade" style="--delay:.3s">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <div class="tilt" data-tilt>
+            <div data-launcher="hero"></div>
+          </div>
+          <noscript><img src="/screenshots/instances.webp" alt="Underune Instances page" width="1480" height="920" /></noscript>
+          <p class="hero__hint"><i data-icon="mouse" data-size="15"></i> This is a live recreation of the app &mdash; click around: launch a game, pick a chapter, switch themes.</p>
+        </div>
+      </section>
+
+      <!-- ============================================================ PROOF STRIP -->
+      <section class="proof" aria-label="Underune at a glance">
+        <div class="container">
+          <dl class="proof__grid" data-stagger>
+            <div data-reveal><dt>3</dt><dd>Steam apps recognised: Undertale, Deltarune and the Deltarune Demo</dd></div>
+            <div data-reveal><dt>0</dt><dd>files ever written to your Steam installation</dd></div>
+            <div data-reveal><dt>4</dt><dd>mod sources: GameBanana, Game Jolt, community and local files</dd></div>
+            <div data-reveal><dt>117</dt><dd>automated unit &amp; integration tests passing in v%%VERSION%%</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- ============================================================ HOW IT WORKS -->
+      <section class="section" id="how-it-works">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="eyebrow">What it does</p>
+            <h2 class="section-title">From double-click to <span class="grad-text">playing</span> in three steps</h2>
+            <p class="section-lead">Underune sits between you and your games. It knows where they are, keeps your modded setups apart from the original, and starts exactly what you picked.</p>
+          </header>
+          <ol class="flow" data-stagger>
+            <li class="card card--lift flow__step" data-reveal>
+              <span class="flow__num">01</span>
+              <span class="icon-tile"><i data-icon="scan" data-size="22"></i></span>
+              <h3>Detect</h3>
+              <p>Underune reads Steam's own library files on every drive, finds Undertale, Deltarune and the Deltarune Demo, then verifies the actual game files and reads their versions.</p>
+            </li>
+            <li class="card card--lift flow__step" data-reveal>
+              <span class="flow__num">02</span>
+              <span class="icon-tile"><i data-icon="layers" data-size="22"></i></span>
+              <h3>Choose</h3>
+              <p>Play <strong>Vanilla</strong> or an <strong>instance</strong> &mdash; a private copy with its own mods and saves. For Deltarune, pick the chapter you want to start in.</p>
+            </li>
+            <li class="card card--lift flow__step" data-reveal>
+              <span class="flow__num">03</span>
+              <span class="icon-tile"><i data-icon="play" data-size="20"></i></span>
+              <h3>Play</h3>
+              <p>Press Launch. The game starts, shows up in the Activity list with a Stop button, and lands in <em>Recently played</em>.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="divider-pixels" aria-hidden="true"></div>
+
+      <!-- ============================================================ GAMES -->
+      <section class="section" id="games">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Built for both games</p>
+            <h2 class="section-title">Two games, two rulebooks.<br /><span class="grad-text">Handled separately.</span></h2>
+            <p class="section-lead">Undertale and Deltarune don't work the same way, so Underune doesn't pretend they do. Each game has its own detection, launch, save and modding rules.</p>
+          </header>
+
+          <div class="game-split">
+            <article class="game-panel game-panel--ut" data-reveal>
+              <div class="game-panel__art" aria-hidden="true">
+                <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice"><defs><radialGradient id="hut" cx=".75" cy=".6" r=".6"><stop offset="0" stop-color="#f5b942" stop-opacity=".5"/><stop offset="1" stop-color="#f5b942" stop-opacity="0"/></radialGradient></defs><rect width="400" height="160" fill="#140b20"/><rect width="400" height="160" fill="url(#hut)"/><g fill="#f4e7ff"><rect x="30" y="20" width="3" height="3" opacity=".7"/><rect x="90" y="48" width="2" height="2" opacity=".5"/><rect x="150" y="16" width="3" height="3" opacity=".8"/><rect x="210" y="40" width="2" height="2" opacity=".4"/><rect x="250" y="22" width="2" height="2" opacity=".6"/><rect x="340" y="30" width="3" height="3" opacity=".7"/><rect x="60" y="80" width="2" height="2" opacity=".4"/><rect x="380" y="70" width="2" height="2" opacity=".5"/><rect x="120" y="92" width="2" height="2" opacity=".3"/></g><path class="float" d="M300 52 L306 74 L328 80 L306 86 L300 108 L294 86 L272 80 L294 74Z" fill="#f5b942"/><path d="M0 130 h30 v-14 h26 v14 h40 v-22 h22 v22 h60 v-8 h34 v8 h50 v-18 h28 v18 h56 v-10 h34 v10 h20 V160 H0Z" fill="#0b0613"/></svg>
+                <span class="game-panel__word game-panel__word--ut">UNDERTALE</span>
+              </div>
+              <div class="game-panel__body">
+                <div class="game-panel__pills"><span class="pill pill--ut">Steam app 391540</span><span class="pill">UNDERTALE.exe</span></div>
+                <ul class="check-list check-list--ut">
+                  <li><strong>Version read from the game's data</strong>, never guessed.</li>
+                  <li><strong>Instances that really run from their own folder</strong> &mdash; Underune adds the small Steam ID file the copy needs, so Steam doesn't restart the original.</li>
+                  <li><strong>Separate saves by a journaled save swap.</strong> If your PC crashes mid-swap, Underune repairs it on the next start.</li>
+                  <li>Mods for music, sprites (via xdelta patches) and added files.</li>
+                </ul>
+                <p class="game-panel__note"><i data-icon="info" data-size="15"></i> Undertale instances need Steam running, and instances with separate saves run one at a time.</p>
+              </div>
+            </article>
+
+            <article class="game-panel game-panel--dr" data-reveal style="--delay:.08s">
+              <div class="game-panel__art" aria-hidden="true">
+                <svg viewBox="0 0 400 160" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="gdr" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#071229"/><stop offset=".6" stop-color="#0b2f55"/><stop offset="1" stop-color="#127089"/></linearGradient><pattern id="pdr" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="none" stroke="#bff6ff" stroke-opacity=".08" stroke-width="1.4"/></pattern></defs><rect width="400" height="160" fill="url(#gdr)"/><rect width="400" height="160" fill="url(#pdr)"/><g class="float"><rect x="300" y="30" width="34" height="34" transform="rotate(45 317 47)" fill="none" stroke="#c9fbff" stroke-opacity=".75" stroke-width="2.5"/><rect x="309" y="39" width="16" height="16" transform="rotate(45 317 47)" fill="#c9fbff" fill-opacity=".85"/></g><path d="M0 120 L50 100 L90 116 L140 88 L190 112 L240 94 L290 118 L340 96 L400 110 V160 H0Z" fill="#0a1a33"/><path d="M0 140 L70 126 L130 140 L200 122 L270 142 L340 126 L400 136 V160 H0Z" fill="#050c1c"/></svg>
+                <span class="game-panel__word game-panel__word--dr">DELTARUNE</span>
+              </div>
+              <div class="game-panel__body">
+                <div class="game-panel__pills"><span class="pill pill--dr">Steam app 1671210</span><span class="pill">Demo: 1690940</span></div>
+                <ul class="check-list check-list--dr">
+                  <li><strong>Chapters detected from your files</strong> &mdash; a new chapter folder shows up automatically.</li>
+                  <li><strong>Direct chapter launch</strong> using the same mechanism as the game's own chapter select.</li>
+                  <li><strong>Separate saves per instance</strong>, and several Deltarune instances can run at the same time.</li>
+                  <li><strong>Deltarune Demo support</strong>, kept fully separate from the full game.</li>
+                </ul>
+                <p class="game-panel__note"><i data-icon="info" data-size="15"></i> Mods can target a single chapter &mdash; Underune asks which one when a file could belong to several.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ CHAPTER SPOTLIGHT -->
+      <section class="section section--flush-top" id="chapters">
+        <div class="container spotlight">
+          <div class="spotlight__text" data-reveal>
+            <p class="eyebrow eyebrow--dr">Chapter selection</p>
+            <h2 class="section-title">Jump straight into <span class="dr-text">Chapter 2</span>.<br />Or 4. Or whichever you like.</h2>
+            <p class="section-lead">Pick a chapter before you press Launch and Underune starts it directly &mdash; music, saves and the return to the chapter select all behave exactly as they do in the game.</p>
+            <ul class="check-list check-list--dr">
+              <li>Only chapters <strong>actually installed on your PC</strong> are offered.</li>
+              <li>Titles come from the game's own data &mdash; nothing invented.</li>
+              <li>Remembered per instance, so each setup starts where you want it.</li>
+              <li>Prefer the game's menu? Keep <strong>In-game menu</strong> selected.</li>
+            </ul>
+            <a class="link-arrow" href="/preview/?screen=home">Open the chapter selector in the preview <i data-icon="arrowRight" data-size="16"></i></a>
+          </div>
+          <figure class="shot shot--zoom spotlight__shot" data-reveal="scale" data-zoom="/screenshots/chapter-selector.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: Deltarune chapter selector">
+            <img src="/screenshots/chapter-selector-960.webp" srcset="/screenshots/chapter-selector-960.webp 960w, /screenshots/chapter-selector.webp 1480w" sizes="(max-width: 900px) 100vw, 640px" alt="The Underune chapter selector listing Deltarune chapters 1 to 5 with their titles and availability" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ============================================================ FEATURES -->
+      <section class="section" id="features">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="eyebrow">Features</p>
+            <h2 class="section-title">Everything you need to <span class="grad-text">play, mod and share</span></h2>
+            <p class="section-lead">One app for the jobs you'd otherwise do by hand in Explorer &mdash; done safely, with backups and verification at every step.</p>
+          </header>
+          <div class="bento" data-stagger>
+            <article class="card bento__item bento__item--wide" data-reveal>
+              <span class="icon-tile"><i data-icon="scan" data-size="22"></i></span>
+              <h3>Automatic Steam detection</h3>
+              <p>Reads the registry, every library in <code>libraryfolders.vdf</code> and each game's app manifest &mdash; any drive, any Steam folder. A game only counts as installed after its files are verified.</p>
+              <div class="bento__chips"><span class="pill pill--ok">Installed</span><span class="pill">Not installed</span><span class="pill pill--warn">Damaged</span><span class="pill">Updating</span><span class="pill">Selected manually</span></div>
+            </article>
+            <article class="card bento__item" data-reveal>
+              <span class="icon-tile"><i data-icon="layers" data-size="22"></i></span>
+              <h3>Instances</h3>
+              <p>Private copies with their own mods and saves. Rename, duplicate, set a default, verify or delete &mdash; the original is never touched.</p>
+            </article>
+            <article class="card bento__item" data-reveal>
+              <span class="icon-tile"><i data-icon="puzzle" data-size="22"></i></span>
+              <h3>One-click mods</h3>
+              <p>From GameBanana, Game Jolt, an Underune community server or a local zip, 7z, rar or xdelta file.</p>
+            </article>
+            <article class="card bento__item" data-reveal>
+              <span class="icon-tile"><i data-icon="package" data-size="22"></i></span>
+              <h3>Modpacks</h3>
+              <p>Install many mods together, all or nothing. Export any instance as a <code>.underunepack</code>.</p>
+            </article>
+            <article class="card bento__item" data-reveal>
+              <span class="icon-tile"><i data-icon="history" data-size="22"></i></span>
+              <h3>Backups &amp; restore</h3>
+              <p>Originals are stored before a mod changes them. Restore points, one-click <em>Reset to vanilla</em>.</p>
+            </article>
+            <article class="card bento__item" data-reveal>
+              <span class="icon-tile"><i data-icon="download" data-size="22"></i></span>
+              <h3>Download manager</h3>
+              <p>Queue, pause, resume and retry. Nothing is marked complete until its checksum matches.</p>
+            </article>
+            <article class="card bento__item bento__item--wide bento__item--themes" data-reveal>
+              <span class="icon-tile"><i data-icon="palette" data-size="22"></i></span>
+              <h3>Five themes, your accent</h3>
+              <p>Purple, Cherry Blossom, Night Blossom, Pure White and Crimson &mdash; plus a custom accent colour, optional animations and background glow.</p>
+              <div class="swatches" aria-hidden="true">
+                <span style="--a:#191426;--b:#8b5cf6;--c:#c4b5fd">Purple</span>
+                <span style="--a:#fde7f0;--b:#f472b6;--c:#ffffff">Cherry Blossom</span>
+                <span style="--a:#1b1318;--b:#ec4899;--c:#f472b6">Night Blossom</span>
+                <span style="--a:#ffffff;--b:#ec4899;--c:#f6f3f5">Pure White</span>
+                <span style="--a:#121212;--b:#dc2626;--c:#f5f5f5">Crimson</span>
+              </div>
+            </article>
+          </div>
+          <p class="center-link" data-reveal><a class="btn btn--ghost" href="/features/">See every feature in detail <i data-icon="arrowRight" data-size="16"></i></a></p>
+        </div>
+      </section>
+
+      <!-- ============================================================ SAFETY -->
+      <section class="section section--tight safety" id="safety">
+        <div class="container">
+          <div class="safety__box" data-reveal>
+            <header class="section-head">
+              <p class="eyebrow">Safe by design</p>
+              <h2 class="section-title">Your Steam folder stays <span class="grad-text">exactly as it was</span></h2>
+              <p class="section-lead">Mods only ever go into instances. Every install follows the same careful path &mdash; and if anything fails, the instance is rolled back.</p>
+            </header>
+            <ol class="pipeline" data-stagger>
+              <li data-reveal><span><i data-icon="download" data-size="18"></i></span><b>Download</b><small>resumable</small></li>
+              <li data-reveal><span><i data-icon="hash" data-size="18"></i></span><b>Verify</b><small>MD5 / SHA-256</small></li>
+              <li data-reveal><span><i data-icon="archive" data-size="18"></i></span><b>Inspect</b><small>safe archive read</small></li>
+              <li data-reveal><span><i data-icon="ban" data-size="18"></i></span><b>Block</b><small>executables &amp; scripts</small></li>
+              <li data-reveal><span><i data-icon="save" data-size="18"></i></span><b>Back up</b><small>original files</small></li>
+              <li data-reveal><span><i data-icon="zap" data-size="18"></i></span><b>Apply</b><small>staged + journaled</small></li>
+              <li data-reveal><span><i data-icon="shield" data-size="18"></i></span><b>Verify</b><small>or roll back</small></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ CTA -->
+      <section class="section cta" id="get-started">
+        <div class="container">
+          <div class="textbox" data-typewriter data-reveal>
+            <p class="textbox__line">A launcher appears. It already knows where your games are.</p>
+            <p class="textbox__line">It promises not to touch your save files.</p>
+          </div>
+          <div class="cta__actions" data-reveal>
+            <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link>
+              <i data-icon="download" data-size="20"></i>
+              <span class="btn__stack"><span>Download Underune %%VERSION%%</span><span class="btn__sub">Windows 10/11 · %%SIZE_MB%% MB</span></span>
+            </a>
+            <a class="btn btn--ghost btn--lg" href="/guide/"><i data-icon="book" data-size="20"></i><span>Read the setup guide</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>

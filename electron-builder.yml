@@ -1,0 +1,62 @@
+# electron-builder: packages Underune and builds the Windows installer.
+#
+#   npm run dist      ->  release/Underune-Setup-<version>.exe   (installer)
+#   npm run dist:dir  ->  release/win-unpacked/                  (no installer, for testing)
+#
+# The installer is a normal per-user NSIS setup: the user picks "only for me"
+# or "everyone", may change the folder, and gets Start-menu and desktop
+# shortcuts plus an uninstaller. Underune itself never needs admin rights.
+appId: com.underune.launcher
+productName: Underune
+copyright: Made by Crumbs and 21kid
+
+directories:
+  output: release
+  buildResources: build
+
+# Only the compiled app goes into app.asar; production dependencies
+# (7z-wasm, yauzl, yazl) are added automatically from package.json.
+files:
+  - out/**/*
+  - "!out/**/*.map"
+  - package.json
+
+# Reuse the Electron build that npm already installed (no second download).
+electronDist: node_modules/electron/dist
+# Underune's interface is English only, so only ship the English locale.
+electronLanguages:
+  - en-US
+
+asar: true
+compression: normal
+publish: null
+
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: build/icon.ico
+  executableName: Underune
+  requestedExecutionLevel: asInvoker
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Underune
+  uninstallDisplayName: Underune
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/installerSidebar.bmp
+  installerHeader: build/installerHeader.bmp
+  runAfterFinish: true
+  # Keep the user's instances, mods and settings when Underune is uninstalled.
+  deleteAppDataOnUninstall: false
+  # Removes the unused updater copy of the installer (see the file for details).
+  include: build/installer.nsh
+  artifactName: Underune-Setup-${version}.${ext}
