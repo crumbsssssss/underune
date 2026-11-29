@@ -8,10 +8,12 @@ const URL_ = 'https://github.com/crumbsssssss/underune/releases/download/v0.1.0/
 
 export async function onRequestGet() {
   let ready = false;
+  let code = 0;
   try {
     const r = await fetch(URL_, { method: 'HEAD', redirect: 'manual', cf: { cacheTtl: 0 } });
+    code = r.status;
     ready = r.status === 302 || r.status === 301 || r.status === 200;
   } catch { /* treat as not ready */ }
-  return Response.json({ ready }, { headers: { 'Cache-Control': 'public, max-age=15' } });
+  return Response.json({ ready, code }, { headers: { 'Cache-Control': 'public, max-age=15' } });
 }
 /* Made by Crumbs + 21kid */

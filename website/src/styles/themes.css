@@ -1,0 +1,99 @@
+/* ==========================================================================
+   Site themes - the same five themes as the Underune launcher.
+   html[data-site-theme] is set before first paint by /theme-init.js (saved choice).
+   ========================================================================== */
+:root {
+  --rgb-bg: 11, 9, 18;
+  --rgb-bg2: 16, 13, 25;
+  --rgb-surface: 25, 20, 38;
+  --rgb-card: 33, 26, 50;
+  --rgb-card2: 42, 33, 64;
+  --rgb-card3: 22, 17, 34;
+  --rgb-deep: 8, 6, 14;
+  --rgb-accent-deep: 91, 33, 182;
+  --purple-mid: #6d28d9;
+  --code-bg: #0a0810;
+  --video-bg: #07060c;
+}
+
+/* Night Blossom: deep rose-black with pink accents */
+html[data-site-theme='night'] {
+  --bg: #130d11; --bg-2: #1b1318; --bg-3: #22171f; --surface: #1b1318; --surface-2: #221820; --surface-3: #2b1f29;
+  --rgb-bg: 19, 13, 17; --rgb-bg2: 27, 19, 24; --rgb-surface: 30, 21, 27; --rgb-card: 34, 24, 32; --rgb-card2: 43, 31, 41; --rgb-card3: 27, 19, 24; --rgb-deep: 12, 8, 11;
+  --text: #fff4f8; --text-2: #f2dce6; --muted: #c19bad; --faint: #8a6474;
+  --line: rgba(249, 168, 212, 0.09); --line-2: rgba(249, 168, 212, 0.17); --line-3: rgba(249, 168, 212, 0.3);
+  --purple: #ec4899; --purple-mid: #db2777; --purple-deep: #be185d; --purple-ink: #500724; --lilac: #f9a8d4; --violet: #f472b6;
+  --rgb-purple: 236, 72, 153; --rgb-lilac: 249, 168, 212; --rgb-accent-deep: 190, 24, 93;
+  --grad-brand: linear-gradient(135deg, #be185d 0%, #ec4899 48%, #f9a8d4 100%);
+  --grad-btn: linear-gradient(135deg, #db2777 0%, #ec4899 55%, #f472b6 100%);
+  --grad-text: linear-gradient(95deg, #f472b6 0%, #f9a8d4 38%, #ffffff 100%);
+  --code-bg: #0e090c; --video-bg: #0b0709;
+}
+
+/* Crimson: black, red and white */
+html[data-site-theme='crimson'] {
+  --bg: #0a0a0a; --bg-2: #121212; --bg-3: #171717; --surface: #121212; --surface-2: #171717; --surface-3: #1f1f1f;
+  --rgb-bg: 10, 10, 10; --rgb-bg2: 18, 18, 18; --rgb-surface: 20, 20, 20; --rgb-card: 23, 23, 23; --rgb-card2: 31, 31, 31; --rgb-card3: 18, 18, 18; --rgb-deep: 6, 6, 6;
+  --text: #ffffff; --text-2: #e5e5e5; --muted: #a3a3a3; --faint: #737373;
+  --line: rgba(255, 255, 255, 0.08); --line-2: rgba(255, 255, 255, 0.15); --line-3: rgba(255, 255, 255, 0.28);
+  --purple: #dc2626; --purple-mid: #b91c1c; --purple-deep: #991b1b; --purple-ink: #450a0a; --lilac: #fca5a5; --violet: #ef4444;
+  --rgb-purple: 220, 38, 38; --rgb-lilac: 252, 165, 165; --rgb-accent-deep: 153, 27, 27;
+  --grad-brand: linear-gradient(135deg, #991b1b 0%, #dc2626 48%, #fca5a5 100%);
+  --grad-btn: linear-gradient(135deg, #b91c1c 0%, #dc2626 55%, #ef4444 100%);
+  --grad-text: linear-gradient(95deg, #ef4444 0%, #fca5a5 38%, #ffffff 100%);
+  --code-bg: #050505; --video-bg: #050505;
+}
+
+/* Cherry Blossom and Pure White: light themes with pink accents */
+html[data-site-theme='blossom'],
+html[data-site-theme='white'] {
+  color-scheme: light;
+  --bg: #fff6f9; --bg-2: #fff0f5; --bg-3: #fde7f0; --surface: #ffffff; --surface-2: #ffffff; --surface-3: #fff0f5;
+  --rgb-bg: 255, 246, 249; --rgb-bg2: 255, 240, 245; --rgb-surface: 255, 255, 255; --rgb-card: 255, 255, 255; --rgb-card2: 255, 244, 248; --rgb-card3: 255, 250, 252; --rgb-deep: 255, 236, 244;
+  --text: #3d2330; --text-2: #5a3a49; --muted: #8a6575; --faint: #a98593;
+  --line: rgba(219, 39, 119, 0.12); --line-2: rgba(219, 39, 119, 0.2); --line-3: rgba(219, 39, 119, 0.34);
+  --purple: #ec4899; --purple-mid: #db2777; --purple-deep: #be185d; --purple-ink: #831843; --lilac: #be185d; --violet: #f472b6;
+  --rgb-purple: 236, 72, 153; --rgb-lilac: 219, 39, 119; --rgb-accent-deep: 249, 168, 212;
+  --grad-brand: linear-gradient(135deg, #db2777 0%, #ec4899 48%, #f9a8d4 100%);
+  --grad-btn: linear-gradient(135deg, #f472b6 0%, #ec4899 52%, #db2777 100%);
+  --grad-text: linear-gradient(95deg, #be185d 0%, #db2777 45%, #ec4899 100%);
+  --shadow-1: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 10px 30px -14px rgba(131, 24, 67, 0.25);
+  --shadow-2: 0 30px 80px -30px rgba(131, 24, 67, 0.3), 0 0 0 1px var(--line);
+  --code-bg: #fff0f5; --video-bg: #1b1318;
+}
+html[data-site-theme='white'] {
+  --bg: #fbfafb; --bg-2: #f6f3f5; --bg-3: #f1ecef;
+  --rgb-bg: 251, 250, 251; --rgb-bg2: 246, 243, 245; --rgb-card2: 250, 247, 249; --rgb-deep: 244, 240, 243;
+  --text: #2a2227; --text-2: #4a3f45; --muted: #7c6e76; --faint: #a0949a;
+  --line: rgba(42, 34, 39, 0.08); --line-2: rgba(42, 34, 39, 0.14); --line-3: rgba(42, 34, 39, 0.26);
+  --rgb-accent-deep: 252, 231, 243;
+}
+/* Light themes: tame effects designed for a dark page. */
+html[data-site-theme='blossom'] .backdrop canvas,
+html[data-site-theme='white'] .backdrop canvas { opacity: 0.25; filter: invert(1) hue-rotate(160deg); }
+html[data-site-theme='blossom'] .backdrop::before, html[data-site-theme='blossom'] .backdrop::after { opacity: 0.35; }
+html[data-site-theme='white'] .backdrop::before, html[data-site-theme='white'] .backdrop::after { opacity: 0.12; }
+html[data-site-theme='blossom'] .grain, html[data-site-theme='white'] .grain { opacity: 0.02; }
+html[data-site-theme='blossom'] .brand__name, html[data-site-theme='white'] .brand__name { background: none; color: var(--text); }
+html[data-site-theme='blossom'] .card, html[data-site-theme='white'] .card { background: radial-gradient(420px circle at var(--mx) var(--my), rgba(var(--rgb-purple), 0.08), transparent 60%), #fff; }
+html[data-site-theme='blossom'] .codeblock code, html[data-site-theme='white'] .codeblock code { color: var(--text); }
+html[data-site-theme='blossom'] .proof__grid dt, html[data-site-theme='white'] .proof__grid dt { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; }
+html[data-site-theme='blossom'] .site-header.is-scrolled::before, html[data-site-theme='white'] .site-header.is-scrolled::before,
+html[data-site-theme='blossom'] .site-header.is-open::before, html[data-site-theme='white'] .site-header.is-open::before { background: rgba(var(--rgb-bg), 0.86); }
+html[data-site-theme='blossom'] .mobile-menu, html[data-site-theme='white'] .mobile-menu { background: rgba(var(--rgb-bg), 0.98); }
+html[data-site-theme='blossom'] .game-panel__art::after, html[data-site-theme='white'] .game-panel__art::after { background: linear-gradient(180deg, transparent 30%, rgba(20, 10, 18, 0.9)); }
+
+/* ---------------------------------------------------------------- theme picker */
+.theme-picker { position: relative; }
+.theme-picker__btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1px solid transparent; background: none; color: var(--muted); transition: color 0.2s, background-color 0.2s, border-color 0.2s; }
+.theme-picker__btn:hover, .theme-picker__btn[aria-expanded='true'] { color: var(--text); background: rgba(var(--rgb-lilac), 0.08); border-color: var(--line-2); }
+.theme-picker__menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; width: 236px; padding: 8px; border-radius: 16px; border: 1px solid var(--line-2); background: rgb(var(--rgb-surface)); box-shadow: 0 24px 60px -16px rgba(0, 0, 0, 0.55); animation: menu-in 0.25s var(--ease); }
+.theme-picker__menu[hidden] { display: none; }
+.theme-picker__title { margin: 4px 8px 8px; color: var(--faint); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.theme-picker__opt { display: flex; align-items: center; gap: 12px; width: 100%; padding: 8px; border: 0; border-radius: 10px; background: none; color: var(--text-2); font-size: 0.92rem; font-weight: 500; text-align: left; transition: background-color 0.15s; }
+.theme-picker__opt:hover { background: rgba(var(--rgb-lilac), 0.08); }
+.theme-picker__opt[aria-checked='true'] { color: var(--text); font-weight: 600; background: rgba(var(--rgb-purple), 0.12); }
+.theme-picker__opt[aria-checked='true']::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
+.theme-picker__sw { flex-shrink: 0; width: 34px; height: 24px; border-radius: 7px; border: 1px solid rgba(128, 128, 128, 0.3); background: linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%); }
+@media (max-width: 420px) { .theme-picker__menu { right: -52px; } }
+/* Made by Crumbs + 21kid */

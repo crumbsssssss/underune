@@ -187,13 +187,13 @@ kbd {
 .backdrop::before {
   width: 62vw; height: 62vw;
   left: -18vw; top: -26vw;
-  background: radial-gradient(circle, rgba(91, 33, 182, 0.55), transparent 65%);
+  background: radial-gradient(circle, rgba(var(--rgb-accent-deep), 0.55), transparent 65%);
   animation: drift 26s var(--ease) infinite alternate;
 }
 .backdrop::after {
   width: 52vw; height: 52vw;
   right: -20vw; top: 18vh;
-  background: radial-gradient(circle, rgba(139, 92, 246, 0.28), transparent 65%);
+  background: radial-gradient(circle, rgba(var(--rgb-purple), 0.28), transparent 65%);
   animation: drift 32s var(--ease) infinite alternate-reverse;
 }
 .grain {
