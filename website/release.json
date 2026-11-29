@@ -7,6 +7,6 @@
   "platform": "Windows 10/11 (64-bit)",
   "installer": "NSIS setup, per-user by default (no administrator rights needed)",
   "installedSizeMB": 313,
-  "releaseAt": "2026-11-29T01:58:38Z",
+  "releaseAt": "2026-11-29T13:30:00Z",
   "downloadUrl": "https://github.com/crumbsssssss/underune/releases/download/v0.1.0/Underune-Setup-0.1.0.exe"
 }
