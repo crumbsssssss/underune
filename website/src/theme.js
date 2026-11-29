@@ -20,6 +20,14 @@ function apply(theme) {
   const meta = document.querySelector('meta[name="theme-color"]');
   if (meta) meta.setAttribute('content', THEMES.find((t) => t[0] === theme)[4]);
   document.querySelectorAll('[data-launcher]').forEach((h) => h.underune?.setTheme(theme));
+  setFavicon(theme);
+}
+
+/** Browser-tab icon follows the theme too. */
+function setFavicon(theme) {
+  const file = theme === 'crimson' ? 'logo-crimson.svg' : theme === 'purple' ? null : 'logo-blossom.svg';
+  const link = document.querySelector('link[rel="icon"][type="image/svg+xml"]');
+  if (link) link.href = file ? '/images/' + file : '/favicon.svg';
 }
 
 export function initThemePicker() {
@@ -56,6 +64,7 @@ export function initThemePicker() {
   // Launcher previews start in the site's theme.
   if (current() !== 'purple') {
     const t = current();
+    setFavicon(t);
     setTimeout(() => document.querySelectorAll('[data-launcher]').forEach((h) => h.underune?.setTheme(t)), 300);
   }
 }

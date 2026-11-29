@@ -96,4 +96,12 @@ html[data-site-theme='blossom'] .game-panel__art::after, html[data-site-theme='w
 .theme-picker__opt[aria-checked='true']::after { content: ''; margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
 .theme-picker__sw { flex-shrink: 0; width: 34px; height: 24px; border-radius: 7px; border: 1px solid rgba(128, 128, 128, 0.3); background: linear-gradient(135deg, var(--a) 0 50%, var(--b) 50% 100%); }
 @media (max-width: 420px) { .theme-picker__menu { right: -52px; } }
+
+/* Logo follows the theme (same variants as the launcher): pink gem for the blossom themes, red for Crimson. */
+html[data-site-theme='blossom'] img[src='/images/logo.svg'],
+html[data-site-theme='night'] img[src='/images/logo.svg'],
+html[data-site-theme='white'] img[src='/images/logo.svg'] { content: url('/images/logo-blossom.svg'); }
+html[data-site-theme='crimson'] img[src='/images/logo.svg'] { content: url('/images/logo-crimson.svg'); }
+html[data-site-theme='blossom'] .brand__logo, html[data-site-theme='night'] .brand__logo, html[data-site-theme='white'] .brand__logo { filter: drop-shadow(0 4px 14px rgba(236, 72, 153, 0.45)); }
+html[data-site-theme='crimson'] .brand__logo { filter: drop-shadow(0 4px 14px rgba(220, 38, 38, 0.5)); }
 /* Made by Crumbs + 21kid */
