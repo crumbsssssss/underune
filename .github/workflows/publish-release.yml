@@ -12,6 +12,12 @@ on:
     - cron: '30,40,50 13 29 11 *'
     - cron: '0,10,20 14 29 11 *'
   workflow_dispatch:
+    inputs:
+      action:
+        description: "publish = make v0.1.0 public now, lock = hide it as a draft"
+        type: choice
+        options: [publish, lock]
+        default: publish
 
 permissions:
   contents: write
@@ -26,7 +32,13 @@ jobs:
           GH_REPO: ${{ github.repository }}
           RELEASE_AT: '2026-11-29T13:30:00Z'
           MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+          ACTION: ${{ github.event.inputs.action || 'publish' }}
         run: |
+          if [ "$ACTION" = "lock" ]; then
+            gh release edit v0.1.0 --draft=true
+            echo "Locked: v0.1.0 is a draft again."
+            exit 0
+          fi
           now=$(date -u +%s)
           at=$(date -u -d "$RELEASE_AT" +%s)
           if [ "$MANUAL" != "true" ] && [ "$now" -lt "$at" ]; then
