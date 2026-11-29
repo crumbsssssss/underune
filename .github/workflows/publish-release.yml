@@ -1,0 +1,45 @@
+# Publishes the Underune v0.1.0 GitHub release at the official release time:
+# Sunday 29 November 2026, 13:30 UTC (17:30 UTC+4) - the same moment the website countdown ends.
+#
+# The release is kept as a draft until then, so it can't be downloaded early.
+# GitHub can start scheduled runs a few minutes late, so it also retries every 10 minutes for an hour.
+# Publishing an already-published release changes nothing, so extra runs are harmless.
+# Run it by hand any time from the Actions tab ("Run workflow") to publish immediately.
+name: Publish release at launch time
+
+on:
+  schedule:
+    - cron: '30,40,50 13 29 11 *'
+    - cron: '0,10,20 14 29 11 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Publish v0.1.0 (only from 29 Nov 2026 13:30 UTC, or when run by hand)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_AT: '2026-11-29T13:30:00Z'
+          MANUAL: ${{ github.event_name == 'workflow_dispatch' }}
+        run: |
+          now=$(date -u +%s)
+          at=$(date -u -d "$RELEASE_AT" +%s)
+          if [ "$MANUAL" != "true" ] && [ "$now" -lt "$at" ]; then
+            echo "Too early ($(date -u)). Waiting for $RELEASE_AT."
+            exit 0
+          fi
+          draft=$(gh release view v0.1.0 --json isDraft --jq .isDraft)
+          echo "v0.1.0 isDraft=$draft"
+          if [ "$draft" = "true" ]; then
+            gh release edit v0.1.0 --draft=false --latest
+            echo "Published v0.1.0."
+          else
+            echo "Already published - nothing to do."
+          fi
+
+# Made by Crumbs + 21kid
