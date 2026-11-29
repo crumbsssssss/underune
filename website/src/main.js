@@ -6,6 +6,8 @@ import './styles/components.css';
 import './styles/pages.css';
 import './styles/launcher.css';
 import { icon } from './icons.js';
+import { initVideos } from './video.js';
+import { initCountdown } from './countdown.js';
 
 document.documentElement.classList.add('js');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -85,7 +87,7 @@ function header() {
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) { set(false); btn.focus(); } });
-  window.matchMedia('(min-width: 961px)').addEventListener('change', (m) => { if (m.matches) set(false); });
+  window.matchMedia('(min-width: 1081px)').addEventListener('change', (m) => { if (m.matches) set(false); });
 }
 
 /* ------------------------------------------------------------ reveal on scroll */
@@ -329,6 +331,7 @@ function downloads() {
   if (document.documentElement.dataset.download !== 'ready') return;
   document.querySelectorAll('[data-download-link]').forEach((a) => {
     a.addEventListener('click', () => {
+      if (a.classList.contains('is-locked')) return; // release countdown still running
       // Same-origin files download directly; tell the user where to go next.
       setTimeout(() => toast('Download started - see the installation guide for the next steps'), 400);
     });
@@ -344,6 +347,8 @@ lightbox();
 accordions();
 typewriters();
 heroTilt();
+initCountdown();
 downloads();
+initVideos();
 launchers();
 /* Made by Crumbs + 21kid */

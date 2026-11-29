@@ -79,6 +79,11 @@
     Cache-Control = "public, max-age=604800"
 
 [[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
   for = "/*.exe"
   [headers.values]
     Content-Type = "application/vnd.microsoft.portable-executable"

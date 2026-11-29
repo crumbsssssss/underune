@@ -32,7 +32,7 @@
       <!-- ============================================================ HERO -->
       <section class="hero">
         <div class="container hero__inner">
-          <a class="hero__badge" href="/changelog/" data-reveal>
+          <a class="hero__badge" href="/changelog/" data-reveal data-prelaunch-hide>
             <span class="pill pill--purple">New</span>
             <span>Underune %%VERSION%% is here &mdash; free &amp; open source</span>
             <i data-icon="arrowRight" data-size="15"></i>
@@ -44,6 +44,7 @@
             Underune finds <strong class="ut-text">Undertale</strong> and <strong class="dr-text">Deltarune</strong> in your Steam libraries,
             starts any Deltarune chapter directly and installs mods into separate instances &mdash; so your original game is never touched.
           </p>
+          <!-- @include countdown -->
           <div class="hero__cta" data-reveal style="--delay:.2s">
             <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link>
               <i data-icon="download" data-size="20"></i>
@@ -80,6 +81,21 @@
             <div data-reveal><dt>4</dt><dd>mod sources: GameBanana, Game Jolt, community and local files</dd></div>
             <div data-reveal><dt>117</dt><dd>automated unit &amp; integration tests passing in v%%VERSION%%</dd></div>
           </dl>
+        </div>
+      </section>
+
+      <!-- ============================================================ VIDEO -->
+      <section class="section" id="watch" aria-labelledby="watch-title">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="eyebrow">Watch</p>
+            <h2 id="watch-title" class="section-title">Underune in <span class="grad-text">86 seconds</span></h2>
+            <p class="section-lead">The official promo &mdash; every shot is the real app.</p>
+          </header>
+          <div class="video-feature" data-reveal="scale">
+            <!-- @include promo-video -->
+          </div>
+          <p class="center-link" data-reveal><a class="link-arrow" href="/videos/">Chapters, transcript and more videos <i data-icon="arrowRight" data-size="16"></i></a></p>
         </div>
       </section>
 

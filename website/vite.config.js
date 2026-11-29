@@ -12,6 +12,7 @@ const pages = {
   '/': 'index.html',
   '/features/': 'features/index.html',
   '/preview/': 'preview/index.html',
+  '/videos/': 'videos/index.html',
   '/download/': 'download/index.html',
   '/guide/': 'guide/index.html',
   '/changelog/': 'changelog/index.html',
@@ -68,6 +69,7 @@ function includes() {
     DOWNLOAD_STATE: download.state,
     SITE_URL: siteUrl,
     YEAR: String(new Date().getFullYear()),
+    RELEASE_AT: release.releaseAt || '',
   });
   const partial = (name) => fs.readFileSync(path.join(root, 'partials', `${name}.html`), 'utf8');
 
@@ -118,6 +120,15 @@ function includes() {
         fileName: 'robots.txt',
         source: `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
       });
+      // Exact video sizes for the Cloudflare range Function (functions/videos/[file].js).
+      const vdir = path.join(root, 'public', 'videos');
+      if (fs.existsSync(vdir)) {
+        const sizes = Object.fromEntries(
+          fs.readdirSync(vdir).filter((f) => /\.(mp4|webm)$/i.test(f)).map((f) => [`/videos/${f}`, fs.statSync(path.join(vdir, f)).size]),
+        );
+        fs.mkdirSync(path.join(root, 'functions', '_lib'), { recursive: true });
+        fs.writeFileSync(path.join(root, 'functions', '_lib', 'video-sizes.json'), JSON.stringify(sizes, null, 2) + '\n');
+      }
       this.emitFile({
         type: 'asset',
         fileName: 'release.json',
