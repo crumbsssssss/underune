@@ -69,3 +69,4 @@ export async function writeDiagnostics(target: string, info: Record<string, unkn
   };
   await writeFileAtomic(target, JSON.stringify(report, null, 2));
 }
+/* Made by Crumbs + 21kid */

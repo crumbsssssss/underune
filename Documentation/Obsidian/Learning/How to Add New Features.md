@@ -17,3 +17,7 @@ Example: "show the total play time of an instance".
 
 ## Rules that must not be broken
 Never write to the Steam installation · never run mod content · never log secrets · never show invented numbers. See [[Security Architecture]].
+
+---
+
+*Made by Crumbs + 21kid*

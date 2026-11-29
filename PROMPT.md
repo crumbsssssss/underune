@@ -1310,3 +1310,7 @@ Requirements:
 - Make sure the chapter selector only displays chapters supported by the installed demo.
 - If the user later installs the full game, automatically detect it and unlock the full Deltarune experience.
 Important: Never replace the full game installation with the demo or mix their mod files. Keep their instances and configurations separate. Only use legitimate official game and demo files.
+
+---
+
+*Made by Crumbs + 21kid*

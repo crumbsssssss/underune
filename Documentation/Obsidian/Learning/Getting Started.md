@@ -29,3 +29,7 @@ Runtime: `7z-wasm` 1.2.0, `yauzl` 3.4.0, `yazl` 3.3.1. Build/UI: Electron 45.3.2
 - Very deep folder paths (over 260 characters) break some Windows tools — NSIS could not build and fonts failed to load in this session's scratch folder. Keep the project in a short path such as `C:\dev\Underune`. ([[Bug Reports]] #14, #15)
 
 Next: [[Project File Guide]] → [[How the UI Works]] → [[How to Add New Features]].
+
+---
+
+*Made by Crumbs + 21kid*

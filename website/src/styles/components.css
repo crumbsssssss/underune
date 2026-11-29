@@ -6,16 +6,28 @@
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  transition: background-color 0.35s var(--ease), border-color 0.35s var(--ease), backdrop-filter 0.35s;
+  transition: border-color 0.35s var(--ease);
   border-bottom: 1px solid transparent;
 }
+/* The blur lives on a pseudo-element: backdrop-filter on the header itself would make it the
+   containing block of the fixed mobile menu and clip it. */
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(11, 9, 18, 0);
+  transition: background-color 0.35s var(--ease);
+}
 .site-header.is-scrolled,
-.site-header.is-open {
-  background: rgba(11, 9, 18, 0.72);
+.site-header.is-open { border-bottom-color: var(--line); }
+.site-header.is-scrolled::before,
+.site-header.is-open::before {
+  background: rgba(11, 9, 18, 0.74);
   backdrop-filter: saturate(160%) blur(18px);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
-  border-bottom-color: var(--line);
 }
+.site-header.is-open::before { background: rgba(11, 9, 18, 0.97); }
 .site-header__inner {
   height: 100%;
   display: flex;
@@ -207,7 +219,13 @@
   opacity: 0.78;
   line-height: 1.1;
 }
-.btn__stack { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+.btn__stack { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; min-width: 0; text-align: left; }
+.btn--lg:has(.btn__stack) { height: auto; min-height: var(--btn-h); padding-block: 9px; }
+@media (max-width: 520px) {
+  .btn__stack, .btn__sub { white-space: normal; }
+  .btn--lg { max-width: 100%; }
+  .hero__cta .btn, .cta__actions .btn { width: 100%; }
+}
 .btn .ico-move { transition: transform 0.3s var(--ease); }
 .btn:hover .ico-move { transform: translateX(3px); }
 
@@ -491,7 +509,7 @@ figcaption.caption { margin-top: 12px; color: var(--faint); font-size: 0.86rem; 
   color: var(--text-2);
   overflow-x: auto;
 }
-.codeblock code { padding: 0; border: 0; background: none; color: inherit; white-space: pre; word-break: normal; flex: 1; }
+.codeblock code { padding: 0; border: 0; background: none; color: inherit; white-space: pre-wrap; word-break: break-all; flex: 1; min-width: 0; }
 .copy-btn {
   flex-shrink: 0;
   display: inline-flex;
@@ -683,3 +701,4 @@ figcaption.caption { margin-top: 12px; color: var(--faint); font-size: 0.86rem; 
 .toast.is-out { animation: toast-out 0.3s var(--ease) forwards; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(14px) scale(0.96); } }
 @keyframes toast-out { to { opacity: 0; transform: translateY(8px); } }
+/* Made by Crumbs + 21kid */

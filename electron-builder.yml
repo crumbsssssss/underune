@@ -60,3 +60,4 @@ nsis:
   # Removes the unused updater copy of the installer (see the file for details).
   include: build/installer.nsh
   artifactName: Underune-Setup-${version}.${ext}
+# Made by Crumbs + 21kid

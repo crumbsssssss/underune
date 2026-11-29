@@ -16,3 +16,7 @@ tags: [feature, deltarune]
 - The chapter selector shows only the chapters the demo actually contains.
 
 Related: [[Chapter Selection]] · [[Steam Detection]]
+
+---
+
+*Made by Crumbs + 21kid*

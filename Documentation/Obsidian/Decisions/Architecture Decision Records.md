@@ -51,3 +51,7 @@ Each record: the situation, the decision, and its consequences. Related: [[Archi
 ## ADR-010 — NSIS installer, per-user by default
 **Decision.** electron-builder NSIS, assisted installer: choose "only me"/"everyone" and the folder; shortcuts; uninstaller; user data kept on uninstall. The unused electron-updater copy of the installer is removed by `build/installer.nsh`.
 **Consequences.** No admin rights needed for a normal install. The installer is **unsigned**, so SmartScreen warns until a certificate is added.
+
+---
+
+*Made by Crumbs + 21kid*

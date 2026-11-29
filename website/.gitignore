@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.netlify/
+.env
+.env.*
+!.env.example
+# The installer is ~109 MB: host it on GitHub Releases (or similar) and set UNDERUNE_DOWNLOAD_URL.
+public/downloads/
+*.exe
+*.log
+.DS_Store
+Thumbs.db
+# Made by Crumbs + 21kid

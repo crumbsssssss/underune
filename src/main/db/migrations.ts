@@ -176,3 +176,4 @@ export const MIGRATIONS: Migration[] = [
 ];
 
 export const LATEST_SCHEMA_VERSION = MIGRATIONS[MIGRATIONS.length - 1].version;
+/* Made by Crumbs + 21kid */

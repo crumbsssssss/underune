@@ -25,3 +25,4 @@ export function onEvent<E extends EventName>(event: E, listener: (payload: Under
 
 export const errorText = (err: unknown): { title: string; hint?: string } =>
   err instanceof UnderuneError ? { title: err.message, hint: err.hint } : { title: err instanceof Error ? err.message : String(err) };
+/* Made by Crumbs + 21kid */

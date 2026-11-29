@@ -12,3 +12,7 @@ tags: [feature, instances]
 - **Running several:** Deltarune instances can run together; Undertale instances with separate saves one at a time (see [[Undertale Integration]]). Shared-save instances share the real save folder, and the UI warns about it.
 
 Teaching note: [[How Instances Work]] · Code: `src/main/instances/instanceManager.ts`
+
+---
+
+*Made by Crumbs + 21kid*

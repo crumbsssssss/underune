@@ -513,3 +513,4 @@ export async function encodeVcdiff(source: Uint8Array, target: Uint8Array, opts:
   }
   return { patch, copiedBytes, addedBytes };
 }
+/* Made by Crumbs + 21kid */

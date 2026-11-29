@@ -234,3 +234,4 @@ export class GameJoltProvider implements ModProvider {
     return { url, fileName: file.fileName, sizeBytes: file.sizeBytes, checksum: null, sourceScan: null, containsExecutable: null };
   }
 }
+/* Made by Crumbs + 21kid */

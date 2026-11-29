@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>FAQ - Underune</title>
+    <meta name="description" content="Answers about Underune: does it include the games, will it change my files, why Windows warns about the installer, Mac and Linux, instances, saves, mods and the Deltarune Demo." />
+    <meta property="og:title" content="Underune FAQ" />
+    <meta property="og:description" content="Common questions about Underune, the launcher and mod manager for Undertale and Deltarune." />
+    <!-- @include head -->
+  </head>
+  <body data-page="faq">
+    <!-- @include header -->
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>FAQ</p>
+          <h1 data-reveal style="--delay:.05s">Questions, <span class="grad-text">answered</span></h1>
+          <p class="lead" data-reveal style="--delay:.1s">Can't find yours? The <a class="text-link" href="/guide/#troubleshooting">troubleshooting guide</a> covers the most common problems.</p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container container--narrow">
+          <h2 class="eyebrow" style="margin-top:0">The basics</h2>
+          <div class="faq" data-reveal>
+            <details id="what-is-it">
+              <summary>What is Underune?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>A Windows app that launches Undertale and Deltarune, lets you pick a Deltarune chapter, keeps modded setups in separate instances, installs mods and modpacks, and connects to an optional community server for sharing mods.</p></div>
+            </details>
+            <details id="includes-games">
+              <summary>Does Underune include the games?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>No. Underune never distributes game files. It works with the copies you've installed through Steam (or the free official Deltarune Demo). Mods that change game data are shared as xdelta patches, so no game files are passed around.</p></div>
+            </details>
+            <details id="changes-files">
+              <summary>Will it change my Steam installation or save files?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Your Steam installation is never written to. Mods only go into <strong>instances</strong> (private copies). Vanilla launches use your normal installation and saves. Instances with separate saves keep their progress apart from your normal saves.</p></div>
+            </details>
+            <details id="platforms">
+              <summary>Does it work on macOS, Linux or Steam Deck?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Not yet. Underune %%VERSION%% is built and tested for Windows 10/11 (64-bit) only. Other platforms are on the <a class="text-link" href="/changelog/#roadmap">roadmap</a>.</p></div>
+            </details>
+            <details id="language">
+              <summary>Which languages are supported?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>English only for now. Translations are planned.</p></div>
+            </details>
+          </div>
+
+          <h2 class="eyebrow mt-l">Installing</h2>
+          <div class="faq" data-reveal>
+            <details id="smartscreen">
+              <summary>Why does Windows say "Windows protected your PC"?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>The installer isn't code-signed yet, so Microsoft SmartScreen doesn't recognise it. Click <strong>More info</strong>, check the app name is <code>%%FILE_NAME%%</code>, then <strong>Run anyway</strong>. You can also compare the file's SHA-256 checksum with the one on the <a class="text-link" href="/download/">download page</a>.</p></div>
+            </details>
+            <details id="admin">
+              <summary>Do I need administrator rights?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>No. Choose <strong>Only for me</strong> during setup and no administrator rights are needed. Underune itself always runs as a normal user.</p></div>
+            </details>
+            <details id="uninstall">
+              <summary>How do I uninstall it, and what happens to my data?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Windows Settings &rarr; Apps &rarr; Underune &rarr; Uninstall. Your instances, mods and settings in <code>%APPDATA%\Underune</code> are kept so a reinstall picks up where you left off. Delete that folder to remove them too.</p></div>
+            </details>
+            <details id="not-detected">
+              <summary>My game isn't detected. What now?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Press <strong>Rescan Steam</strong> on the Games page. If the game lives outside Steam's libraries, choose its folder in <strong>Settings &rarr; Games &rarr; Change&hellip;</strong>. Underune verifies the files before accepting the location, so a folder with missing files is reported as damaged rather than shown as installed.</p></div>
+            </details>
+          </div>
+
+          <h2 class="eyebrow mt-l">Playing</h2>
+          <div class="faq" data-reveal>
+            <details id="chapters">
+              <summary>How does chapter selection work?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Underune starts the chosen chapter the same way Deltarune's own chapter select does, so music, saves and returning to the menu behave normally. Only chapters found on your PC are offered. If you turn on <em>Start Vanilla through Steam</em>, Vanilla Deltarune opens the in-game chapter select instead, because Steam has to start the game itself.</p></div>
+            </details>
+            <details id="chapter-5">
+              <summary>Why does one chapter say "Title not named in game data"?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Underune reads chapter titles from the game's own text. When a chapter's title isn't stored there, Underune says so instead of inventing one.</p></div>
+            </details>
+            <details id="demo">
+              <summary>I don't own Deltarune. Can I still use Underune?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Yes. Underune supports the official free <strong>Deltarune Demo</strong>: install it through Steam from Settings &rarr; Games, and it appears in the Deltarune slot labelled DEMO. It has its own instances and mods, and the chapter list only shows chapters the demo contains. See the <a class="text-link" href="/guide/#deltarune-demo">Deltarune Demo guide</a>.</p></div>
+            </details>
+            <details id="instances">
+              <summary>What is an instance?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>A private copy of a game with its own mods and, optionally, its own saves. You can have a vanilla setup, a modded run and a speedrun setup side by side without them affecting each other.</p></div>
+            </details>
+            <details id="multiple">
+              <summary>Can I run several instances at once?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Deltarune instances can run at the same time. Undertale instances with separate saves run one at a time, because Undertale always uses the same save folder and Underune swaps it safely while the game runs. Undertale instances also need Steam running.</p></div>
+            </details>
+          </div>
+
+          <h2 class="eyebrow mt-l">Mods &amp; community</h2>
+          <div class="faq" data-reveal>
+            <details id="mod-sources">
+              <summary>Where do mods come from?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>GameBanana, Game Jolt, an Underune community server, or a file on your PC (zip, 7z, rar or xdelta). Mods are made by their own creators &mdash; Underune just installs them safely.</p></div>
+            </details>
+            <details id="mod-safety">
+              <summary>Is it safe to install mods?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Underune verifies checksums where the source provides them, reads archives safely, refuses to install or run executables and scripts, backs up original files and rolls back failed installs. Still, community content is made by other people: only install mods you trust.</p></div>
+            </details>
+            <details id="undo">
+              <summary>A mod broke my game. How do I undo it?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Open <strong>My Mods</strong>: disable or uninstall the mod (the original files are restored), roll back to a restore point, or use <strong>Restore original files</strong>. Your Steam installation was never changed, so Vanilla always works.</p></div>
+            </details>
+            <details id="community">
+              <summary>How do I use the community features?<span class="faq__icon" aria-hidden="true"></span></summary>
+              <div class="faq__body"><p>Enter a server address in <strong>Settings &rarr; Community</strong>, then register or sign in. No public server is hosted yet; the server software is part of the Underune project for anyone who wants to run one.</p></div>
+            </details>
+          </div>
+
+          <div class="callout mt-l" data-reveal>
+            <i data-icon="info" data-size="18"></i>
+            <span>Underune is an unofficial, fan-made tool by Crumbs and 21kid. It isn't affiliated with Toby Fox, Valve or Steam.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>
+<!-- Made by Crumbs + 21kid -->

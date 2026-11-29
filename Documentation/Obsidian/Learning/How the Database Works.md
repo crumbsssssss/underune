@@ -19,3 +19,7 @@ One row (`key = 'app'`) holds all settings as JSON. `sanitizeSettings` merges it
 The `secrets` table stores the community token as `enc:<base64>` (DPAPI-encrypted via Electron safeStorage). Decrypted values are cached in memory only.
 
 Design reference: [[Database Design]]
+
+---
+
+*Made by Crumbs + 21kid*

@@ -36,3 +36,7 @@ Settings → Appearance: **Purple** (default), **Cherry Blossom**, **Night Bloss
 
 ## Problems?
 Settings → Advanced → **Logs** (copy/export). Verify a game or instance from the Games/Instances pages. See [[Release Notes]] → Known limitations.
+
+---
+
+*Made by Crumbs + 21kid*

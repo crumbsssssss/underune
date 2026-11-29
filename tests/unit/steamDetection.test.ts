@@ -148,3 +148,4 @@ describe('Steam artwork cache', () => {
     expect(findSteamArtwork(root, 1690940)).toEqual({ hero: null, logo: null, portrait: null });
   });
 });
+/* Made by Crumbs + 21kid */

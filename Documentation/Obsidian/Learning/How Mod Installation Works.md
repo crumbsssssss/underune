@@ -24,3 +24,7 @@ Because enabling, disabling, reordering and uninstalling are all the same operat
 At start-up, `recoverInterrupted()` finds a leftover `txn.json` and finishes or rolls back.
 
 Feature note: [[Mod Management]] · Patches: `vcdiff.ts` implements RFC 3284 plus xdelta3's checksum rules.
+
+---
+
+*Made by Crumbs + 21kid*

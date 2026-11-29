@@ -56,3 +56,4 @@ export const unixToIso = (s: number | null | undefined): string | null =>
   typeof s === 'number' && s > 0 ? new Date(s * 1000).toISOString() : null;
 
 export const clamp = (v: number, min: number, max: number): number => Math.min(max, Math.max(min, v));
+/* Made by Crumbs + 21kid */

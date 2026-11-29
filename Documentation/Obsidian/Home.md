@@ -36,3 +36,7 @@ tags: [home, index]
 |---|---|
 | ![[20-home-panels.png]] Home (Purple) | ![[34-settings-appearance.png]] Five themes |
 | ![[04-chapter-selector.png]] Chapter selector | ![[07-mods-gamebanana.png]] GameBanana mods |
+
+---
+
+*Made by Crumbs + 21kid*

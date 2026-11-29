@@ -73,3 +73,4 @@ describe('VDF parser', () => {
     expect(legacy).toEqual([{ path: 'D:\\SteamLibrary', label: '', appIds: [] }]);
   });
 });
+/* Made by Crumbs + 21kid */

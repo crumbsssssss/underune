@@ -20,3 +20,7 @@ tags: [testing]
 
 ## Commands
 `npm run typecheck` · `npm test` · `npm run build && npm run test:e2e` · packaged: set `UNDERUNE_E2E_EXE=release/win-unpacked/Underune.exe`.
+
+---
+
+*Made by Crumbs + 21kid*

@@ -31,3 +31,7 @@ Underune uses **SQLite** through Node's built-in `node:sqlite` (`src/main/db/dat
 
 ## Not in the database
 Game files, mod files and saves are files on disk (`instances/`, `mods/`, `save-vault/`). The database only stores what they are and where they are.
+
+---
+
+*Made by Crumbs + 21kid*

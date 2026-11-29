@@ -20,3 +20,7 @@ tags: [feature, launch]
 Chapter *N* starts `DELTARUNE.exe -game data.win launcher` inside `chapterN_windows` — exactly what the game's chapter select does. See [[Chapter Selection]].
 
 Teaching note: [[How Game Launching Works]]
+
+---
+
+*Made by Crumbs + 21kid*

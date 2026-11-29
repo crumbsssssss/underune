@@ -40,3 +40,7 @@ tags: [glossary]
 **Vanilla** — the original, unmodified game, started from its Steam folder.
 
 **VCDIFF / xdelta** — a binary patch format (RFC 3284) that describes how to turn one file into another. Underune reads and writes it. See [[Publishing System]].
+
+---
+
+*Made by Crumbs + 21kid*

@@ -28,3 +28,7 @@ Underune is credited to **Crumbs and 21kid** ("Made By Crumbs And 21kid" footer 
 
 ## Status
 Version **0.1.0**. Windows x64 installer: `release/Underune-Setup-0.1.0.exe`. See [[Release Notes]] and [[Development Roadmap]].
+
+---
+
+*Made by Crumbs + 21kid*

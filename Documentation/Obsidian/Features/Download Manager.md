@@ -13,3 +13,7 @@ tags: [feature, downloads]
 - Progress, speed and size in the Downloads page, the Home panel and the sidebar Activity list.
 
 Code: `src/main/downloads/downloadManager.ts` · Tests: `tests/integration/downloads.test.ts`
+
+---
+
+*Made by Crumbs + 21kid*

@@ -196,3 +196,4 @@ export async function freeSpace(p: string): Promise<number | null> {
 
 export const newId = (): string => crypto.randomUUID();
 export const nowIso = (): string => new Date().toISOString();
+/* Made by Crumbs + 21kid */

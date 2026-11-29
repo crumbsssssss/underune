@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>Interactive Preview - Underune</title>
+    <meta name="description" content="Try Underune in your browser: switch between Home, Games, chapter selection, Steam detection, instances, downloads, settings and all five themes - no download needed." />
+    <meta property="og:title" content="Try Underune in your browser" />
+    <meta property="og:description" content="An interactive recreation of the Underune launcher plus real screenshots of every page." />
+    <!-- @include head -->
+  </head>
+  <body data-page="preview">
+    <!-- @include header -->
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Interactive preview</p>
+          <h1 data-reveal style="--delay:.05s">Take Underune for a <span class="grad-text">test drive</span></h1>
+          <p class="lead" data-reveal style="--delay:.1s">Everything below runs in your browser. Launch games, choose a Deltarune chapter, run a Steam scan, create an instance or change the theme &mdash; nothing to install.</p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top" aria-labelledby="preview-title">
+        <div class="container container--wide">
+          <h2 id="preview-title" class="sr-only">Launcher preview</h2>
+          <div class="preview-controls" data-reveal>
+            <div class="seg" role="group" aria-label="Preview screens">
+              <button type="button" data-go="home"><i data-icon="home" data-size="15"></i>Home</button>
+              <button type="button" data-go="games"><i data-icon="gamepad" data-size="15"></i>Games</button>
+              <button type="button" data-go="chapter"><i data-icon="book" data-size="15"></i>Chapters</button>
+              <button type="button" data-go="scan"><i data-icon="scan" data-size="15"></i>Detection</button>
+              <button type="button" data-go="instances"><i data-icon="layers" data-size="15"></i>Instances</button>
+              <button type="button" data-go="downloads"><i data-icon="download" data-size="15"></i>Downloads</button>
+              <button type="button" data-go="settings"><i data-icon="settings" data-size="15"></i>Settings</button>
+              <button type="button" data-go="themes"><i data-icon="palette" data-size="15"></i>Themes</button>
+              <button type="button" data-go="mods"><i data-icon="puzzle" data-size="15"></i>Mods</button>
+            </div>
+            <div class="seg" role="group" aria-label="Installation scenario">
+              <span class="seg__label">Scenario</span>
+              <button type="button" data-scenario="both">Both games</button>
+              <button type="button" data-scenario="demo">Demo only</button>
+              <button type="button" data-scenario="none">Nothing found</button>
+            </div>
+          </div>
+
+          <div class="preview-frame" data-reveal="scale">
+            <div data-launcher="full"></div>
+            <noscript><img src="/screenshots/instances.webp" alt="Underune Instances page" width="1480" height="920" /></noscript>
+          </div>
+
+          <div class="preview-note">
+            <span><i data-icon="info" data-size="15"></i> An interactive recreation built from the real app's layout, wording and themes. Game artwork is replaced with original illustrations.</span>
+            <span><i data-icon="check" data-size="15"></i> Pages marked "Real screenshot" show the actual app.</span>
+          </div>
+          <p class="preview-note mobile-note"><span><i data-icon="monitor" data-size="15"></i> Underune is a desktop app, so the preview is scaled down on phones. Use the buttons above to switch screens.</span></p>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="try-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Things to try</p>
+            <h2 id="try-title" class="section-title">Five minutes, five discoveries</h2>
+          </header>
+          <div class="mini-grid" data-stagger>
+            <div class="card" data-reveal><span class="icon-tile icon-tile--dr"><i data-icon="book" data-size="20"></i></span><h3>Pick a chapter</h3><p>On Home, press <strong>Select Chapter</strong> on the Deltarune card, choose Chapter 4 and launch it.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="scan" data-size="20"></i></span><h3>Rescan Steam</h3><p>Open <strong>Games</strong> and press <strong>Rescan Steam</strong> to watch every detection step.</p></div>
+            <div class="card" data-reveal><span class="icon-tile icon-tile--ut"><i data-icon="lock" data-size="20"></i></span><h3>Switch scenarios</h3><p>Choose <strong>Demo only</strong> or <strong>Nothing found</strong> to see locked games and the Deltarune Demo fallback.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="layers" data-size="20"></i></span><h3>Create an instance</h3><p>In <strong>Instances</strong>, create a private copy and watch it being prepared.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="palette" data-size="20"></i></span><h3>Change the theme</h3><p>Settings &rarr; Appearance: try Cherry Blossom, Crimson or a custom accent.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="download" data-size="20"></i></span><h3>Pause a download</h3><p>Downloads can be paused, resumed and cancelled &mdash; and only finish once verified.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="screenshots" aria-labelledby="shots-title">
+        <div class="container">
+          <header class="section-head section-head--center" data-reveal>
+            <p class="eyebrow">Real screenshots</p>
+            <h2 id="shots-title" class="section-title">The actual app, <span class="grad-text">page by page</span></h2>
+            <p class="section-lead">Captured from Underune 0.1.0 on Windows 11. Click any image to enlarge it.</p>
+          </header>
+          <div class="gallery" data-stagger>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/chapter-selector.webp" tabindex="0" role="button" aria-label="Enlarge: Chapter selector"><img src="/screenshots/chapter-selector-960.webp" alt="Deltarune chapter selector with chapters 1 to 5" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Chapter selector</b><span>Chapters found on disk, with titles from the game's data.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/instances.webp" tabindex="0" role="button" aria-label="Enlarge: Instances"><img src="/screenshots/instances-960.webp" alt="Instances page with a Deltarune and an Undertale instance" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Instances</b><span>Private copies with separate saves.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/settings-games.webp" tabindex="0" role="button" aria-label="Enlarge: Game locations settings"><img src="/screenshots/settings-games-960.webp" alt="Settings, Games: detected game locations and Deltarune Demo options" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Game detection</b><span>Every location, with Change&hellip; and Verify.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/games-demo.webp" tabindex="0" role="button" aria-label="Enlarge: Deltarune Demo page"><img src="/screenshots/games-demo-960.webp" alt="Games page showing the Deltarune Demo tab" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Deltarune Demo</b><span>Kept separate; install it free through Steam.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/my-mods.webp" tabindex="0" role="button" aria-label="Enlarge: My Mods"><img src="/screenshots/my-mods-960.webp" alt="My Mods page with an installed mod, load order and installation history" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>My Mods</b><span>Toggle, reorder, restore originals.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/downloads.webp" tabindex="0" role="button" aria-label="Enlarge: Downloads"><img src="/screenshots/downloads-960.webp" alt="Downloads page" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Downloads</b><span>Queue, resume and checksum verification.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/modpacks.webp" tabindex="0" role="button" aria-label="Enlarge: Modpacks"><img src="/screenshots/modpacks-960.webp" alt="Modpacks page" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Modpacks</b><span>All-or-nothing installs, import and export.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/publish-wizard.webp" tabindex="0" role="button" aria-label="Enlarge: Publish wizard"><img src="/screenshots/publish-wizard-960.webp" alt="Publish wizard validating a mod archive" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Publish</b><span>Files are checked before they can be submitted.</span></figcaption>
+            </figure>
+            <figure data-reveal>
+              <div class="shot shot--zoom" data-zoom="/screenshots/settings-appearance.webp" tabindex="0" role="button" aria-label="Enlarge: Appearance settings"><img src="/screenshots/settings-appearance-960.webp" alt="Appearance settings with five themes and accent colours" width="960" height="597" loading="lazy" decoding="async" /></div>
+              <figcaption><b>Appearance</b><span>Five themes, accent colour, effects.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight cta">
+        <div class="container">
+          <h2 class="section-title" data-reveal>Like what you see?</h2>
+          <div class="cta__actions" data-reveal>
+            <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link><i data-icon="download" data-size="20"></i><span class="btn__stack"><span>Download Underune %%VERSION%%</span><span class="btn__sub">Windows 10/11 · %%SIZE_MB%% MB</span></span></a>
+            <a class="btn btn--ghost btn--lg" href="/features/"><span>Explore all features</span><i data-icon="arrowRight" data-size="18"></i></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>
+<!-- Made by Crumbs + 21kid -->

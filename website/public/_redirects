@@ -1,0 +1,9 @@
+# Friendly aliases (Cloudflare Pages and Netlify both read this file).
+# Every page is a real HTML file, so no SPA fallback is needed; unknown URLs get /404.html.
+/downloads       /download/   301
+/install         /guide/      301
+/installation    /guide/      301
+/setup           /guide/      301
+/home            /            301
+/release-notes   /changelog/  301
+# Made by Crumbs + 21kid

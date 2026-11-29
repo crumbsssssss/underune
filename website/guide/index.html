@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>Installation Guide - Underune</title>
+    <meta name="description" content="Step-by-step: download and install Underune on Windows, get past the SmartScreen warning, let it detect Undertale and Deltarune, set up instances and use the Deltarune Demo when the full game isn't installed." />
+    <meta property="og:title" content="How to install Underune" />
+    <meta property="og:description" content="Six steps from download to playing, plus the Deltarune Demo option and troubleshooting." />
+    <!-- @include head -->
+  </head>
+  <body data-page="guide">
+    <!-- @include header -->
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Installation guide</p>
+          <h1 data-reveal style="--delay:.05s">From download to <span class="grad-text">playing</span> in six steps</h1>
+          <p class="lead" data-reveal style="--delay:.1s">Takes about two minutes. You'll need Windows 10 or 11 and Undertale or Deltarune from Steam &mdash; or the free Deltarune Demo.</p>
+          <nav class="toc" aria-label="On this page" data-reveal style="--delay:.15s">
+            <a href="#step-1">1 · Download</a><a href="#step-2">2 · Open</a><a href="#step-3">3 · Install</a><a href="#step-4">4 · Launch</a><a href="#step-5">5 · Detect</a><a href="#step-6">6 · Play</a><a href="#deltarune-demo">Deltarune Demo</a><a href="#troubleshooting">Troubleshooting</a>
+          </nav>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container">
+          <ol class="steps">
+            <li class="step" id="step-1">
+              <div class="step__text" data-reveal>
+                <span class="step__num">1</span>
+                <h2>Download the installer</h2>
+                <p>Get <strong>%%FILE_NAME%%</strong> (%%SIZE_MB%% MB) from the download page. Your browser saves it to your Downloads folder.</p>
+                <p>Want to be sure the file arrived intact? Compare its SHA-256 checksum with the one on the <a class="text-link" href="/download/">download page</a>.</p>
+                <a class="btn btn--primary mt-m" href="%%DOWNLOAD_URL%%" data-download-link><i data-icon="download" data-size="18"></i><span>Download %%VERSION%%</span></a>
+              </div>
+              <div class="illus" data-reveal="scale" aria-hidden="true">
+                <div class="fake-dl">
+                  <div class="fake-dl__h">Downloads</div>
+                  <div class="fake-dl__row"><img src="/images/logo.svg" alt="" width="34" height="34" /><div style="flex:1"><b>%%FILE_NAME%%</b><small>%%SIZE_MB%% MB</small><div class="fake-dl__bar"><span></span></div></div></div>
+                </div>
+                <span class="illus__tag">Illustration</span>
+              </div>
+            </li>
+
+            <li class="step" id="step-2">
+              <div class="step__text" data-reveal>
+                <span class="step__num">2</span>
+                <h2>Open the installer</h2>
+                <p>Double-click the file. Because the installer isn't code-signed yet, Windows may show <strong>"Windows protected your PC"</strong>.</p>
+                <ul class="check-list">
+                  <li>Click <strong>More info</strong>.</li>
+                  <li>Check that the app is <strong>%%FILE_NAME%%</strong>, then click <strong>Run anyway</strong>.</li>
+                </ul>
+                <p class="mt-m">This is normal for new, unsigned apps. Code signing is planned.</p>
+              </div>
+              <div class="illus" data-reveal="scale" aria-hidden="true">
+                <div class="fake-smart">
+                  <h4>Windows protected your PC</h4>
+                  <p>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.</p>
+                  <p>App: %%FILE_NAME%%<br />Publisher: Unknown publisher</p>
+                  <div class="fake-smart__btns"><span class="is-hl">Run anyway</span><span>Don't run</span></div>
+                </div>
+                <span class="illus__tag">Illustration · appears after "More info"</span>
+              </div>
+            </li>
+
+            <li class="step" id="step-3">
+              <div class="step__text" data-reveal>
+                <span class="step__num">3</span>
+                <h2>Follow the installer</h2>
+                <p>The setup asks two simple questions:</p>
+                <ul class="check-list">
+                  <li><strong>Who to install for</strong> &mdash; choose <em>Only for me</em> (recommended, no administrator rights) or <em>Anyone who uses this computer</em>.</li>
+                  <li><strong>Where to install</strong> &mdash; keep the default folder or pick your own.</li>
+                </ul>
+                <p class="mt-m">Click <strong>Install</strong>. Desktop and Start-menu shortcuts are created, and Underune starts when setup finishes.</p>
+              </div>
+              <div class="illus" data-reveal="scale" aria-hidden="true">
+                <div class="fake-setup">
+                  <div class="fake-setup__side"><img src="/images/logo.svg" alt="" width="64" height="64" /></div>
+                  <div class="fake-setup__main">
+                    <h4>Choose Installation Options</h4>
+                    <p>Who should this application be installed for?</p>
+                    <div class="fake-radio"><i></i> Anyone who uses this computer</div>
+                    <div class="fake-radio is-on"><i></i> Only for me</div>
+                    <div class="fake-setup__btns"><span>&lt; Back</span><span class="is-hl">Next &gt;</span><span>Cancel</span></div>
+                  </div>
+                </div>
+                <span class="illus__tag">Illustration</span>
+              </div>
+            </li>
+
+            <li class="step" id="step-4">
+              <div class="step__text" data-reveal>
+                <span class="step__num">4</span>
+                <h2>Open Underune</h2>
+                <p>Underune opens automatically after installing. Next time, use the <strong>Underune</strong> shortcut on your desktop or search for it in the Start menu.</p>
+                <p>Underune itself never needs administrator rights.</p>
+              </div>
+              <div class="illus" data-reveal="scale" aria-hidden="true">
+                <div class="fake-desktop">
+                  <div class="fake-icon is-hl"><img src="/images/logo.svg" alt="" width="60" height="60" />Underune</div>
+                  <div class="fake-start">
+                    <div class="fake-start__search">Search: underune</div>
+                    <div class="fake-start__hit"><img src="/images/logo.svg" alt="" width="26" height="26" /><div>Underune<br /><small style="color:#aaa">App</small></div></div>
+                  </div>
+                </div>
+                <span class="illus__tag">Illustration</span>
+              </div>
+            </li>
+
+            <li class="step" id="step-5">
+              <div class="step__text" data-reveal>
+                <span class="step__num">5</span>
+                <h2>Let Underune detect your games</h2>
+                <p>On first start Underune scans Steam: it finds every library folder on every drive, reads the game manifests and verifies the files. Detected games appear on <strong>Home</strong> with their version.</p>
+                <ul class="check-list">
+                  <li>Game missing? Go to <strong>Games &rarr; Rescan Steam</strong>.</li>
+                  <li>Installed outside Steam's libraries? Use <strong>Settings &rarr; Games &rarr; Change&hellip;</strong> and pick the folder. It's verified before it's saved.</li>
+                  <li>Games that aren't found stay locked &mdash; Underune never launches an unverified installation.</li>
+                </ul>
+              </div>
+              <figure class="shot shot--zoom" data-reveal="scale" data-zoom="/screenshots/settings-games.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: detected game locations">
+                <img src="/screenshots/settings-games-960.webp" alt="Settings, Games: Undertale and Deltarune detected with their Steam locations" width="960" height="597" loading="lazy" decoding="async" />
+                <span class="shot__tag">Real screenshot</span>
+              </figure>
+            </li>
+
+            <li class="step" id="step-6">
+              <div class="step__text" data-reveal>
+                <span class="step__num">6</span>
+                <h2>Configure and start playing</h2>
+                <ul class="check-list">
+                  <li>On a game card, pick <strong>Vanilla</strong> or an instance and press <strong>Launch</strong>.</li>
+                  <li>For Deltarune, press <strong>Select Chapter</strong> to start a specific chapter, or keep <em>In-game menu</em>.</li>
+                  <li>Want mods? <strong>Instances &rarr; Create Instance</strong> makes a private copy, then install mods into it from <strong>Mods</strong>.</li>
+                  <li>Personalise theme, notifications, downloads and more in <strong>Settings</strong>.</li>
+                </ul>
+                <a class="link-arrow mt-m" href="/preview/">Practise in the live preview <i data-icon="arrowRight" data-size="16"></i></a>
+              </div>
+              <figure class="shot shot--zoom" data-reveal="scale" data-zoom="/screenshots/instances.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: instances">
+                <img src="/screenshots/instances-960.webp" alt="Instances page with Launch and Add mods buttons" width="960" height="597" loading="lazy" decoding="async" />
+                <span class="shot__tag">Real screenshot</span>
+              </figure>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <div class="divider-pixels" aria-hidden="true"></div>
+
+      <section class="section" id="deltarune-demo">
+        <div class="container spotlight">
+          <div class="spotlight__text" data-reveal>
+            <p class="eyebrow eyebrow--dr">No full Deltarune?</p>
+            <h2 class="section-title">Use the Deltarune Demo</h2>
+            <p class="section-lead">If Underune doesn't find the full game, the Deltarune section offers the official free demo instead of staying locked.</p>
+            <ol class="check-list check-list--dr">
+              <li>Open <strong>Settings &rarr; Games &rarr; Deltarune Demo</strong>.</li>
+              <li>Make sure <strong>Show the Deltarune Demo</strong> and <strong>Use the demo when the full game is missing</strong> are on.</li>
+              <li>Click <strong>Install via Steam</strong> &mdash; Steam installs the free demo. Already have it somewhere else? Use <strong>Locate demo&hellip;</strong>.</li>
+              <li>Back in Underune, press <strong>Rescan Steam</strong>. Home now shows the demo in the Deltarune slot, labelled <strong>DEMO</strong>.</li>
+              <li><strong>Select Chapter</strong> lists only the chapters included in the demo.</li>
+            </ol>
+            <div class="callout mt-m"><i data-icon="info" data-size="18"></i><span>The demo keeps <strong>its own instances, mods and settings</strong>. When you install the full game later, Underune detects it, tells you it's unlocked and switches the Deltarune slot back &mdash; nothing is mixed.</span></div>
+          </div>
+          <figure class="shot shot--zoom" data-reveal="scale" data-zoom="/screenshots/games-demo.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: Deltarune Demo tab">
+            <img src="/screenshots/games-demo-960.webp" srcset="/screenshots/games-demo-960.webp 960w, /screenshots/games-demo.webp 1480w" sizes="(max-width: 900px) 100vw, 640px" alt="Games page, Deltarune Demo tab with Install free demo via Steam" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight" id="troubleshooting">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Troubleshooting</p>
+            <h2 class="section-title">If something doesn't work</h2>
+          </header>
+          <div class="trouble" data-stagger>
+            <div class="card" data-reveal><h3>A game shows "Not installed"</h3><p>Make sure Steam finished installing it, then press <strong>Rescan Steam</strong>. If it lives outside Steam's libraries, set it with <strong>Settings &rarr; Games &rarr; Change&hellip;</strong>.</p></div>
+            <div class="card" data-reveal><h3>A game shows "Damaged"</h3><p>Required files are missing or unreadable. Use <strong>Verify integrity of game files</strong> in Steam, then <strong>Verify</strong> in Underune.</p></div>
+            <div class="card" data-reveal><h3>An Undertale instance won't start</h3><p>Start Steam first &mdash; Undertale instances need it running. Only one Undertale instance with separate saves can run at a time.</p></div>
+            <div class="card" data-reveal><h3>An xdelta patch won't apply</h3><p>Some patches use secondary compression. Point <strong>Settings &rarr; Mods &amp; backups &rarr; xdelta3</strong> at an <code>xdelta3.exe</code>.</p></div>
+            <div class="card" data-reveal><h3>A mod broke an instance</h3><p>In <strong>My Mods</strong>, disable the mod, use a <strong>restore point</strong>, or <strong>Restore original files</strong>. Your Steam installation is never touched.</p></div>
+            <div class="card" data-reveal><h3>Need to report a bug</h3><p>Open <strong>Settings &rarr; Advanced &rarr; Logs</strong> and use <strong>Export diagnostics</strong>. Logs never contain passwords or tokens.</p></div>
+          </div>
+          <p class="center-link" data-reveal><a class="btn btn--ghost" href="/faq/">More answers in the FAQ <i data-icon="arrowRight" data-size="16"></i></a></p>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>
+<!-- Made by Crumbs + 21kid -->

@@ -136,3 +136,4 @@ export const vdfObject = (obj: VdfObject | undefined, key: string): VdfObject | 
   const v = vdfGet(obj, key);
   return v && typeof v === 'object' ? v : undefined;
 };
+/* Made by Crumbs + 21kid */

@@ -131,3 +131,4 @@ export function htmlToText(html: string | null | undefined): string {
     .replace(/\n{3,}/g, '\n\n')
     .trim();
 }
+/* Made by Crumbs + 21kid */

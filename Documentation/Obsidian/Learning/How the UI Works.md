@@ -24,3 +24,7 @@ When a request depends on changing inputs (search, source, sort), ignore replies
 Buttons have labels (`aria-label` for icon buttons), toggles are `role="switch"`, focus is visible, text contrast was checked in every theme.
 
 Related: [[Frontend Architecture]] · [[Themes]]
+
+---
+
+*Made by Crumbs + 21kid*

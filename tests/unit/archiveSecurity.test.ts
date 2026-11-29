@@ -126,3 +126,4 @@ describe('7z archives (WebAssembly 7-Zip, in-memory)', () => {
     ]);
   });
 });
+/* Made by Crumbs + 21kid */

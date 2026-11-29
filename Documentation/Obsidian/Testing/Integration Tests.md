@@ -14,3 +14,7 @@ tags: [testing, integration]
 | `community.test.ts` | the real community server in-process: accounts and rules, publishing with uploads, moderation, permissions, genuine download counts, reports, modpacks |
 
 Helpers: `tests/helpers/fixtures.ts` (fake Steam + games), `zip.ts` (zip/7z writers incl. malicious archives), `server.ts` (local HTTP), `context.ts` (service context), `electron-stub.ts`.
+
+---
+
+*Made by Crumbs + 21kid*

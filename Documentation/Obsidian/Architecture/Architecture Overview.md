@@ -36,3 +36,7 @@ See [[Application Structure]] for the folder tree and [[Project File Guide]] for
 
 ## Technology
 Electron 45 · React 19 · TypeScript 7 · Zustand · lucide-react · electron-vite/Vite · Vitest · Playwright · electron-builder (NSIS) · yauzl/yazl · 7z-wasm. Decisions: [[Architecture Decision Records]].
+
+---
+
+*Made by Crumbs + 21kid*

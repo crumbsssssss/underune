@@ -104,3 +104,4 @@ export function sniffArchiveType(head: Uint8Array): 'zip' | '7z' | 'rar' | 'vcdi
   if (head.length >= 4 && head[0] === 0xd6 && head[1] === 0xc3 && head[2] === 0xc4 && head[3] === 0x00) return 'vcdiff';
   return null;
 }
+/* Made by Crumbs + 21kid */

@@ -24,3 +24,7 @@ npm run build && npm run test:e2e                                   # dev build
 set UNDERUNE_E2E_EXE=release/win-unpacked/Underune.exe && npx playwright test   # packaged
 ```
 The same suite also ran against a copy **installed by the real setup.exe**. Results: [[Test Results]].
+
+---
+
+*Made by Crumbs + 21kid*

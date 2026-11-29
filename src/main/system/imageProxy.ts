@@ -78,3 +78,4 @@ export class ImageProxy {
     return (await stat(file)).size;
   }
 }
+/* Made by Crumbs + 21kid */

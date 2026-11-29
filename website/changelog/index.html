@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>Changelog &amp; Release Notes - Underune</title>
+    <meta name="description" content="Release notes for Underune: version %%VERSION%% highlights, known limitations and what is planned next." />
+    <meta property="og:title" content="Underune changelog" />
+    <meta property="og:description" content="What's new in Underune %%VERSION%%, known limitations and the roadmap." />
+    <!-- @include head -->
+  </head>
+  <body data-page="changelog">
+    <!-- @include header -->
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Changelog</p>
+          <h1 data-reveal style="--delay:.05s">What's <span class="grad-text">new</span></h1>
+          <p class="lead" data-reveal style="--delay:.1s">Every release, what changed and what we know isn't perfect yet.</p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container container--narrow">
+          <div class="timeline">
+            <article class="release card" id="v%%VERSION%%" data-reveal>
+              <header class="release__head">
+                <h2>Underune %%VERSION%%</h2>
+                <span class="pill pill--purple">Latest</span>
+                <span class="pill">First release</span>
+                <time datetime="%%RELEASE_DATE%%">%%RELEASE_DATE_LONG%%</time>
+              </header>
+              <p>The first public version of Underune: installer <code>%%FILE_NAME%%</code> for Windows 10/11 (64-bit), %%SIZE_MB%% MB.</p>
+
+              <h3>Highlights</h3>
+              <ul class="check-list">
+                <li>Finds <strong>Undertale, Deltarune and the Deltarune Demo</strong> through Steam &mdash; every library, any drive, non-default Steam folders &mdash; and verifies files and versions.</li>
+                <li>Play <strong>Vanilla</strong> or <strong>instances</strong> with their own mods and separate saves.</li>
+                <li><strong>Direct Deltarune chapter launch</strong> for every chapter installed on your PC.</li>
+                <li>Mods from <strong>GameBanana</strong>, <strong>Game Jolt</strong>, an <strong>Underune community server</strong> or a <strong>local file</strong> (zip, 7z, rar, xdelta), with search, categories and sorting.</li>
+                <li>Safe installs: checksum-verified downloads, executable blocking, automatic backups of original files, enable/disable, load order, one-click restore.</li>
+                <li><strong>Modpacks</strong>: all-or-nothing installs, <code>.underunepack</code> import and export.</li>
+                <li><strong>Community</strong>: accounts, creator profiles, publishing with review, reports, announcements, genuine download counts.</li>
+                <li><strong>Five themes</strong>: Purple (default), Cherry Blossom, Night Blossom, Pure White, Crimson; optional custom accent.</li>
+                <li>Live <strong>Activity</strong> list in the sidebar, desktop notifications and a tray option.</li>
+              </ul>
+
+              <h3 id="known-limitations">Known limitations</h3>
+              <ul class="limit-list">
+                <li>The installer is <strong>not code-signed</strong>: Windows SmartScreen shows "Windows protected your PC" &rarr; <em>More info</em> &rarr; <em>Run anyway</em>.</li>
+                <li><strong>Undertale instances need Steam running</strong> (Steam checks ownership), and Undertale instances with separate saves run <strong>one at a time</strong>. Deltarune instances can run together.</li>
+                <li>Game Jolt has no official mod API and provides <strong>no checksums</strong>; Underune shows this and checks archives after download.</li>
+                <li>xdelta patches that use <strong>secondary compression</strong> need an external <code>xdelta3.exe</code> (Settings &rarr; Mods &amp; backups).</li>
+                <li>The <strong>community</strong> needs a server address; no public server is hosted yet.</li>
+                <li><strong>English only.</strong> Only Windows has been built and tested.</li>
+              </ul>
+
+              <h3>Quality</h3>
+              <p>117 of 117 unit and integration tests passing, plus end-to-end tests against the packaged app, on Windows 11 with Node 26 and Electron 45.</p>
+            </article>
+
+            <article class="release release--plan card" id="roadmap" data-reveal>
+              <header class="release__head">
+                <h2>Planned next</h2>
+                <span class="pill">Roadmap</span>
+              </header>
+              <p>Ideas the developers intend to work on. These are plans, not promises or dates.</p>
+              <ul class="todo-list mt-m">
+                <li><strong>Code signing</strong> for the installer, so Windows stops warning.</li>
+                <li><strong>Automatic updates</strong> once releases are hosted online.</li>
+                <li><strong>Translations</strong> &mdash; the interface is English only today.</li>
+                <li><strong>macOS and Linux</strong> builds (the code is portable, but only Windows has been built and tested).</li>
+                <li>A <strong>hosted community server</strong>.</li>
+                <li>Separate Undertale saves for several instances <strong>at the same time</strong>.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>
+<!-- Made by Crumbs + 21kid -->

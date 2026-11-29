@@ -21,3 +21,7 @@ Settings → Games → *Change…* picks a folder; it is verified the same way a
 Detected separately. If the full game is missing, Home can show the demo (clearly labelled). When the full game appears later, a notification says it was unlocked.
 
 Teaching note: [[How Steam Detection Works]] · Code: `src/main/steam/`, `src/main/games/` · Tests: [[Unit Tests]], [[Integration Tests]]
+
+---
+
+*Made by Crumbs + 21kid*

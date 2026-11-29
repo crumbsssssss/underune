@@ -473,8 +473,10 @@ export function mountLauncher(host) {
   }
 
   /* ---------------------------------------------------------------- modals */
+  const emit = () => host.dispatchEvent(new CustomEvent('launcher:change', { detail: { screen: state.screen, scenario: state.scenario, theme: state.theme, modal: state.modal?.type || null }, bubbles: true }));
   function renderModal() {
     const m = state.modal;
+    emit();
     if (!m) { overlay.innerHTML = ''; overlay.classList.remove('is-open'); return; }
     overlay.classList.add('is-open');
     let inner = '';
@@ -551,7 +553,6 @@ export function mountLauncher(host) {
     }
     state._keepScroll = false;
     renderModal();
-    host.dispatchEvent(new CustomEvent('launcher:change', { detail: { screen: state.screen, scenario: state.scenario, theme: state.theme }, bubbles: true }));
   }
 
   /* ---------------------------------------------------------------- downloads ticker */
@@ -776,3 +777,4 @@ export function mountLauncher(host) {
   host.underune = api;
   return api;
 }
+/* Made by Crumbs + 21kid */

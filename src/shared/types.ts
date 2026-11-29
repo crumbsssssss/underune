@@ -716,3 +716,4 @@ export interface PatchCreationResult {
   copiedBytes: number;
   addedBytes: number;
 }
+/* Made by Crumbs + 21kid */

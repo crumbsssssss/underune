@@ -25,3 +25,7 @@ Gives `installdir`, `buildid` and `StateFlags` (bit 4 = fully installed). The ga
 `GameService` stores the result, emits `games.changed`, and the UI updates. Missing or damaged games get a clear status and a fix button (Install via Steam, Verify, Change location).
 
 Try it: Games → *Rescan Steam*. Tests: `tests/unit/steamDetection.test.ts` builds fake Steam folders in temp directories. Feature note: [[Steam Detection]].
+
+---
+
+*Made by Crumbs + 21kid*

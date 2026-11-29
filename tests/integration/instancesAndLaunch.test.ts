@@ -293,3 +293,4 @@ describe('Save swap crash recovery', () => {
     expect(readFileSync(join(localAppData, 'UNDERTALE', 'file0'), 'utf8')).toBe('REAL SAVE: Frisk LV 19');
   });
 });
+/* Made by Crumbs + 21kid */

@@ -14,3 +14,7 @@ tags: [feature, deltarune, chapters]
 - Nothing is hard-coded: a future chapter folder appears automatically.
 
 Teaching note: [[How Chapter Selection Works]] · Test: [[End-to-End Tests]] ("the chapter selector shows exactly the chapters of the installed game")
+
+---
+
+*Made by Crumbs + 21kid*

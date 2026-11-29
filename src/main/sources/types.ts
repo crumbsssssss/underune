@@ -24,3 +24,4 @@ export interface ModProvider {
 /** Remote images are shown through the cached underune-art://remote/ proxy (see main/system/imageProxy.ts). */
 export const proxyImage = (url: string | null | undefined): string | null =>
   url && /^https:\/\//i.test(url) ? `underune-art://remote/${encodeURIComponent(url)}` : null;
+/* Made by Crumbs + 21kid */

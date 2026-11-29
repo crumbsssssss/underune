@@ -35,3 +35,7 @@ The "backend" is Electron's main process. `services.ts` builds every service onc
 
 ## The community server (`server/`)
 Plain `node:http` with a tiny router, its own SQLite database, scrypt password hashes, SHA-256-hashed session tokens, rate limits, upload validation shared with the app (`validatePublishFile`), moderation, reports and announcements. Built into `server/dist/underune-server.mjs`. See [[Community Platform]].
+
+---
+
+*Made by Crumbs + 21kid*

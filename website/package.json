@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Official website for Underune, the launcher and mod manager for Undertale and Deltarune.",
+  "author": "Crumbs and 21kid",
+  "license": "MIT",
+  "repository": "github:crumbsssssss/underune",
   "type": "module",
   "engines": {
     "node": ">=20.19"

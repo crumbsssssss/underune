@@ -33,3 +33,7 @@ Every real bug found during development, its cause and its fix. "Env" = caused b
 | 24 | Server route clash (`/reports/:id/resolve`) | first match won | most specific route wins | fixed |
 | 25 | Server failed on first start | data folder not created | `mkdirSync` | fixed |
 | 26 | Community lists stale after publishing | 30-second response cache | cache removed | fixed |
+
+---
+
+*Made by Crumbs + 21kid*

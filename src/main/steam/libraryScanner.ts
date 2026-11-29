@@ -162,3 +162,4 @@ export async function scanSteamLibraries(steamRoot: string, appIds: number[]): P
   }
   return { libraries: [...libraries.values()], manifests, listedWithoutManifest, warnings };
 }
+/* Made by Crumbs + 21kid */

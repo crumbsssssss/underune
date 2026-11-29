@@ -132,3 +132,4 @@ export async function bootstrap(): Promise<void> {
   api('downloads.list').then((downloads) => set({ downloads })).catch(() => undefined);
   api('community.status').then((community) => set({ community })).catch(() => undefined);
 }
+/* Made by Crumbs + 21kid */

@@ -23,3 +23,7 @@ tags: [testing, manual]
 3. Install a GameBanana mod into an instance, disable it, uninstall it.
 4. Switch through all five themes.
 5. Uninstall from Windows Settings; confirm `%APPDATA%\Underune` is kept.
+
+---
+
+*Made by Crumbs + 21kid*

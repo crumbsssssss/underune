@@ -15,3 +15,7 @@ tags: [feature, undertale]
 - Mods: most Undertale mods replace `.ogg` music, sprites in `data.win` (via xdelta patches) or add files.
 
 Related: [[Instance Management]] · [[How Instances Work]]
+
+---
+
+*Made by Crumbs + 21kid*

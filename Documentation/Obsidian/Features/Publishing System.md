@@ -23,3 +23,7 @@ All your mods and packs with status, versions and genuine download counts; withd
 A manifest in the archive can say exactly where each file goes; without it Underune matches files to the game automatically.
 
 Related: [[Community Platform]] · [[Mod Management]]
+
+---
+
+*Made by Crumbs + 21kid*

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>About - Underune</title>
+    <meta name="description" content="Underune is a project by Crumbs and 21kid that makes accessing, modding and managing Undertale and Deltarune easier - without ever touching your original game." />
+    <meta property="og:title" content="About Underune" />
+    <meta property="og:description" content="Why Underune exists, the principles it follows and who made it." />
+    <!-- @include head -->
+  </head>
+  <body data-page="about">
+    <!-- @include header -->
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>About</p>
+          <h1 data-reveal style="--delay:.05s">Made by fans, <span class="grad-text">for players</span></h1>
+        </div>
+      </section>
+
+      <section class="section section--flush-top">
+        <div class="container about-intro">
+          <div class="prose" data-reveal>
+            <p><strong>Underune</strong> is a launcher, mod manager and modpack installer for <strong>Undertale</strong> and <strong>Deltarune</strong>, built to make playing and modding both games easier.</p>
+            <p>Modding by hand means copying files into your Steam folder, keeping your own backups, guessing which <code>data.win</code> a patch belongs to and hoping nothing breaks your saves. Deltarune's chapters, each with its own game data, make that even trickier.</p>
+            <p>Underune takes care of all of it: it finds your games, keeps modded setups in separate instances, starts the exact chapter you want and protects your original files &mdash; so you can spend your time playing.</p>
+            <div class="stack-list mt-m">
+              <span class="pill">Version %%VERSION%%</span><span class="pill">Windows 10/11</span><span class="pill">Released %%RELEASE_DATE_LONG%%</span>
+            </div>
+          </div>
+          <div class="about-logo" data-reveal="scale" aria-hidden="true"><img src="/images/logo.svg" alt="" width="200" height="200" /></div>
+        </div>
+      </section>
+
+      <section class="section section--tight" id="principles">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Principles</p>
+            <h2 class="section-title">Promises Underune keeps</h2>
+            <p class="section-lead">These rules shaped every feature, from Steam detection to the community server.</p>
+          </header>
+          <div class="principles" data-stagger>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="shield" data-size="20"></i></span><h3>Never modify your game</h3><p>The Steam installation is never written to. Mods only go into instances.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="ban" data-size="20"></i></span><h3>Never distribute game files</h3><p>Changes to game data are shared as xdelta patches, never as copies of the game.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="lock" data-size="20"></i></span><h3>Never run mod files</h3><p>Executables and scripts in mod archives are blocked, always.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="badge" data-size="20"></i></span><h3>Never invent data</h3><p>No fake download counts, followers or badges, and no claims a chapter launch works unless it was verified.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="terminal" data-size="20"></i></span><h3>Never log secrets</h3><p>Passwords and tokens never reach the logs. Community sign-ins are stored encrypted.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="gamepad" data-size="20"></i></span><h3>Respect each game</h3><p>Undertale and Deltarune have separate rules for detection, saves and mods.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Credits</p>
+            <h2 class="section-title">Who made it</h2>
+          </header>
+          <div class="credits" data-stagger>
+            <div class="card credit-card" data-reveal><span class="credit-card__av" aria-hidden="true">C</span><div><h3>Crumbs</h3><p>Co-creator of Underune.</p></div></div>
+            <div class="card credit-card" data-reveal><span class="credit-card__av" aria-hidden="true">21</span><div><h3>21kid</h3><p>Co-creator of Underune.</p></div></div>
+          </div>
+          <div class="card mt-m" data-reveal>
+            <h3>Built with</h3>
+            <p>Electron, React and TypeScript, with a local SQLite database, typed IPC between the interface and the app core, and a sandboxed renderer. Tested with Vitest and Playwright.</p>
+            <div class="stack-list mt-m"><span class="pill">Electron 45</span><span class="pill">React 19</span><span class="pill">TypeScript</span><span class="pill">SQLite</span><span class="pill">Vitest</span><span class="pill">Playwright</span></div>
+          </div>
+          <div class="callout mt-m" data-reveal>
+            <i data-icon="info" data-size="18"></i>
+            <span>Underune is an <strong>unofficial, fan-made</strong> project. It is not affiliated with or endorsed by Toby Fox, Valve or Steam. UNDERTALE and DELTARUNE are trademarks of their respective owners. Game artwork shown in the app comes from your own Steam client and is never bundled; this website uses original illustrations.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight cta">
+        <div class="container">
+          <h2 class="section-title" data-reveal>Give it a try</h2>
+          <div class="cta__actions" data-reveal>
+            <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link><i data-icon="download" data-size="20"></i><span class="btn__stack"><span>Download Underune %%VERSION%%</span><span class="btn__sub">Windows 10/11 · %%SIZE_MB%% MB</span></span></a>
+            <a class="btn btn--ghost btn--lg" href="/preview/"><i data-icon="monitorPlay" data-size="20"></i><span>Live preview</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>
+<!-- Made by Crumbs + 21kid -->

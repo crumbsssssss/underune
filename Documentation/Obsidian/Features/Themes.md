@@ -20,3 +20,7 @@ Settings → Appearance offers five themes:
 
 ## How it is built
 All colours are tokens in `src/renderer/src/styles/tokens.css`; a theme is a block of overrides on `:root[data-theme='…']`, including `--rgb-*` triplets used for translucent colours (`rgba(var(--rgb-primary), 0.3)`). Adding a theme: tokens block + preview CSS + an entry in `THEMES` (SettingsPage) and `ThemeId` (settings.ts). See [[How the UI Works]] and ADR-009 in [[Architecture Decision Records]].
+
+---
+
+*Made by Crumbs + 21kid*

@@ -144,3 +144,4 @@ describe('DownloadManager', () => {
     expect(() => dm.enqueue({ url: 'file:///C:/Windows/win.ini', label: 'x', fileName: 'x' })).toThrow();
   });
 });
+/* Made by Crumbs + 21kid */

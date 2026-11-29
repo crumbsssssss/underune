@@ -22,3 +22,7 @@ An instance is a folder: `instances/<id>/game` (a copy of the game) and `instanc
 Removes the instance folder, its backups and separate saves after a confirmation that says exactly that. The Steam installation and other instances are not touched.
 
 Feature note: [[Instance Management]] · Tests: `tests/integration/instancesAndLaunch.test.ts`, E2E "creates, renames, duplicates and deletes an instance through the UI".
+
+---
+
+*Made by Crumbs + 21kid*

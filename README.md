@@ -39,3 +39,7 @@ Known limitations: see `Documentation/Obsidian/Changelog/Release Notes.md`.
 Underune is open source under the [MIT License](LICENSE).
 
 Underune is a fan-made tool and is not affiliated with or endorsed by the creators of Undertale or Deltarune. It does not include any game files: you need your own legitimate copy of the games.
+
+---
+
+*Made by Crumbs + 21kid*

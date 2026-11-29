@@ -12,3 +12,7 @@ tags: [feature, modpacks]
 - **Community packs** can only reference published mods, never embed files — so nobody redistributes other people's work.
 
 Code: `src/main/modpacks/modpackService.ts` · Related: [[Mod Management]] · [[Backup System]]
+
+---
+
+*Made by Crumbs + 21kid*

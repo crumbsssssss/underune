@@ -26,3 +26,7 @@ Environment: `UNDERUNE_PORT` (4870), `UNDERUNE_HOST` (127.0.0.1), `UNDERUNE_DATA
 Settings → Community: server address, register, sign in/out. The token is stored encrypted (DPAPI) and refreshed on demand; an expired session asks you to sign in again.
 
 Related: [[Publishing System]] · [[Security Architecture]]
+
+---
+
+*Made by Crumbs + 21kid*

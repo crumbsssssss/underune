@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>Download Underune %%VERSION%% for Windows</title>
+    <meta name="description" content="Download Underune %%VERSION%% for Windows 10/11 (64-bit): %%SIZE_MB%% MB installer, released %%RELEASE_DATE_LONG%%. Requirements, SHA-256 checksum, release notes and installation steps." />
+    <meta property="og:title" content="Download Underune %%VERSION%%" />
+    <meta property="og:description" content="Windows 10/11 installer · %%SIZE_MB%% MB · released %%RELEASE_DATE_LONG%%." />
+    <!-- @include head -->
+  </head>
+  <body data-page="download">
+    <!-- @include header -->
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Download</p>
+          <h1 data-reveal style="--delay:.05s">Get <span class="grad-text">Underune</span></h1>
+          <p class="lead" data-reveal style="--delay:.1s">One installer, no administrator rights needed. Your instances, mods and settings are kept even if you uninstall.</p>
+        </div>
+      </section>
+
+      <section class="section section--flush-top" aria-labelledby="latest">
+        <div class="container">
+          <div class="dl-card" data-reveal="scale">
+            <img class="dl-card__logo" src="/images/logo.svg" alt="" width="88" height="88" />
+            <div>
+              <p class="eyebrow" style="margin-bottom:10px">Latest release</p>
+              <h2 id="latest">Underune %%VERSION%%</h2>
+              <div class="dl-card__sub">
+                <span class="pill pill--purple">First release</span>
+                <span class="pill"><i data-icon="calendar" data-size="13"></i> %%RELEASE_DATE_LONG%%</span>
+                <span class="pill"><i data-icon="monitor" data-size="13"></i> Windows 10/11 · 64-bit</span>
+              </div>
+            </div>
+            <div class="dl-card__cta">
+              <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link>
+                <i data-icon="download" data-size="20"></i>
+                <span class="btn__stack"><span>Download for Windows</span><span class="btn__sub">%%FILE_NAME%% · %%SIZE_MB%% MB</span></span>
+              </a>
+              <small class="when-ready">By downloading you agree to use Underune with games you own.</small>
+            </div>
+          </div>
+
+          <div class="callout callout--warn availability" id="availability" role="status">
+            <i data-icon="info" data-size="18"></i>
+            <span><strong>The download link for %%VERSION%% hasn't been published yet.</strong> The installer exists, but it isn't hosted online yet. Check back soon &mdash; the button above will start the download as soon as it's live.</span>
+          </div>
+
+          <dl class="meta-grid mt-l" data-reveal>
+            <div><dt>Version</dt><dd>%%VERSION%%</dd></div>
+            <div><dt>Released</dt><dd>%%RELEASE_DATE_LONG%%</dd></div>
+            <div><dt>File</dt><dd>%%FILE_NAME%%</dd></div>
+            <div><dt>Download size</dt><dd>%%SIZE_MB%% MB <span class="lw-muted" style="color:var(--faint);font-weight:500">(%%SIZE_BYTES%% bytes)</span></dd></div>
+            <div><dt>Installed size</dt><dd>about %%INSTALLED_MB%% MB</dd></div>
+            <div><dt>Installer</dt><dd>Windows setup, per-user</dd></div>
+          </dl>
+
+          <div class="card mt-m" data-reveal>
+            <h3 style="display:flex;align-items:center;gap:10px"><i data-icon="hash" data-size="18"></i> SHA-256 checksum</h3>
+            <p>Compare this with the downloaded file to make sure it arrived intact.</p>
+            <div class="codeblock"><code>%%SHA256%%</code><button class="copy-btn" type="button" data-copy="%%SHA256%%"><i data-icon="copy" data-size="14"></i><span>Copy</span></button></div>
+            <p class="mt-m" style="margin-bottom:8px">In PowerShell, from your Downloads folder:</p>
+            <div class="codeblock"><code>Get-FileHash .\%%FILE_NAME%% -Algorithm SHA256</code><button class="copy-btn" type="button" data-copy><i data-icon="copy" data-size="14"></i><span>Copy</span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="req-title">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Before you install</p>
+            <h2 id="req-title" class="section-title">Requirements &amp; supported systems</h2>
+          </header>
+          <div class="dl-cols">
+            <div class="card" data-reveal>
+              <h3><i data-icon="cpu" data-size="20"></i> Requirements</h3>
+              <ul class="check-list mt-m">
+                <li><strong>Windows 10 or 11, 64-bit</strong></li>
+                <li><strong>Undertale and/or Deltarune</strong> installed through Steam &mdash; or the free official Deltarune Demo</li>
+                <li><strong>Steam</strong> installed; it must be running to play Undertale instances</li>
+                <li>About <strong>%%INSTALLED_MB%% MB</strong> for Underune, plus space for instances (each is a copy of the game)</li>
+                <li>An internet connection for browsing and downloading mods</li>
+              </ul>
+            </div>
+            <div class="card" data-reveal style="--delay:.06s">
+              <h3><i data-icon="monitor" data-size="20"></i> Operating systems</h3>
+              <ul class="os-list mt-m">
+                <li>Windows 11 (64-bit) <span class="pill pill--ok">Supported</span></li>
+                <li>Windows 10 (64-bit) <span class="pill pill--ok">Supported</span></li>
+                <li>macOS <span class="pill">Not available yet</span></li>
+                <li>Linux <span class="pill">Not available yet</span></li>
+              </ul>
+              <p class="mt-m" style="font-size:.9rem">Only Windows has been built and tested so far. macOS and Linux builds are on the <a class="text-link" href="/changelog/#roadmap">roadmap</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" aria-labelledby="install-title">
+        <div class="container">
+          <div class="two-col">
+            <div class="card" data-reveal>
+              <h3 id="install-title" style="display:flex;align-items:center;gap:10px"><i data-icon="book" data-size="20"></i> Installing in short</h3>
+              <ol class="check-list mt-m">
+                <li>Run <strong>%%FILE_NAME%%</strong>.</li>
+                <li>If Windows shows <em>"Windows protected your PC"</em>, click <strong>More info &rarr; Run anyway</strong>. The installer isn't code-signed yet.</li>
+                <li>Choose <strong>Only for me</strong> (recommended, no admin rights) and a folder.</li>
+                <li>Finish &mdash; Underune starts and scans Steam for your games.</li>
+              </ol>
+              <a class="link-arrow mt-m" href="/guide/">Full step-by-step guide <i data-icon="arrowRight" data-size="16"></i></a>
+            </div>
+            <div class="card" data-reveal style="--delay:.06s">
+              <h3 style="display:flex;align-items:center;gap:10px"><i data-icon="sparkles" data-size="20"></i> What's in %%VERSION%%</h3>
+              <ul class="check-list mt-m">
+                <li>Steam detection across every library and drive</li>
+                <li>Direct Deltarune chapter launch &amp; Deltarune Demo support</li>
+                <li>Instances with separate saves</li>
+                <li>Mods from GameBanana, Game Jolt, community or file; modpacks</li>
+                <li>Backups, restore points and a verified download manager</li>
+                <li>Five themes, notifications and tray option</li>
+              </ul>
+              <a class="link-arrow mt-m" href="/changelog/">Read the full release notes <i data-icon="arrowRight" data-size="16"></i></a>
+            </div>
+          </div>
+          <div class="callout mt-m" data-reveal>
+            <i data-icon="shield" data-size="18"></i>
+            <span><strong>Uninstalling</strong> is done from Windows Settings &rarr; Apps &rarr; Underune. Your instances, mods and settings in <code>%APPDATA%\Underune</code> are kept; delete that folder if you want them gone too.</span>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>
+<!-- Made by Crumbs + 21kid -->

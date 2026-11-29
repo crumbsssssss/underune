@@ -25,3 +25,7 @@ First release. Installer: `Underune-Setup-0.1.0.exe` (Windows 10/11 x64, ~109 MB
 - The **community** needs a server address; nothing is hosted for you yet.
 - English only. Windows only was built and tested.
 - In this development environment, the uninstaller could not be started from automated scripts on one machine ("Access is denied"); it worked when run normally. See [[Bug Reports]].
+
+---
+
+*Made by Crumbs + 21kid*

@@ -21,19 +21,26 @@ const pages = {
 
 /**
  * Site URL used for canonical links, Open Graph tags, sitemap.xml and robots.txt.
- * Netlify sets URL automatically during its builds; SITE_URL overrides it (e.g. a custom domain).
+ * SITE_URL wins (e.g. a custom domain). Otherwise Netlify builds use Netlify's URL variable and every other
+ * build (Cloudflare Pages, local) uses the production address https://underune.pages.dev.
  */
-const siteUrl = (process.env.SITE_URL || process.env.URL || 'http://localhost:4173').replace(/\/+$/, '');
+const siteUrl = (
+  process.env.SITE_URL ||
+  (process.env.NETLIFY ? process.env.URL : '') ||
+  'https://underune.pages.dev'
+).replace(/\/+$/, '');
 
 /**
  * Where the Download buttons point. Resolution order:
- *  1. UNDERUNE_DOWNLOAD_URL (recommended: a GitHub Release asset or other file host)
- *  2. public/downloads/<fileName> if the installer was copied there (local testing / CLI deploys)
- *  3. nothing configured -> buttons lead to /download/ which explains that the file is not published yet
+ *  1. UNDERUNE_DOWNLOAD_URL environment variable (override)
+ *  2. "downloadUrl" in release.json (the GitHub Release asset)
+ *  3. public/downloads/<fileName> if the installer was copied there (local testing)
+ *  4. nothing configured -> buttons lead to /download/ which explains that the file is not published yet
  */
 function resolveDownload() {
   const fromEnv = (process.env.UNDERUNE_DOWNLOAD_URL || '').trim();
   if (fromEnv) return { url: fromEnv, state: 'ready', source: 'UNDERUNE_DOWNLOAD_URL' };
+  if (release.downloadUrl) return { url: release.downloadUrl, state: 'ready', source: 'release.json' };
   if (fs.existsSync(path.join(root, 'public', 'downloads', release.fileName))) {
     return { url: `/downloads/${release.fileName}`, state: 'ready', source: 'public/downloads' };
   }
@@ -136,3 +143,4 @@ export default defineConfig({
   server: { port: 5173, strictPort: false },
   preview: { port: 4173 },
 });
+/* Made by Crumbs + 21kid */

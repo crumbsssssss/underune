@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en" data-download="%%DOWNLOAD_STATE%%">
+  <head>
+    <title>Features - Underune</title>
+    <meta name="description" content="Steam detection on every drive, direct Deltarune chapter launch, Deltarune Demo support, isolated instances, one-click mods from GameBanana and Game Jolt, modpacks, backups, a download manager and five themes." />
+    <meta property="og:title" content="Underune features" />
+    <meta property="og:description" content="Everything Underune does for Undertale and Deltarune - explained honestly, including the limits." />
+    <!-- @include head -->
+  </head>
+  <body data-page="features">
+    <!-- @include header -->
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow" data-reveal>Features</p>
+          <h1 data-reveal style="--delay:.05s">Built around how the games <span class="grad-text">actually work</span></h1>
+          <p class="lead" data-reveal style="--delay:.1s">Every feature below exists in Underune %%VERSION%% today. Where something has a limit, we say so.</p>
+          <nav class="toc" aria-label="On this page" data-reveal style="--delay:.15s">
+            <a href="#detection">Steam detection</a><a href="#chapters">Chapters</a><a href="#demo">Deltarune Demo</a><a href="#instances">Instances</a><a href="#mods">Mods</a><a href="#modpacks">Modpacks</a><a href="#backups">Backups</a><a href="#downloads">Downloads</a><a href="#community">Community</a><a href="#themes">Themes</a>
+          </nav>
+        </div>
+      </section>
+
+      <div class="container">
+        <!-- detection -->
+        <section class="feature-row" id="detection">
+          <div class="feature-row__text" data-reveal>
+            <p class="eyebrow">Automatic game detection</p>
+            <h2>Finds your games wherever Steam put them</h2>
+            <p class="section-lead">No hard-coded folders. Underune asks Windows where Steam is, reads Steam's own library list and app manifests, then checks the real files.</p>
+            <ul class="check-list">
+              <li><strong>Every library, any drive</strong> &mdash; including non-default Steam folders.</li>
+              <li><strong>Verified, not assumed</strong>: executable present, <code>data.win</code> readable and matching the game.</li>
+              <li><strong>Version from the game's own data</strong>, plus the Steam build number.</li>
+              <li><strong>Rescan Steam</strong> any time, or set a location manually with <em>Change&hellip;</em>.</li>
+              <li>Artwork comes from your own Steam cache &mdash; never bundled or downloaded.</li>
+            </ul>
+          </div>
+          <div class="feature-visual stack-lg" data-reveal="scale">
+            <figure class="shot shot--zoom" data-zoom="/screenshots/settings-games.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: game locations">
+              <img src="/screenshots/settings-games-960.webp" srcset="/screenshots/settings-games-960.webp 960w, /screenshots/settings-games.webp 1480w" sizes="(max-width: 900px) 100vw, 620px" alt="Settings, Games: Undertale and Deltarune detected as installed, Deltarune Demo not installed" width="1480" height="920" loading="lazy" decoding="async" />
+              <span class="shot__tag">Real screenshot</span>
+            </figure>
+            <div class="status-board" aria-label="Installation states">
+              <div><span class="pill pill--ok">Installed</span><p>Files verified, version read.</p></div>
+              <div><span class="pill pill--warn">Damaged</span><p>Folder found, but required files are missing or invalid.</p></div>
+              <div><span class="pill">Updating</span><p>Steam reports the download as incomplete.</p></div>
+              <div><span class="pill">Not installed</span><p>Launch and chapter selection stay locked.</p></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- chapters -->
+        <section class="feature-row feature-row--rev" id="chapters">
+          <div class="feature-row__text" data-reveal>
+            <p class="eyebrow eyebrow--dr">Deltarune chapter selection</p>
+            <h2>Start the chapter you want, directly</h2>
+            <p class="section-lead">Underune starts a chapter the same way Deltarune's own chapter select does, so music, saves and returning to the menu work normally. This was verified on the real game.</p>
+            <ul class="check-list check-list--dr">
+              <li>Chapters come from the folders <strong>on your PC</strong>; a broken one is shown as unavailable.</li>
+              <li>Chapter titles are read from the game's own text &mdash; Underune doesn't invent them.</li>
+              <li>Your choice is remembered <strong>per instance</strong> (and for Vanilla).</li>
+              <li>Available from Home, the Games page and every Deltarune instance.</li>
+            </ul>
+            <p class="callout mt-m"><i data-icon="info" data-size="18"></i><span>With <strong>Start Vanilla through Steam</strong> switched on, Steam needs to start the game itself, so Vanilla Deltarune opens the in-game chapter select instead.</span></p>
+          </div>
+          <figure class="shot shot--zoom feature-visual" data-reveal="scale" data-zoom="/screenshots/chapter-selector.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: chapter selector">
+            <img src="/screenshots/chapter-selector-960.webp" srcset="/screenshots/chapter-selector-960.webp 960w, /screenshots/chapter-selector.webp 1480w" sizes="(max-width: 900px) 100vw, 620px" alt="Chapter selector with In-game menu and chapters 1 to 5" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </section>
+
+        <!-- demo -->
+        <section class="feature-row" id="demo">
+          <div class="feature-row__text" data-reveal>
+            <p class="eyebrow eyebrow--dr">Deltarune Demo support</p>
+            <h2>No full game? The official demo still works</h2>
+            <p class="section-lead">If Deltarune isn't installed, the section isn't simply locked &mdash; Underune offers the official free Deltarune Demo instead.</p>
+            <ul class="check-list check-list--dr">
+              <li>Install it through Steam from inside Underune, or locate it manually.</li>
+              <li>Detected automatically as its own Steam app and <strong>clearly labelled DEMO</strong>.</li>
+              <li>The chapter selector only lists chapters that the installed demo contains.</li>
+              <li>Its own instances, mods and settings &mdash; never mixed with the full game.</li>
+              <li>Install the full game later and Underune unlocks it automatically.</li>
+            </ul>
+          </div>
+          <figure class="shot shot--zoom feature-visual" data-reveal="scale" data-zoom="/screenshots/games-demo.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: Deltarune Demo">
+            <img src="/screenshots/games-demo-960.webp" srcset="/screenshots/games-demo-960.webp 960w, /screenshots/games-demo.webp 1480w" sizes="(max-width: 900px) 100vw, 620px" alt="Games page, Deltarune Demo tab with Install free demo via Steam and Locate manually buttons" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </section>
+
+        <!-- instances -->
+        <section class="feature-row feature-row--rev" id="instances">
+          <div class="feature-row__text" data-reveal>
+            <p class="eyebrow">Instances</p>
+            <h2>A clean copy for every playthrough</h2>
+            <p class="section-lead">An instance is a private copy of the game with its own mods and, if you want, its own saves. The original Steam installation is never changed.</p>
+            <ul class="check-list">
+              <li>Create, rename, duplicate, set as default, verify and delete.</li>
+              <li><strong>Deltarune</strong>: separate saves by redirecting the save folder; several instances can run at once.</li>
+              <li><strong>Undertale</strong>: separate saves through a journaled save swap; one at a time, with Steam running.</li>
+              <li>Running games appear in the sidebar <strong>Activity</strong> list with a Stop button.</li>
+              <li>Busy or running instances are locked against accidental changes.</li>
+            </ul>
+          </div>
+          <figure class="shot shot--zoom feature-visual" data-reveal="scale" data-zoom="/screenshots/instances.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: instances">
+            <img src="/screenshots/instances-960.webp" srcset="/screenshots/instances-960.webp 960w, /screenshots/instances.webp 1480w" sizes="(max-width: 900px) 100vw, 620px" alt="Instances page with Chapter 2 Speedrun and Modded Run instances" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </section>
+
+        <!-- mods -->
+        <section class="feature-row" id="mods">
+          <div class="feature-row__text" data-reveal>
+            <p class="eyebrow">Mods</p>
+            <h2>Find a mod, press Install. Done.</h2>
+            <p class="section-lead">Browse with search, categories and sorting, pick the instance to install into, and Underune handles the rest &mdash; including questions like <em>which chapter?</em> before anything changes.</p>
+            <ul class="check-list">
+              <li><strong>Sources</strong>: GameBanana, Game Jolt, an Underune community server, or a local file.</li>
+              <li><strong>Formats</strong>: zip, 7z, rar and xdelta patches (matched to the right <code>data.win</code> by checksum).</li>
+              <li><strong>My Mods</strong>: enable, disable (really restores the original files), load order, updates, reinstall, history.</li>
+              <li><strong>Separate rules for each game</strong> &mdash; an Undertale mod is never assumed to fit Deltarune.</li>
+              <li>Executables and scripts inside archives are <strong>never installed or run</strong>.</li>
+            </ul>
+          </div>
+          <figure class="shot shot--zoom feature-visual" data-reveal="scale" data-zoom="/screenshots/my-mods.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: My Mods">
+            <img src="/screenshots/my-mods-960.webp" srcset="/screenshots/my-mods-960.webp 960w, /screenshots/my-mods.webp 1480w" sizes="(max-width: 900px) 100vw, 620px" alt="My Mods page: instances with installed mods, toggles, restore buttons and installation history" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </section>
+
+        <!-- modpacks -->
+        <section class="feature-row feature-row--rev" id="modpacks">
+          <div class="feature-row__text" data-reveal>
+            <p class="eyebrow">Modpacks</p>
+            <h2>Many mods, one click, all or nothing</h2>
+            <p class="section-lead">A modpack installs every included mod in order. If any step fails, nothing is left half-installed.</p>
+            <ul class="check-list">
+              <li>Install into a <strong>new instance</strong> or an existing one (a restore point is made first).</li>
+              <li>Update or remove installed packs.</li>
+              <li><strong>Export</strong> any instance as a <code>.underunepack</code> and import it elsewhere.</li>
+              <li>Community packs reference published mods instead of re-uploading other people's files.</li>
+            </ul>
+          </div>
+          <figure class="shot shot--zoom feature-visual" data-reveal="scale" data-zoom="/screenshots/modpacks.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: modpacks">
+            <img src="/screenshots/modpacks-960.webp" srcset="/screenshots/modpacks-960.webp 960w, /screenshots/modpacks.webp 1480w" sizes="(max-width: 900px) 100vw, 620px" alt="Modpacks page" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </section>
+      </div>
+
+      <!-- backups + downloads -->
+      <section class="section section--tight" id="backups">
+        <div class="container">
+          <header class="section-head" data-reveal>
+            <p class="eyebrow">Backups &amp; safety</p>
+            <h2 class="section-title">Three layers between you and a broken game</h2>
+          </header>
+          <div class="mini-grid" data-stagger>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="save" data-size="20"></i></span><h3>Original files</h3><p>The first time a mod changes a file in an instance, the original is stored. Disabling or uninstalling the mod puts it back exactly.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="history" data-size="20"></i></span><h3>Restore points</h3><p>Snapshots of an instance's mods, order and settings &mdash; made automatically before modpacks and updates, or by hand.</p></div>
+            <div class="card" data-reveal><span class="icon-tile"><i data-icon="shield" data-size="20"></i></span><h3>Journals</h3><p>Multi-step changes are written down first, so if your PC crashes mid-install, Underune repairs it at the next start.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight section--flush-top" id="downloads">
+        <div class="container">
+          <div class="two-col">
+            <div class="card" data-reveal>
+              <span class="icon-tile"><i data-icon="download" data-size="20"></i></span>
+              <h3>Download manager</h3>
+              <p>Queue with a configurable number of parallel downloads; pause, resume (even after a restart), cancel and automatic retries. A file is only marked complete after its <strong>MD5</strong> (GameBanana) or <strong>SHA-256</strong> (community) checksum matches. Game Jolt provides no checksums &mdash; Underune tells you so and checks the archive after downloading.</p>
+            </div>
+            <div class="card" data-reveal style="--delay:.06s">
+              <span class="icon-tile"><i data-icon="terminal" data-size="20"></i></span>
+              <h3>Logs &amp; diagnostics</h3>
+              <p>A built-in log viewer with copy and export, a data-folder shortcut and developer mode for troubleshooting. Passwords and tokens are never written to logs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--tight" id="community">
+        <div class="container spotlight">
+          <div class="spotlight__text" data-reveal>
+            <p class="eyebrow">Community &amp; publishing</p>
+            <h2 class="section-title">Share your own mods</h2>
+            <p class="section-lead">Connect Underune to an Underune community server to browse creators, publish mods through a guided wizard and report problems.</p>
+            <ul class="check-list">
+              <li>Uploads are <strong>checked instantly</strong>: format, size, dangerous files, executables.</li>
+              <li>Every submission goes through <strong>moderation</strong> before it's public.</li>
+              <li><strong>Create patch</strong> turns your modified <code>data.win</code> into an xdelta patch, so you never share game files.</li>
+              <li>Genuine download counts &mdash; no invented followers or badges.</li>
+            </ul>
+            <p class="callout mt-m"><i data-icon="info" data-size="18"></i><span>The community needs a server address. No public server is hosted yet; the server software is part of the Underune project.</span></p>
+          </div>
+          <figure class="shot shot--zoom" data-reveal="scale" data-zoom="/screenshots/publish-wizard.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: publish wizard">
+            <img src="/screenshots/publish-wizard-960.webp" srcset="/screenshots/publish-wizard-960.webp 960w, /screenshots/publish-wizard.webp 1480w" sizes="(max-width: 900px) 100vw, 640px" alt="Publish wizard validating an uploaded mod archive" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight" id="themes">
+        <div class="container spotlight spotlight--rev">
+          <div class="spotlight__text" data-reveal>
+            <p class="eyebrow">Customisation</p>
+            <h2 class="section-title">Make it yours</h2>
+            <p class="section-lead">Five themes &mdash; <strong>Purple</strong> (default), <strong>Cherry Blossom</strong>, <strong>Night Blossom</strong>, <strong>Pure White</strong> and <strong>Crimson</strong> &mdash; plus a custom accent colour, switchable animations and background glow, and your own game artwork if you prefer.</p>
+            <ul class="check-list">
+              <li>Desktop notifications and an optional system-tray mode.</li>
+              <li>Choose what closing the window does.</li>
+              <li>Export, import or reset all preferences.</li>
+            </ul>
+            <a class="link-arrow mt-m" href="/preview/">Try the themes in the live preview <i data-icon="arrowRight" data-size="16"></i></a>
+          </div>
+          <figure class="shot shot--zoom" data-reveal="scale" data-zoom="/screenshots/settings-appearance.webp" tabindex="0" role="button" aria-label="Enlarge screenshot: appearance settings">
+            <img src="/screenshots/settings-appearance-960.webp" srcset="/screenshots/settings-appearance-960.webp 960w, /screenshots/settings-appearance.webp 1480w" sizes="(max-width: 900px) 100vw, 640px" alt="Appearance settings: five theme cards, accent colours, animation and glow toggles" width="1480" height="920" loading="lazy" decoding="async" />
+            <span class="shot__tag">Real screenshot</span>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section section--tight cta">
+        <div class="container">
+          <h2 class="section-title" data-reveal>Ready when you are</h2>
+          <div class="cta__actions" data-reveal>
+            <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link><i data-icon="download" data-size="20"></i><span class="btn__stack"><span>Download Underune %%VERSION%%</span><span class="btn__sub">Windows 10/11 · %%SIZE_MB%% MB</span></span></a>
+            <a class="btn btn--ghost btn--lg" href="/guide/"><i data-icon="book" data-size="20"></i><span>Installation guide</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- @include footer -->
+  </body>
+</html>
+<!-- Made by Crumbs + 21kid -->

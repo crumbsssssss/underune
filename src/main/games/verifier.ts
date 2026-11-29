@@ -151,3 +151,4 @@ export async function detectChapters(dir: string, rootStrings: string[] | null):
   }
   return found.sort((a, b) => a.number - b.number);
 }
+/* Made by Crumbs + 21kid */

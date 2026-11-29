@@ -24,3 +24,7 @@ Home · Games · Mods · Modpacks · My Mods · Instances · Downloads · Commun
 
 ## Security
 The renderer is sandboxed with context isolation, has no Node access, may not navigate or open windows, and runs under a strict Content-Security-Policy in production. Images from the internet go through the `underune-art://` proxy. See [[Security Architecture]].
+
+---
+
+*Made by Crumbs + 21kid*

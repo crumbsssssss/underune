@@ -194,3 +194,4 @@ test('settings and instances survive a restart', async () => {
   await expect(win.locator('[data-testid="instance-E2E Main"]')).toBeVisible();
   expect(run.errors).toEqual([]);
 });
+/* Made by Crumbs + 21kid */

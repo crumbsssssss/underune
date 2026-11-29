@@ -368,3 +368,4 @@ export class ModpackService {
     if (await pathExists(dir)) await removeTree(dir);
   }
 }
+/* Made by Crumbs + 21kid */

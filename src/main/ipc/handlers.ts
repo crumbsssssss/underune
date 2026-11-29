@@ -353,3 +353,4 @@ export function createHandlers(s: Services, getWindow: () => BrowserWindow | nul
     'notifications.clear': () => s.notifications.clear()
   };
 }
+/* Made by Crumbs + 21kid */

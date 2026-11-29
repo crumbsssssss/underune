@@ -91,11 +91,20 @@ function header() {
 /* ------------------------------------------------------------ reveal on scroll */
 function reveal() {
   const items = document.querySelectorAll('[data-reveal]');
-  if (!('IntersectionObserver' in window) || reduceMotion) {
+  // No observer, reduced motion, or a page opened in a background tab (where observers don't run
+  // until it is shown): show everything immediately instead of risking invisible content.
+  if (!('IntersectionObserver' in window) || reduceMotion || document.visibilityState === 'hidden') {
     items.forEach((n) => n.classList.add('is-in'));
     return;
   }
+  // Whatever is on screen at load animates in right away, without waiting for the observer.
+  const vh = window.innerHeight;
+  items.forEach((n) => { if (n.getBoundingClientRect().top < vh) setTimeout(() => n.classList.add('is-in'), 30); });
+  let alive = false;
+  // Safety net: if the observer never reports (some embedded/headless browsers), show everything.
+  setTimeout(() => { if (!alive) items.forEach((n) => n.classList.add('is-in')); }, 2500);
   const io = new IntersectionObserver((entries) => {
+    alive = true;
     for (const e of entries) {
       if (e.isIntersecting) {
         e.target.classList.add('is-in');
@@ -249,8 +258,10 @@ function typewriters() {
       };
       step();
     };
-    const io = new IntersectionObserver((en) => { if (en[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.6 });
+    let alive = false;
+    const io = new IntersectionObserver((en) => { alive = true; if (en[0].isIntersecting) { io.disconnect(); run(); } }, { threshold: 0.6 });
     io.observe(box);
+    setTimeout(() => { if (!alive) { io.disconnect(); lines.forEach((l, k) => (l.textContent = texts[k])); } }, 2500);
   });
 }
 
@@ -295,10 +306,10 @@ async function launchers() {
   }));
   scen.forEach((b) => b.addEventListener('click', () => api.setScenario(b.dataset.scenario)));
   main.addEventListener('launcher:change', (e) => {
-    const { screen, scenario } = e.detail;
+    const { screen, scenario, modal } = e.detail;
     tabs.forEach((b) => {
       const g = b.dataset.go;
-      const on = g === screen || (g === 'themes' && screen === 'settings' && api.state.settingsTab === 'appearance') || (g === 'settings' && screen === 'settings' && api.state.settingsTab !== 'appearance');
+      const on = (modal === 'chapter' && g === 'chapter') || (modal === 'scan' && g === 'scan') || (!modal || modal === 'new-instance') && (g === screen || (g === 'themes' && screen === 'settings' && api.state.settingsTab === 'appearance') || (g === 'settings' && screen === 'settings' && api.state.settingsTab !== 'appearance'));
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-pressed', String(on));
     });
@@ -335,3 +346,4 @@ typewriters();
 heroTilt();
 downloads();
 launchers();
+/* Made by Crumbs + 21kid */

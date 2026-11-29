@@ -70,3 +70,4 @@ export const plainCipher: Cipher = {
   encrypt: async (s) => Buffer.from(s, 'utf8'),
   decrypt: async (b) => ({ value: b.toString('utf8'), reEncrypt: false })
 };
+/* Made by Crumbs + 21kid */

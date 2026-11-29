@@ -26,3 +26,7 @@ Per instance: enable/disable (really restores original files), load order (later
 Executables are never installed. A mod for another game version is flagged. Mods never touch the Steam installation.
 
 Teaching note: [[How Mod Installation Works]] · Code: `src/main/mods/`
+
+---
+
+*Made by Crumbs + 21kid*

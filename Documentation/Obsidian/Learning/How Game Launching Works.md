@@ -20,3 +20,7 @@ tags: [learning, launch]
 Steam games call `SteamAPI_RestartAppIfNecessary`. In a copied folder Steam would relaunch the original game. The file tells the Steam API which app this is, so the copy runs itself — verified on the real game.
 
 Feature note: [[Game Launching]] · Related: [[How Chapter Selection Works]] · [[Undertale Integration]]
+
+---
+
+*Made by Crumbs + 21kid*

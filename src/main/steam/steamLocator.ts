@@ -129,3 +129,4 @@ function trueCase(p: string): string {
     return normalize(p);
   }
 }
+/* Made by Crumbs + 21kid */

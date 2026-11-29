@@ -142,3 +142,4 @@ export const DELTARUNE_CHAPTER_ARGS = ['-game', 'data.win', 'launcher'] as const
 export const steamStoreUrl = (appId: number): string => `https://store.steampowered.com/app/${appId}/`;
 export const steamInstallUri = (appId: number): string => `steam://install/${appId}`;
 export const steamRunUri = (appId: number): string => `steam://rungameid/${appId}`;
+/* Made by Crumbs + 21kid */

@@ -106,3 +106,4 @@ export const silentLogger: Logger = {
   error: () => {},
   child: () => silentLogger
 };
+/* Made by Crumbs + 21kid */

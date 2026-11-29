@@ -112,3 +112,4 @@ app.whenReady().then(async () => {
   console.log('installer artwork written: installerSidebar.bmp (164x314), installerHeader.bmp (150x57)');
   app.quit();
 });
+/* Made by Crumbs + 21kid */

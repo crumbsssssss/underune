@@ -357,3 +357,4 @@ function ModDetailsModal({ mod, gameId, instanceId, onClose, onInstall }: { mod:
     </Modal>
   );
 }
+/* Made by Crumbs + 21kid */

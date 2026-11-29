@@ -267,3 +267,4 @@ export function mergeSettings(current: Settings, patch: DeepPartial<Settings>): 
   };
   return sanitizeSettings(merge(current, patch));
 }
+/* Made by Crumbs + 21kid */

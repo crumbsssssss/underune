@@ -53,3 +53,4 @@ export function createContext(dataDir: string, locator: SteamLocatorEnv): TestCo
   const games = new GameService(db, settings, events, silentLogger, notifications, paths, locator);
   return { paths, db, events, emitted, notifications, settings, games, close: () => db.close() };
 }
+/* Made by Crumbs + 21kid */

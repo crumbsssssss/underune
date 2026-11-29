@@ -206,3 +206,4 @@ describe('Database safety', () => {
     expect(ctx.settings.get().appearance.accent).toBeNull();
   });
 });
+/* Made by Crumbs + 21kid */

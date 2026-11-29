@@ -24,3 +24,7 @@ Latest runs — 2026-11-28, Windows 11 Pro (26300), Node 26.13.1, Electron 45.3.
 | Themes | 117/117 | five themes, accent migration |
 
 Screenshots of the real app for every page and theme: `Assets/screenshots/` (see [[Home]]).
+
+---
+
+*Made by Crumbs + 21kid*

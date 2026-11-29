@@ -380,3 +380,4 @@ export class InstanceManager {
     return { instanceId: id, ok: result.status === 'installed' && problems.length === 0, checkedFiles: result.chapters.length + 2, problems };
   }
 }
+/* Made by Crumbs + 21kid */

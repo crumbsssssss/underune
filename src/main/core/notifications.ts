@@ -56,3 +56,4 @@ export class NotificationService {
     this.db.run('DELETE FROM notifications');
   }
 }
+/* Made by Crumbs + 21kid */

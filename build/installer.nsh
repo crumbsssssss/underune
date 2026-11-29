@@ -22,3 +22,4 @@
 !macro customUnInstall
   !insertmacro underuneRemoveUpdaterCache
 !macroend
+; Made by Crumbs + 21kid

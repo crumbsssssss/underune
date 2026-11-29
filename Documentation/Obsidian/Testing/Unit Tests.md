@@ -14,3 +14,7 @@ tags: [testing, unit]
 | `vcdiff.test.ts` | VCDIFF decode (RUN, overlapping COPY, near/same/here address modes, Adler-32), encoder round trips, wrong source detection |
 
 Count at the last run: **5 files** within **117 unit + integration tests** — see [[Test Results]].
+
+---
+
+*Made by Crumbs + 21kid*

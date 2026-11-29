@@ -104,3 +104,4 @@ export class SettingsService {
     return this.get();
   }
 }
+/* Made by Crumbs + 21kid */

@@ -294,3 +294,4 @@ if (scenario === 'full') {
   await app.close().catch(() => undefined);
   if (process.env.KEEP_DATA !== '1') rmSync(dataDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 }
+/* Made by Crumbs + 21kid */

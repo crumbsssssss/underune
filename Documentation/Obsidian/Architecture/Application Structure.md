@@ -40,3 +40,7 @@ Underune/
 `underune.db` · `instances/<id>/game` and `/saves` · `mods/` (content store) · `downloads/` · `backups/<instance>` · `cache/` · `artwork/` · `temp/` · `save-vault/` · `logs/`. Set `UNDERUNE_DATA_DIR` to use another folder (tests and portable use).
 
 Related: [[Project File Guide]] · [[Backend Architecture]]
+
+---
+
+*Made by Crumbs + 21kid*

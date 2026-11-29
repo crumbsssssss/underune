@@ -222,3 +222,4 @@ if (!gotLock) {
   });
   app.on('will-quit', () => services?.db.close());
 }
+/* Made by Crumbs + 21kid */

@@ -109,20 +109,20 @@
 
 /* sidebar */
 .lw-side { width: 248px; flex-shrink: 0; display: flex; flex-direction: column; padding: 16px 12px 12px; background: var(--l-side); border-right: 1px solid var(--l-border); }
-.lw-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 18px; }
+.lw-brand { display: flex; align-items: center; gap: 10px; padding: 0 8px 12px; }
 .lw-brand img { filter: drop-shadow(0 4px 12px color-mix(in srgb, var(--l-primary) 50%, transparent)); }
 .lw-brand b { display: block; font-family: var(--font-display); font-size: 21px; font-weight: 650; line-height: 1; background: linear-gradient(95deg, var(--l-primary), var(--l-light)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lw-brand small { display: block; white-space: nowrap; margin-top: 5px; color: var(--l-muted); font-size: 9.5px; letter-spacing: 0.08em; }
 .lw-brand__collapse { margin-left: auto; color: var(--l-muted); }
 .lw-nav { flex: 1; overflow: hidden; }
-.lw-nav__group { margin: 8px 12px 6px; color: var(--l-faint); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.lw-nav__item { position: relative; display: flex !important; align-items: center; gap: 11px; width: 100%; height: 35px; padding: 0 12px !important; border-radius: 10px; color: var(--l-text2) !important; font-size: 13.5px; font-weight: 500; text-align: left; transition: background-color 0.2s, color 0.2s; }
+.lw-nav__group { margin: 6px 12px 4px; color: var(--l-faint); font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.lw-nav__item { position: relative; display: flex !important; align-items: center; gap: 11px; width: 100%; height: 32px; padding: 0 12px !important; border-radius: 10px; color: var(--l-text2) !important; font-size: 13.5px; font-weight: 500; text-align: left; transition: background-color 0.2s, color 0.2s; }
 .lw-nav__item svg { color: var(--l-muted); transition: color 0.2s; }
 .lw-nav__item:hover { background: var(--l-fill) !important; }
 .lw-nav__item.is-active { background: linear-gradient(90deg, color-mix(in srgb, var(--l-primary) 22%, transparent), color-mix(in srgb, var(--l-primary) 6%, transparent)) !important; color: var(--l-text) !important; font-weight: 600; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--l-primary) 28%, transparent); }
 .lw-nav__item.is-active svg { color: var(--l-light); }
 .lw-nav__item.is-active::before { content: ''; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--l-btn); }
-.lw-activity { margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--l-border); background: var(--l-fill); max-height: 168px; overflow: hidden; }
+.lw-activity { margin: 10px 0; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--l-border); background: var(--l-fill); max-height: 132px; overflow: hidden; }
 .lw-activity__h { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; color: var(--l-faint); font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
 .lw-act { position: relative; padding: 6px 0; border-top: 1px solid var(--l-border); }
 .lw-act:first-of-type { border-top: 0; }
@@ -150,7 +150,7 @@
 .lw-icon-btn:hover { background: var(--l-fill) !important; }
 .lw-bell { position: relative; }
 .lw-bell::after { content: ''; position: absolute; top: 8px; right: 9px; width: 6px; height: 6px; border-radius: 50%; background: #f43f5e; }
-.lw-view { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 4px 28px 28px; scrollbar-width: thin; scrollbar-color: var(--l-border2) transparent; overscroll-behavior: contain; }
+.lw-view { flex: 1; overflow-y: auto; overflow-x: hidden; padding: 4px 28px 28px; scrollbar-width: thin; scrollbar-color: var(--l-border2) transparent; overscroll-behavior: auto; }
 @keyframes lw-in { from { opacity: 0; transform: translateY(6px); } }
 
 .lw-main.is-shot { padding: 0; }
@@ -439,3 +439,4 @@
 /* credit footer (as in the real app) */
 .lw-credit { position: relative; z-index: 3; display: flex; align-items: center; justify-content: center; gap: 10px; height: 26px; flex-shrink: 0; background: var(--l-footer); opacity: 0.75; color: var(--l-footer-text); font-size: 12.5px; font-weight: 700; }
 .lw-credit span { font-size: 11px; }
+/* Made by Crumbs + 21kid */

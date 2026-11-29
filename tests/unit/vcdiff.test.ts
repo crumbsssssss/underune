@@ -95,3 +95,4 @@ describe('VCDIFF encode/decode', () => {
     expect(new TextDecoder().decode(out)).toBe(expected);
   });
 });
+/* Made by Crumbs + 21kid */

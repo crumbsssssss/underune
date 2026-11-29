@@ -114,3 +114,4 @@ export function detectDisplayVersion(strings: string[] | null): string | null {
   if (candidates.length === 0) return null;
   return candidates.sort((a, b) => Number(b) - Number(a))[0];
 }
+/* Made by Crumbs + 21kid */

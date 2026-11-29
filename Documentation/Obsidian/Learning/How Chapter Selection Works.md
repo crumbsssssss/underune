@@ -15,3 +15,7 @@ So Underune runs: working folder `chapterN_windows`, command `DELTARUNE.exe -gam
 On the real game: window title "DELTARUNE Chapter 2", and the log had **zero** "could not find file mus/…" errors (without `launcher` there were). Chapters are never claimed launchable without that kind of evidence.
 
 Feature note: [[Chapter Selection]]
+
+---
+
+*Made by Crumbs + 21kid*

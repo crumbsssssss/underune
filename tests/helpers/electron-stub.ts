@@ -19,3 +19,4 @@ export const safeStorage = {
   decryptString: (b: Buffer) => b.toString('utf8')
 };
 export default { app, shell, safeStorage };
+/* Made by Crumbs + 21kid */

@@ -280,3 +280,4 @@ function finish(plan: DraftPlan, gameId: GameId): DraftPlan {
   }
   return plan;
 }
+/* Made by Crumbs + 21kid */

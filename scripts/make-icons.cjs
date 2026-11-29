@@ -56,3 +56,4 @@ app.whenReady().then(async () => {
   console.log('icons written:', SIZES.join(', '), '+ 512 png');
   app.quit();
 });
+/* Made by Crumbs + 21kid */

@@ -259,3 +259,4 @@ export class GameBananaProvider implements ModProvider {
     };
   }
 }
+/* Made by Crumbs + 21kid */

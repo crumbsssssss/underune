@@ -45,3 +45,4 @@ export function findSteamArtwork(steamRoot: string | null, appId: number): Steam
     portrait: findIn(appDir, 'library_600x900.jpg') ?? flat('library_600x900.jpg')
   };
 }
+/* Made by Crumbs + 21kid */

@@ -123,3 +123,4 @@ await save(sharp(bg)
   , path.join(outImg, 'og-image.png'));
 
 console.log('Images written to public/screenshots and public/images');
+/* Made by Crumbs + 21kid */

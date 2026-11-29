@@ -34,3 +34,7 @@ A tour of the files you will touch most. Folder overview: [[Application Structur
 - `tests/` — see [[Testing Strategy]].
 - `scripts/make-icons.cjs`, `make-installer-art.cjs`, `screenshots.mjs`, `build-server.mjs`.
 - `electron-builder.yml`, `build/installer.nsh` — the installer.
+
+---
+
+*Made by Crumbs + 21kid*

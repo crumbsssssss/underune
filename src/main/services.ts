@@ -132,3 +132,4 @@ export function createServices(opts: ServicesOptions): Services {
     secrets, community, modpacks, appVersion: opts.appVersion, userAgent
   };
 }
+/* Made by Crumbs + 21kid */

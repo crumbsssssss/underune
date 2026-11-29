@@ -47,3 +47,4 @@ export const instanceDir = (paths: AppPaths, id: string): string => join(paths.i
 export const instanceGameDir = (paths: AppPaths, id: string): string => join(paths.instances, id, 'game');
 export const instanceSavesDir = (paths: AppPaths, id: string): string => join(paths.instances, id, 'saves');
 export const instanceBackupDir = (paths: AppPaths, id: string): string => join(paths.backups, id);
+/* Made by Crumbs + 21kid */

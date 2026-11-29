@@ -29,3 +29,7 @@ Tokens, passwords and `Authorization` headers are redacted by the logger.
 
 ## The real game installation
 Only ever **read**. Automated tests use fake Steam folders in temp directories. See [[Testing Strategy]].
+
+---
+
+*Made by Crumbs + 21kid*

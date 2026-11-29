@@ -345,3 +345,4 @@ async function openSevenZip(filePath: string, format: '7z' | 'rar', sizeBytes: n
     }
   };
 }
+/* Made by Crumbs + 21kid */

@@ -12,3 +12,7 @@ Three layers protect your games and saves:
 Also: the database is backed up before each migration, and the Steam installation itself is never written to, so it is always a clean fallback.
 
 Code: `src/main/backups/backupService.ts`, `src/main/mods/applier.ts`, `src/main/launch/saveSwap.ts`
+
+---
+
+*Made by Crumbs + 21kid*

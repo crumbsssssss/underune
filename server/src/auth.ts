@@ -111,3 +111,4 @@ export function validateDisplayName(db: ServerDb, name: unknown, self: { id: str
   if (clash) throw new HttpError(409, 'CONFLICT', 'Another creator already uses that name.');
   return clean;
 }
+/* Made by Crumbs + 21kid */

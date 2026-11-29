@@ -159,3 +159,7 @@ Result after fixes: **40/40 passing**.
 - The user asked for a **cherry blossom pink-and-white** look. All colours became design tokens; a pink logo with a blossom, a hand-drawn blossom branch in the background, pink installer art. Found on the way: a mods-list race (#12), low-contrast text on artwork (#20) and a blur artefact (#21).
 - Then the user asked to **bring Purple back as the default**, keep Cherry Blossom as an extra, and add a **red/black/white** theme. Result: five themes — Purple (default), Cherry Blossom, Night Blossom, Pure White, Crimson — with per-theme logos (purple star, pink blossom, red star) and an optional accent colour ("Theme colour" by default). Settings from earlier builds are upgraded once (palette version 3). See [[Themes]] and ADR-009.
 - Final checks: typecheck clean, **117/117**, E2E **9 + 1 skipped** (dev) and **10/10** (packaged).
+
+---
+
+*Made by Crumbs + 21kid*

@@ -30,3 +30,7 @@ tags: [roadmap]
 - [ ] GameBanana file-level checksum display in the details page for every file.
 
 See also [[Release Notes]] → *Known limitations*.
+
+---
+
+*Made by Crumbs + 21kid*

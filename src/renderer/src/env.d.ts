@@ -6,3 +6,4 @@ declare module '*.svg' {
   const src: string;
   export default src;
 }
+/* Made by Crumbs + 21kid */

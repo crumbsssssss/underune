@@ -97,3 +97,4 @@ export async function write7z(path: string, files: Record<string, string | Buffe
   writeFileSync(path, sz.FS.readFile('/out.7z'));
   return path;
 }
+/* Made by Crumbs + 21kid */

@@ -280,3 +280,4 @@ function writeTemp(name: string, data: Buffer): string {
   expect(existsSync(p)).toBe(true);
   return p;
 }
+/* Made by Crumbs + 21kid */
