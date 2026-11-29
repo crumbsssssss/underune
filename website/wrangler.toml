@@ -3,4 +3,10 @@
 name = "underune"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-11-01"
+
+# Anonymous hourly visit counts for the Live stats chart (functions/api/hit.js, functions/api/stats.js).
+[[d1_databases]]
+binding = "STATS"
+database_name = "underune-stats"
+database_id = "735f4b18-8708-4e3e-a00b-20ddd9b26087"
 # Made by Crumbs + 21kid

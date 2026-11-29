@@ -8,6 +8,7 @@ import './styles/launcher.css';
 import { icon } from './icons.js';
 import { initVideos } from './video.js';
 import { initCountdown } from './countdown.js';
+import { recordVisit, initStats } from './stats.js';
 
 document.documentElement.classList.add('js');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -347,7 +348,9 @@ lightbox();
 accordions();
 typewriters();
 heroTilt();
+recordVisit();
 initCountdown();
+initStats();
 downloads();
 initVideos();
 launchers();

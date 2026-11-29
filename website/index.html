@@ -308,6 +308,43 @@
         </div>
       </section>
 
+      <!-- ============================================================ LIVE STATS -->
+      <section class="section section--tight" id="stats" aria-labelledby="stats-title">
+        <div class="container">
+          <div class="stats" data-stats>
+            <header class="stats__head">
+              <div>
+                <p class="eyebrow eyebrow--live"><span class="countdown__dot" aria-hidden="true"></span> Live stats</p>
+                <h2 id="stats-title" class="section-title">People on the site, <span class="grad-text">last 24 hours</span></h2>
+              </div>
+              <dl class="stats__nums">
+                <div><dt>Visits</dt><dd data-stat="visits">—</dd></div>
+                <div><dt>Page views</dt><dd data-stat="views">—</dd></div>
+                <div><dt>This hour</dt><dd data-stat="hour">—</dd></div>
+                <div><dt>Busiest hour</dt><dd data-stat="peak">—</dd></div>
+              </dl>
+            </header>
+            <div class="stats__plot">
+              <p class="stats__title">Visits per hour <span>(your local time)</span></p>
+              <div class="stats__chart" data-stats-chart role="img" aria-label="Bar chart of visits per hour over the last 24 hours. Use Show as table for the numbers."></div>
+              <div class="stats__tip" data-stats-tip hidden></div>
+              <p class="stats__empty">No visits counted yet in the last 24 hours.</p>
+            </div>
+            <footer class="stats__foot">
+              <span><i data-icon="shield" data-size="14"></i> Counted anonymously &mdash; no cookies, no IP addresses. <span data-stats-status>Loading&hellip;</span></span>
+              <button class="stats__toggle" type="button" data-stats-toggle aria-expanded="false" aria-controls="stats-table">Show as table</button>
+            </footer>
+            <div class="stats__table" id="stats-table" data-stats-table hidden>
+              <table>
+                <caption class="sr-only">Visits and page views per hour, last 24 hours</caption>
+                <thead><tr><th scope="col">Hour</th><th scope="col">Visits</th><th scope="col">Page views</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ============================================================ CTA -->
       <section class="section cta" id="get-started">
         <div class="container">
