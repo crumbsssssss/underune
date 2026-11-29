@@ -1,5 +1,7 @@
 # Underune website
 
+> Underune is **free and open source** (MIT). Source: https://github.com/crumbsssssss/underune
+
 The official website for **Underune**, the launcher, mod manager and modpack installer for Undertale and Deltarune.
 It is a separate project from the launcher itself and never touches the launcher's code.
 

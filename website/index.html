@@ -2,9 +2,9 @@
 <html lang="en" data-download="%%DOWNLOAD_STATE%%">
   <head>
     <title>Underune - Launcher &amp; Mod Manager for Undertale and Deltarune</title>
-    <meta name="description" content="Underune finds Undertale and Deltarune in your Steam libraries, launches any Deltarune chapter directly, and installs mods into separate instances without touching your original game. For Windows 10/11." />
+    <meta name="description" content="Underune finds Undertale and Deltarune in your Steam libraries, launches any Deltarune chapter directly, and installs mods into separate instances without touching your original game. Free and open source, for Windows 10/11." />
     <meta property="og:title" content="Underune - Launcher & Mod Manager for Undertale and Deltarune" />
-    <meta property="og:description" content="Steam detection, direct Deltarune chapter launch, isolated instances, one-click mods and modpacks. For Windows 10/11." />
+    <meta property="og:description" content="Free and open source: Steam detection, direct Deltarune chapter launch, isolated instances, one-click mods and modpacks. For Windows 10/11." />
     <!-- @include head -->
     <script type="application/ld+json">
       {
@@ -18,7 +18,11 @@
         "fileSize": "%%SIZE_MB%% MB",
         "description": "Launcher, mod manager, modpack installer and community hub for Undertale and Deltarune.",
         "author": [{ "@type": "Person", "name": "Crumbs" }, { "@type": "Person", "name": "21kid" }],
-        "url": "%%SITE_URL%%/"
+        "url": "%%SITE_URL%%/",
+        "isAccessibleForFree": true,
+        "license": "https://opensource.org/license/mit",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "sameAs": "https://github.com/crumbsssssss/underune"
       }
     </script>
   </head>
@@ -30,7 +34,7 @@
         <div class="container hero__inner">
           <a class="hero__badge" href="/changelog/" data-reveal>
             <span class="pill pill--purple">New</span>
-            <span>Underune %%VERSION%% is here &mdash; read the release notes</span>
+            <span>Underune %%VERSION%% is here &mdash; free &amp; open source</span>
             <i data-icon="arrowRight" data-size="15"></i>
           </a>
           <h1 class="hero__title" data-reveal style="--delay:.05s">
@@ -53,6 +57,7 @@
             <li><i data-icon="monitor" data-size="15"></i> Windows 10/11 (64-bit)</li>
             <li><i data-icon="gamepad" data-size="15"></i> Works with your own Steam copies</li>
             <li><i data-icon="shield" data-size="15"></i> No game files included</li>
+            <li><a class="hero__oss" href="https://github.com/crumbsssssss/underune" target="_blank" rel="noopener"><i data-icon="github" data-size="15"></i> Free &amp; open source</a></li>
           </ul>
         </div>
 
@@ -259,6 +264,34 @@
         </div>
       </section>
 
+      <!-- ============================================================ OPEN SOURCE -->
+      <section class="section section--tight" id="open-source">
+        <div class="container">
+          <div class="oss" data-reveal>
+            <div class="oss__text">
+              <p class="eyebrow">Free &amp; open source</p>
+              <h2 class="section-title">Free forever. <span class="grad-text">Open to everyone.</span></h2>
+              <p class="section-lead">Underune costs nothing and its full source code is public under the MIT License. Read how it works, check exactly what it does on your PC, report issues or build on it yourself.</p>
+              <ul class="oss__facts">
+                <li><i data-icon="heart" data-size="17"></i><span><strong>100% free</strong> &mdash; no price, no ads, no account needed to play</span></li>
+                <li><i data-icon="badge" data-size="17"></i><span><strong>MIT License</strong> &mdash; use, study, change and share it</span></li>
+                <li><i data-icon="terminal" data-size="17"></i><span><strong>Everything public</strong> &mdash; launcher, community server, tests, docs and this website</span></li>
+              </ul>
+              <div class="oss__actions">
+                <a class="btn btn--primary" href="https://github.com/crumbsssssss/underune" target="_blank" rel="noopener"><i data-icon="github" data-size="18"></i><span>View the source on GitHub</span></a>
+                <a class="btn btn--ghost" href="https://github.com/crumbsssssss/underune/releases" target="_blank" rel="noopener"><i data-icon="package" data-size="18"></i><span>All releases</span></a>
+              </div>
+            </div>
+            <a class="oss__repo card" href="https://github.com/crumbsssssss/underune" target="_blank" rel="noopener" aria-label="crumbsssssss/underune on GitHub">
+              <span class="oss__repo-head"><i data-icon="github" data-size="22"></i><span><small>crumbsssssss /</small><b>underune</b></span><span class="pill">Public</span></span>
+              <span class="oss__repo-desc">Launcher, mod manager, modpack installer and community hub for Undertale and Deltarune.</span>
+              <span class="oss__repo-meta"><span><i class="oss__dot"></i>TypeScript</span><span><i data-icon="badge" data-size="14"></i> MIT License</span><span><i data-icon="package" data-size="14"></i> v%%VERSION%%</span></span>
+              <span class="oss__repo-tree" aria-hidden="true"><span>src/</span><span>server/</span><span>tests/</span><span>website/</span><span>Documentation/</span><span>LICENSE</span></span>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <!-- ============================================================ CTA -->
       <section class="section cta" id="get-started">
         <div class="container">
@@ -269,7 +302,7 @@
           <div class="cta__actions" data-reveal>
             <a class="btn btn--primary btn--lg" href="%%DOWNLOAD_URL%%" data-download-link>
               <i data-icon="download" data-size="20"></i>
-              <span class="btn__stack"><span>Download Underune %%VERSION%%</span><span class="btn__sub">Windows 10/11 · %%SIZE_MB%% MB</span></span>
+              <span class="btn__stack"><span>Download Underune %%VERSION%%</span><span class="btn__sub">Free · Windows 10/11 · %%SIZE_MB%% MB</span></span>
             </a>
             <a class="btn btn--ghost btn--lg" href="/guide/"><i data-icon="book" data-size="20"></i><span>Read the setup guide</span></a>
           </div>
