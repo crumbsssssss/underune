@@ -126,8 +126,11 @@ export const KNOWN_CHAPTER_TITLES: Record<number, string> = {
   4: 'Prophecy'
 };
 
-/** Folder naming used by the Windows build ("chapter3_windows"). */
-export const CHAPTER_FOLDER_PATTERN = /^chapter(\d{1,2})_windows$/i;
+/**
+ * Chapter folders: "chapter3_windows" in the Windows build (verified); other
+ * builds may use another platform suffix, which is accepted too.
+ */
+export const CHAPTER_FOLDER_PATTERN = /^chapter(\d{1,2})_(?:windows|mac|macos|osx|linux|ubuntu)$/i;
 export const chapterFolderName = (n: number): string => `chapter${n}_windows`;
 
 /**
@@ -138,6 +141,24 @@ export const chapterFolderName = (n: number): string => `chapter${n}_windows`;
  * (which makes it load shared music from ../mus/).
  */
 export const DELTARUNE_CHAPTER_ARGS = ['-game', 'data.win', 'launcher'] as const;
+/** The same chapter switch for any data file name (game.ios on macOS, game.unx on Linux). */
+export const chapterArgs = (dataFile: string): string[] => ['-game', dataFile, 'launcher'];
+
+/**
+ * Where the main data file of an installation is, worked out from its
+ * program path (works in the UI too, which has no file-system access):
+ *   Windows  <path>/data.win
+ *   macOS    <X>.app/Contents/MacOS/<runner>  ->  <X>.app/Contents/Resources/game.ios
+ *   Linux    <path>/<runner>                  ->  <path>/assets/game.unx
+ */
+export function dataLocation(installPath: string, executable: string | null): { dir: string; file: string; sep: string } {
+  const sep = installPath.includes('\\') && !installPath.startsWith('/') ? '\\' : '/';
+  const exe = executable ?? '';
+  const mac = exe.match(/^(.*\.app)[\\/]Contents[\\/]MacOS[\\/][^\\/]+$/i);
+  if (mac) return { dir: `${mac[1]}${sep}Contents${sep}Resources`, file: 'game.ios', sep };
+  if (exe && !/\.exe$/i.test(exe)) return { dir: `${installPath}${sep}assets`, file: 'game.unx', sep };
+  return { dir: installPath, file: 'data.win', sep };
+}
 
 export const steamStoreUrl = (appId: number): string => `https://store.steampowered.com/app/${appId}/`;
 export const steamInstallUri = (appId: number): string => `steam://install/${appId}`;

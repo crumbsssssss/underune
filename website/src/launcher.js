@@ -328,7 +328,7 @@ export function mountLauncher(host) {
         : `<div class="lw-empty">${i('monitorPlay', 22)}<b>Nothing played yet</b><span>Launch a game from the cards above and it will show up here.</span></div>`;
       const dl = state.downloads.find((d) => d.state === 'active' || d.state === 'paused');
       return `${topbar('home')}<div class="lw-view">
-        <section class="lw-banner"><div><span class="lw-pill lw-pill--accent">${i('sparkles', 12)} Underune v0.1.0</span><h2>${greeting()}, <em>Player</em></h2><p>Pick a game, choose your instance and chapter, and jump right in.</p></div>
+        <section class="lw-banner"><div><span class="lw-pill lw-pill--accent">${i('sparkles', 12)} Underune v0.1.2</span><h2>${greeting()}, <em>Player</em></h2><p>Pick a game, choose your instance and chapter, and jump right in.</p></div>
           <div class="lw-stats"><div><b>${ready}</b><small>Games ready</small></div><div><b>${state.instances.length}</b><small>Instances</small></div><div><b>1</b><small>Mods installed</small></div></div></section>
         <div class="lw-cards">${gameCard('ut')}${gameCard(drKey())}</div>
         <h5 class="lw-h">Your activity</h5>
@@ -456,7 +456,7 @@ export function mountLauncher(host) {
 
     about() {
       return `${topbar('about')}<div class="lw-view"><section class="lw-about"><img src="/images/logo.svg" alt="" width="96" height="96"/><h2>Underune</h2><p class="lw-muted">Launcher, mod manager, modpack installer and community hub for Undertale and Deltarune.</p>
-        <div class="lw-row-btns lw-row-btns--center"><span class="lw-pill lw-pill--accent">Version 0.1.0</span><span class="lw-pill">Electron 45</span><span class="lw-pill">Windows x64</span></div>
+        <div class="lw-row-btns lw-row-btns--center"><span class="lw-pill lw-pill--accent">Version 0.1.2</span><span class="lw-pill">Electron 45</span><span class="lw-pill">Windows x64</span></div>
         <div class="lw-about__grid">
           <div class="lw-panel"><p class="lw-panel__h">${i('shield', 16)} Promises</p><ul class="lw-bullets"><li>Your Steam installation is never modified.</li><li>No game files are distributed.</li><li>Nothing from a mod archive is ever run.</li><li>No invented download counts or badges.</li></ul></div>
           <div class="lw-panel"><p class="lw-panel__h">${i('users', 16)} Credits</p><p class="lw-p">Made by <b>Crumbs</b> and <b>21kid</b>.</p><p class="lw-p lw-muted">Undertale and Deltarune are trademarks of their respective owners. Underune is an unofficial tool.</p></div>

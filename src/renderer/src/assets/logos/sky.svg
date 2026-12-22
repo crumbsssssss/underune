@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, Sky theme: a daylight badge with soft clouds, a white U and a bright star. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8"/><stop offset="0.6" stop-color="#7DD3FC"/><stop offset="1" stop-color="#E0F2FE"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/><stop offset="1" stop-color="#0369A1" stop-opacity="0.35"/>
+    </linearGradient>
+    <clipPath id="badge"><rect x="8" y="8" width="112" height="112" rx="32"/></clipPath>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#075985" flood-opacity="0.4"/></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#bg)"/>
+  <g clip-path="url(#badge)" fill="#FFFFFF">
+    <path d="M2 112a14 14 0 0 1 22-11 16 16 0 0 1 28 4 12 12 0 0 1 14 9H2z" opacity="0.9"/>
+    <path d="M80 118a11 11 0 0 1 17-8 13 13 0 0 1 24 3v5z" opacity="0.75"/>
+    <path d="M14 34a7 7 0 0 1 11-5 9 9 0 0 1 16 3 6 6 0 0 1 4 6H14z" opacity="0.55"/>
+  </g>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="30.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g filter="url(#sh)">
+    <path d="M41 34v31a23 23 0 0 0 46 0V34" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <path d="M64 38l3.4 8.2 8.6 1-6.5 5.8 1.9 8.5L64 57l-7.4 4.5 1.9-8.5-6.5-5.8 8.6-1z" fill="#FDE047"/>
+  </g>
+  <circle cx="97" cy="25" r="6" fill="#FEF9C3"/><circle cx="97" cy="25" r="9.5" fill="#FEF9C3" opacity="0.3"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->

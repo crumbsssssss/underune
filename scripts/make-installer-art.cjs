@@ -12,7 +12,7 @@ const { join, resolve } = require('node:path');
 
 const root = join(__dirname, '..');
 const previewDir = process.argv.slice(2).find((a) => !a.startsWith('-') && !a.endsWith('.cjs'));
-const logo = `data:image/svg+xml;base64,${readFileSync(join(root, 'src/renderer/src/assets/logo.svg')).toString('base64')}`;
+const logo = `data:image/svg+xml;base64,${readFileSync(join(root, 'src/renderer/src/assets/logos/purple.svg')).toString('base64')}`;
 const font = readFileSync(join(root, 'node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2')).toString('base64');
 const fontFace = `@font-face { font-family: 'Outfit'; src: url(data:font/woff2;base64,${font}) format('woff2'); font-weight: 100 900; }`;
 

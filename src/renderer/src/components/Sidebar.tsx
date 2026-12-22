@@ -2,7 +2,7 @@
  * Left navigation: logo, three nav groups, the live Activity mini-list
  * (background tasks + running games + downloads) and the profile.
  */
-import { BadgeCheck, Boxes, Download, Gamepad2, House, Info, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, Settings, Square, Upload, Users, Library, Activity } from 'lucide-react';
+import { CircleArrowUp as ArrowUpCircle, BadgeCheck, Boxes, Download, Gamepad2, House, Info, Layers, PanelLeftClose, PanelLeftOpen, Puzzle, Settings, Square, Upload, Users, Library, Activity } from 'lucide-react';
 import { useMemo, type ReactNode } from 'react';
 import { formatBytes, formatSpeed } from '@shared/format';
 import { api } from '../api';
@@ -118,13 +118,29 @@ function ActivityPanel() {
   const downloads = useMemo(() => allDownloads.filter((d) => d.state === 'downloading' || d.state === 'verifying'), [allDownloads]);
   const navigate = useApp((s) => s.navigate);
   const visibleTasks = tasks.slice(-3);
-  const nothing = visibleTasks.length === 0 && running.length === 0 && downloads.length === 0;
+  const updates = useApp((s) => s.updates);
+  const updateItem = updates && (updates.state === 'downloading' || updates.state === 'downloaded' || updates.state === 'installing') ? updates : null;
+  const nothing = visibleTasks.length === 0 && running.length === 0 && downloads.length === 0 && !updateItem;
   return (
     <section className="activity" aria-label="Activity">
       <div className="activity-head">
         <Activity size={13} /> Activity
       </div>
       {nothing && <div className="activity-empty">Nothing running right now.</div>}
+      {updateItem && (
+        <div className="activity-item" data-testid="update-activity">
+          <div className="activity-title">
+            <ArrowUpCircle size={13} />
+            <span className="truncate grow">{updateItem.downgrade ? 'Installing' : 'Update'} {updateItem.version}</span>
+          </div>
+          {updateItem.state === 'downloading' && <Progress value={(updateItem.percent ?? 0) / 100} active />}
+          {updateItem.state === 'downloaded' && !updateItem.downgrade ? (
+            <Button size="sm" variant="primary" style={{ marginTop: 6, width: '100%' }} onClick={() => act(() => api('updates.install'))}>Restart to update</Button>
+          ) : (
+            <div className="activity-detail">{updateItem.state === 'downloading' ? `Downloading… ${updateItem.percent ?? 0}%` : 'Restarting…'}</div>
+          )}
+        </div>
+      )}
       {running.map((p) => (
         <div className="activity-item" key={p.runId}>
           <div className="activity-title">

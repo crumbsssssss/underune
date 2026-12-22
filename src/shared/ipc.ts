@@ -17,7 +17,7 @@ import type {
   InstanceCheckReport, LaunchRequest, LogEntry, ModCategory, ModConflict, ModHistoryEntry, ModSourceId, ModSourceInfo,
   ModUpdateInfo, ModerationItem, ModpackDetails, ModpackInstallTarget, ModpackListing, MyListing, PatchCreationResult,
   PublishModInput, PublishModpackInput, RecentLaunch, RemoteModDetails, ReportItem, RunningProcess, ScanReport,
-  StorageUsage, TaskProgress, ValidationReport, Announcement
+  StorageUsage, TaskProgress, ValidationReport, Announcement, ReleaseInfo, UpdateStatus
 } from './types';
 
 export interface UnderuneApi {
@@ -32,6 +32,20 @@ export interface UnderuneApi {
   'app.getLogs': (limit: number) => LogEntry[];
   'app.exportDiagnostics': () => { path: string } | null;
   'app.tasks': () => TaskProgress[];
+  /** PNG (data: URL) of the Custom theme's logo, rendered by the UI; becomes the app icon. */
+  'app.setCustomIcon': (pngDataUrl: string) => void;
+
+  // --- app updates (GitHub Releases) --------------------------------------
+  'updates.status': () => UpdateStatus;
+  /** Looks for a newer version now (and downloads it when automatic updates are on). */
+  'updates.check': () => UpdateStatus;
+  'updates.download': () => UpdateStatus;
+  /** Quits Underune, installs the downloaded version and starts it again. */
+  'updates.install': () => void;
+  /** Every published version, newest first. */
+  'updates.releases': () => ReleaseInfo[];
+  /** Downloads and installs the given (usually older) version, then restarts. Turns automatic updates off. */
+  'updates.installVersion': (version: string) => UpdateStatus;
 
   // --- settings ----------------------------------------------------------
   'settings.get': () => Settings;
@@ -178,6 +192,7 @@ export interface UnderuneEvents {
   'task.progress': TaskProgress;
   'settings.changed': Settings;
   'community.changed': CommunityStatus;
+  'updates.changed': UpdateStatus;
 }
 export type EventName = keyof UnderuneEvents;
 

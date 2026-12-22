@@ -4,7 +4,7 @@
  * The countdown only unlocks the Download buttons once this says "ready", so nobody gets a broken link
  * if GitHub's scheduled publish runs a few minutes late.
  */
-const URL_ = 'https://github.com/crumbsssssss/underune/releases/download/v0.1.0/Underune-Setup-0.1.0.exe';
+const URL_ = 'https://github.com/crumbsssssss/underune/releases/download/v0.1.2/Underune-Setup-0.1.2.exe';
 
 export async function onRequestGet() {
   let ready = false;

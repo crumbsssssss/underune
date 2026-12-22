@@ -4,11 +4,12 @@
  * here starts a game, opens Steam or touches real files.
  */
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Instance } from '@shared/types';
 import { write7z, writeZip } from '../helpers/zip';
-import { invoke, launchApp, makeSandbox, nav, PACKAGED_EXE, type Running, type Sandbox } from './helpers';
+import { spawn } from 'node:child_process';
+import { invoke, launchApp, makeSandbox, nav, PACKAGED_EXE, PROJECT_ROOT, type Running, type Sandbox } from './helpers';
 
 test.describe.configure({ mode: 'serial' });
 
@@ -138,7 +139,7 @@ test('a rescan finds the library again', async () => {
   await expect(win.locator('.toast', { hasText: 'Steam scan finished' })).toBeVisible();
 });
 
-test('all five themes apply, and Purple is the default', async () => {
+test('all twelve built-in themes apply with their own logo, and Purple is the default', async () => {
   const { win } = run;
   const bodyBg = () => win.evaluate(() => getComputedStyle(document.body).backgroundColor);
   const launchBg = async () => {
@@ -152,15 +153,74 @@ test('all five themes apply, and Purple is the default', async () => {
     ['dark', 'rgb(19, 13, 17)', 'rgb(236, 72, 153)'],
     ['white', 'rgb(251, 250, 251)', 'rgb(236, 72, 153)'],
     ['crimson', 'rgb(10, 10, 10)', 'rgb(220, 38, 38)'],
+    ['white-purple', 'rgb(250, 249, 254)', 'rgb(124, 58, 237)'],
+    ['ocean', 'rgb(7, 17, 31)', 'rgb(2, 132, 199)'],
+    ['emerald', 'rgb(6, 17, 13)', 'rgb(5, 150, 105)'],
+    ['sunset', 'rgb(20, 12, 8)', 'rgb(234, 88, 12)'],
+    ['golden', 'rgb(14, 12, 6)', 'rgb(202, 138, 4)'],
+    ['sky', 'rgb(245, 250, 255)', 'rgb(2, 132, 199)'],
+    ['caramel', 'rgb(255, 248, 233)', 'rgb(207, 119, 36)'],
     ['purple', 'rgb(16, 13, 25)', 'rgb(139, 92, 246)']
   ];
+  const sidebarLogo = () => win.locator('.brand img').first().getAttribute('src');
+  const logos = new Set<string | null>();
   for (const [theme, bg, buttonColor] of themes) {
     await nav(win, 'settings');
     await win.click('[data-settings="appearance"]');
     await win.click(`[data-theme-option="${theme}"]`);
     await expect.poll(bodyBg).toBe(bg);
+    logos.add(await sidebarLogo());
     expect(await launchBg()).toContain(buttonColor);
   }
+  expect(logos.size).toBe(12); // every theme shows its own logo
+  expect(run.errors).toEqual([]);
+});
+
+test('the Custom theme is built from two hex codes, including its logo and app icon', async () => {
+  const { win } = run;
+  await nav(win, 'settings');
+  await win.click('[data-settings="appearance"]');
+  const main = win.locator('[aria-label="Main colour hex code"]');
+  const side = win.locator('[aria-label="Side colour hex code"]');
+  await main.fill('cf7724');
+  await main.press('Enter');
+  await side.fill('#0B1020');
+  await side.press('Enter');
+  await expect(win.locator('[data-theme-option="custom"]')).toHaveClass(/selected/);
+  await expect.poll(() => win.evaluate(() => document.documentElement.dataset.tone)).toBe('dark');
+  await expect.poll(() => win.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(8, 12, 24)');
+  // the main colour really is the accent (no other setting may reset it)
+  expect(await win.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--c-primary').trim())).toBe('#cf7724');
+  expect(await win.locator('.brand img').first().getAttribute('src')).toMatch(/^data:image\/svg\+xml/);
+  // an invalid code is refused and the box goes back to the saved colour
+  await main.fill('nope');
+  await main.press('Enter');
+  await expect(main).toHaveValue('#CF7724');
+  // the UI renders the custom logo into the app icon
+  const info = await invoke<{ dataDir: string }>(win, 'app.getInfo');
+  await expect.poll(() => existsSync(join(info.dataDir, 'custom-icon.png')), { timeout: 10_000 }).toBe(true);
+  // a light side colour switches to a light theme
+  await side.fill('FFEEC5');
+  await side.press('Enter');
+  await expect.poll(() => win.evaluate(() => document.documentElement.dataset.tone)).toBe('light');
+  await win.click('[data-theme-option="purple"]');
+  await expect.poll(() => win.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe('rgb(16, 13, 25)');
+  expect(run.errors).toEqual([]);
+});
+
+test('opening Underune again (even several times quickly) exits the extra copies instead of leaving them hanging', async () => {
+  const { app, win } = run;
+  const electronExe = PACKAGED_EXE ?? (await app.evaluate(() => process.execPath));
+  const args = PACKAGED_EXE ? [] : [PROJECT_ROOT];
+  const env = { ...process.env, UNDERUNE_DATA_DIR: sb.dataDir, UNDERUNE_STEAM_ROOT: sb.steamRoot, UNDERUNE_DISABLE_REGISTRY: '1' };
+  const started = Date.now();
+  const extra = Array.from({ length: 4 }, () => spawn(electronExe, args, { cwd: PROJECT_ROOT, env, stdio: 'ignore' }));
+  const codes = await Promise.all(extra.map((c) => new Promise<number | null>((resolve) => c.once('exit', (code) => resolve(code)))));
+  expect(codes).toEqual([0, 0, 0, 0]);
+  expect(Date.now() - started).toBeLessThan(20_000);
+  // the first copy is still fine and responsive
+  await expect(win.locator('.page-heading h1')).toBeVisible();
+  expect(await invoke<{ name: string }>(win, 'app.getInfo')).toMatchObject({ name: 'Underune' });
 });
 
 test('the packaged app loads its own fonts', async () => {

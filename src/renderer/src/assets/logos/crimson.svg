@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, Crimson theme: an obsidian badge with a molten red U and a sharp red gem. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A0C0C"/><stop offset="0.5" stop-color="#140707"/><stop offset="1" stop-color="#050303"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F87171"/><stop offset="1" stop-color="#7F1D1D" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="64" y1="30" x2="64" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FECACA"/><stop offset="0.35" stop-color="#EF4444"/><stop offset="1" stop-color="#991B1B"/>
+    </linearGradient>
+    <radialGradient id="heat" cx="64" cy="70" r="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DC2626" stop-opacity="0.35"/><stop offset="1" stop-color="#DC2626" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="badge"><rect x="8" y="8" width="112" height="112" rx="32"/></clipPath>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#heat)"/>
+  <path d="M8 120L120 8" stroke="#FFFFFF" stroke-width="12" opacity="0.04" clip-path="url(#badge)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="30.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g filter="url(#glow)">
+    <path d="M41 34v31a23 23 0 0 0 46 0V34" fill="none" stroke="url(#glyph)" stroke-width="14" stroke-linecap="square"/>
+    <path d="M64 34l9 16-9 16-9-16z" fill="#DC2626"/>
+  </g>
+  <path d="M64 34l9 16H55z" fill="#FCA5A5"/>
+  <path d="M64 42l3.6 8L64 58l-3.6-8z" fill="#FFFFFF" opacity="0.9"/>
+  <path d="M33 22h10M33 22v10M95 106h-10M95 106v-10" stroke="#EF4444" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, Purple theme ("Amethyst"): a rune badge whose U holds a cut gem. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#B9A2FF"/><stop offset="0.45" stop-color="#7C3AED"/><stop offset="1" stop-color="#2E1065"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="40" cy="22" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="54" y1="36" x2="74" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#DDD0FF"/>
+    </linearGradient>
+    <clipPath id="badge"><rect x="8" y="8" width="112" height="112" rx="32"/></clipPath>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#1E0B4B" flood-opacity="0.55"/></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#bg)"/>
+  <path d="M0 70 L70 0 H96 L0 96Z" fill="#FFFFFF" opacity="0.08" clip-path="url(#badge)"/>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#shine)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="30.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g filter="url(#drop)">
+    <path d="M41 34v31a23 23 0 0 0 46 0V34" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <path d="M64 37l10 13-10 13-10-13z" fill="url(#gem)"/>
+  </g>
+  <path d="M64 37l10 13H54z" fill="#FFFFFF" opacity="0.7"/>
+  <path d="M64 50h10L64 63z" fill="#7C3AED" opacity="0.28"/>
+  <path d="M96 20l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#FFFFFF"/>
+  <circle cx="27" cy="100" r="2.2" fill="#FFFFFF" opacity="0.7"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->

@@ -1,11 +1,15 @@
-# electron-builder: packages Underune and builds the Windows installer.
+# electron-builder: packages Underune for Windows, macOS and Linux.
 #
-#   npm run dist      ->  release/Underune-Setup-<version>.exe   (installer)
-#   npm run dist:dir  ->  release/win-unpacked/                  (no installer, for testing)
+#   npm run dist          ->  release/Underune-Setup-<version>.exe        (Windows installer)
+#   npm run dist:dir      ->  release/win-unpacked/                       (Windows, no installer, for testing)
+#   npm run dist:mac      ->  release/Underune-<version>-<arch>.dmg/.zip  (run on a Mac)
+#   npm run dist:linux    ->  release/Underune-<version>.AppImage, .deb, .tar.gz
 #
-# The installer is a normal per-user NSIS setup: the user picks "only for me"
-# or "everyone", may change the folder, and gets Start-menu and desktop
-# shortcuts plus an uninstaller. Underune itself never needs admin rights.
+# Each platform is best built on that platform (the GitHub Actions workflow in
+# .github/workflows/build.yml does all three). The Windows installer is a
+# normal per-user NSIS setup: the user picks "only for me" or "everyone", may
+# change the folder, and gets Start-menu and desktop shortcuts plus an
+# uninstaller. Underune itself never needs admin rights.
 appId: com.underune.launcher
 productName: Underune
 copyright: Made by Crumbs and 21kid
@@ -21,15 +25,31 @@ files:
   - "!out/**/*.map"
   - package.json
 
-# Reuse the Electron build that npm already installed (no second download).
-electronDist: node_modules/electron/dist
+# The Windows scripts in package.json reuse the Electron build npm already
+# installed (-c.electronDist=...); macOS / Linux builds download the matching
+# Electron for their platform.
 # Underune's interface is English only, so only ship the English locale.
 electronLanguages:
   - en-US
 
+# One icon per theme: the app switches its window / taskbar / Dock / tray icon
+# to the selected theme's logo at run time (scripts/make-icons.cjs).
+extraResources:
+  - from: build/theme-icons
+    to: theme-icons
+    filter:
+      - "*.png"
+
 asar: true
 compression: normal
-publish: null
+# Auto-updates: the build writes latest.yml (Windows) / latest-linux.yml / latest-mac.yml
+# and app-update.yml; Underune's updater reads them from GitHub Releases. Upload the
+# setup, its .blockmap and the latest*.yml file to each release. Builds never publish by themselves.
+publish:
+  provider: github
+  owner: crumbsssssss
+  repo: underune
+  releaseType: release
 
 win:
   target:
@@ -55,9 +75,48 @@ nsis:
   uninstallerSidebar: build/installerSidebar.bmp
   installerHeader: build/installerHeader.bmp
   runAfterFinish: true
-  # Keep the user's instances, mods and settings when Underune is uninstalled.
+  # Underune's own uninstall page (build/installer.nsh) asks "Are you sure?" and deletes the
+  # user's Underune files when its box is ticked (the default); never during an update.
   deleteAppDataOnUninstall: false
   # Removes the unused updater copy of the installer (see the file for details).
   include: build/installer.nsh
   artifactName: Underune-Setup-${version}.${ext}
+
+mac:
+  target:
+    - target: dmg
+      arch: [x64, arm64]
+    - target: zip
+      arch: [x64, arm64]
+  icon: build/icon.png
+  category: public.app-category.games
+  # Not code-signed or notarised yet: on first start, right-click Underune -> Open.
+  identity: null
+  hardenedRuntime: false
+  artifactName: Underune-${version}-${arch}.${ext}
+
+dmg:
+  title: Underune ${version}
+
+linux:
+  target:
+    - target: AppImage
+      arch: [x64]
+    - target: deb
+      arch: [x64]
+    - target: tar.gz
+      arch: [x64]
+  icon: build/icon.png
+  category: Game
+  executableName: underune
+  synopsis: Launcher and mod manager for Undertale and Deltarune
+  maintainer: Crumbs and 21kid
+  desktop:
+    entry:
+      StartupWMClass: Underune
+  artifactName: Underune-${version}-${arch}.${ext}
+
+deb:
+  # Electron's usual runtime libraries
+  depends: [libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0]
 # Made by Crumbs + 21kid

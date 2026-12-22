@@ -1,12 +1,12 @@
 {
-  "version": "0.1.0",
-  "releaseDate": "2026-11-28",
-  "fileName": "Underune-Setup-0.1.0.exe",
-  "sizeBytes": 114085934,
-  "sha256": "84CECDF1D1C5A3863A684D7620F5E46F2564A3E4DDD85E867F4D032367E4D917",
+  "version": "0.1.2",
+  "releaseDate": "2026-12-22",
+  "fileName": "Underune-Setup-0.1.2.exe",
+  "sizeBytes": 114941767,
+  "sha256": "BFD58BB96E31F9DBE358B9C5C96068CAC7C5BE51F0E8B756EACC45A2CADD4563",
   "platform": "Windows 10/11 (64-bit)",
   "installer": "NSIS setup, per-user by default (no administrator rights needed)",
   "installedSizeMB": 313,
   "releaseAt": "2026-11-29T16:08:41Z",
-  "downloadUrl": "https://github.com/crumbsssssss/underune/releases/download/v0.1.0/Underune-Setup-0.1.0.exe"
+  "downloadUrl": "https://github.com/crumbsssssss/underune/releases/download/v0.1.2/Underune-Setup-0.1.2.exe"
 }

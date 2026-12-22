@@ -13,7 +13,7 @@
  * deleted), and it is restored on the next start-up if Underune crashes.
  */
 import { readFileSync, rmSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { UnderuneError } from '@shared/errors';
 import type { GameId } from '@shared/games';
 import type { Logger } from '../core/logger';
@@ -30,6 +30,8 @@ export interface SwapJournal {
   instanceName: string;
   instanceSavesDir: string;
   startedAt: string;
+  /** Names of the game's processes (Underune restores saves once none is running). */
+  processNames?: string[];
 }
 
 export class SaveSwap {
@@ -55,14 +57,15 @@ export class SaveSwap {
     return join(this.localAppData, saveFolderName);
   }
 
-  async activate(p: { gameId: GameId; saveFolderName: string; instanceId: string; instanceName: string; instanceSavesDir: string }): Promise<void> {
+  /** `liveDir` is the folder the game saves to; it defaults to %LOCALAPPDATA%\<saveFolderName> (Windows). */
+  async activate(p: { gameId: GameId; saveFolderName: string; instanceId: string; instanceName: string; instanceSavesDir: string; liveDir?: string; processNames?: string[] }): Promise<void> {
     const existing = this.current();
     if (existing) {
       throw new UnderuneError('SAVE_CONFLICT', `Saves for "${existing.instanceName}" are still swapped in. Close that game first.`, {
         hint: 'If the game is already closed, restart Underune - it restores your normal saves automatically.'
       });
     }
-    const live = this.liveFolder(p.saveFolderName);
+    const live = p.liveDir ?? this.liveFolder(p.saveFolderName);
     const held = `${live}.underune-held`;
     if (await pathExists(held)) {
       throw new UnderuneError('SAVE_CONFLICT', 'A set-aside save folder from an earlier session already exists, so Underune will not swap saves.', {
@@ -79,9 +82,11 @@ export class SaveSwap {
       instanceId: p.instanceId,
       instanceName: p.instanceName,
       instanceSavesDir: p.instanceSavesDir,
-      startedAt: nowIso()
+      startedAt: nowIso(),
+      processNames: p.processNames
     };
     await this.write(journal);
+    await ensureDir(dirname(live));
     if (journal.heldExisted) await renameWithRetry(live, held);
     const instanceCopy = join(p.instanceSavesDir, p.saveFolderName);
     if (await pathExists(instanceCopy)) await copyTree(instanceCopy, live);

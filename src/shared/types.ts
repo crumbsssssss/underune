@@ -716,4 +716,46 @@ export interface PatchCreationResult {
   copiedBytes: number;
   addedBytes: number;
 }
+
+// --- app updates ------------------------------------------------------------
+
+/** Where Underune's releases are published (GitHub Releases). */
+export const UPDATE_REPO = { owner: 'crumbsssssss', repo: 'underune' } as const;
+export const DOWNLOAD_PAGE_URL = 'https://underune.pages.dev/download/';
+
+export type UpdateState =
+  | 'idle' | 'checking' | 'available' | 'not-available' | 'downloading' | 'downloaded' | 'installing' | 'error';
+
+export interface UpdateStatus {
+  state: UpdateState;
+  currentVersion: string;
+  /** The version found: a newer one, or the older one chosen for a downgrade. */
+  version: string | null;
+  /** Plain-text release notes of `version`. */
+  releaseNotes: string | null;
+  /** Download progress, 0-100 (state "downloading"). */
+  percent: number | null;
+  error: string | null;
+  /** ISO time of the last finished check. */
+  checkedAt: string | null;
+  /** True while `version` is an older version being installed on request. */
+  downgrade: boolean;
+  /** Updates can be downloaded and installed from inside the app (the Windows installer and the Linux AppImage). */
+  canInstall: boolean;
+  /** Why in-app installing is unavailable here (shown in Settings), or null. */
+  note: string | null;
+}
+
+/** One published Underune version, for the version list in Settings. */
+export interface ReleaseInfo {
+  version: string;
+  name: string;
+  publishedAt: string;
+  notes: string;
+  current: boolean;
+  newer: boolean;
+  /** This release can be installed from inside the app on this system. */
+  installable: boolean;
+  url: string;
+}
 /* Made by Crumbs + 21kid */

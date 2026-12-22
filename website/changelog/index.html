@@ -25,10 +25,55 @@
               <header class="release__head">
                 <h2>Underune %%VERSION%%</h2>
                 <span class="pill pill--purple">Latest</span>
-                <span class="pill">First release</span>
                 <time datetime="%%RELEASE_DATE%%">%%RELEASE_DATE_LONG%%</time>
               </header>
-              <p>The first public version of Underune: installer <code>%%FILE_NAME%%</code> for Windows 10/11 (64-bit), %%SIZE_MB%% MB.</p>
+              <p>Underune now keeps itself up to date. Installer <code>%%FILE_NAME%%</code> for Windows 10/11 (64-bit), %%SIZE_MB%% MB. Coming from 0.1.0 or 0.1.1? Install it over your current version: your instances, mods and settings are kept.</p>
+
+              <h3>New</h3>
+              <ul class="check-list">
+                <li><strong>Automatic updates</strong>: Underune checks GitHub Releases shortly after start-up and every 6 hours, downloads new versions in the background and installs them when it restarts. A <em>Restart to update</em> button appears in the sidebar's Activity list. Turn it off in <em>Settings &rarr; Updates</em>.</li>
+                <li><strong>Check for updates</strong> by hand in <em>Settings &rarr; Updates</em>, with release notes and download progress.</li>
+                <li><strong>Downgrading</strong>: <em>Settings &rarr; Updates &rarr; Versions</em> lists every published version. Pick an older one to go back to it if a new version causes problems. Automatic updates switch off so it doesn't update itself straight back.</li>
+              </ul>
+
+              <h3 id="known-limitations">Known limitations</h3>
+              <ul class="limit-list">
+                <li>Versions before 0.1.2 have no updater: this one update has to be installed by hand, and if you downgrade to 0.1.0 or 0.1.1, come back by downloading the newest version here.</li>
+                <li>The installer is still <strong>not code-signed</strong>: Windows SmartScreen shows "Windows protected your PC" &rarr; <em>More info</em> &rarr; <em>Run anyway</em>.</li>
+              </ul>
+
+              <h3>Quality</h3>
+              <p>142 of 142 unit and integration tests passing on Windows 11 with Electron 45.</p>
+            </article>
+
+            <article class="release card" id="v0.1.1" data-reveal>
+              <header class="release__head">
+                <h2>Underune 0.1.1</h2>
+                <time datetime="2026-11-30">30 November 2026</time>
+              </header>
+              <p>Themes, logos and a friendlier uninstaller.</p>
+
+              <h3>New</h3>
+              <ul class="check-list">
+                <li><strong>Twelve themes</strong>: Purple, Cherry Blossom, Night Blossom, Pure White, Crimson, White Purple, Ocean, Emerald, Sunset, Golden, Sky and Caramel, plus a <strong>Custom</strong> theme built from two colours you pick.</li>
+                <li>A matching <strong>logo and window icon</strong> for every theme.</li>
+                <li>A new <strong>uninstall page</strong> that asks whether to delete your Underune files or keep them for a later reinstall. Updating never deletes them.</li>
+                <li>Code support for <strong>macOS and Linux</strong>. No builds for them are published yet.</li>
+              </ul>
+
+              <h3>Fixed</h3>
+              <ul class="check-list">
+                <li>Copying an instance or the game files could get stuck.</li>
+              </ul>
+            </article>
+
+            <article class="release card" id="v0.1.0" data-reveal>
+              <header class="release__head">
+                <h2>Underune 0.1.0</h2>
+                <span class="pill">First release</span>
+                <time datetime="2026-11-28">28 November 2026</time>
+              </header>
+              <p>The first public version of Underune: installer <code>Underune-Setup-0.1.0.exe</code> for Windows 10/11 (64-bit), 108.8 MB.</p>
 
               <h3>Highlights</h3>
               <ul class="check-list">
@@ -39,11 +84,11 @@
                 <li>Safe installs: checksum-verified downloads, executable blocking, automatic backups of original files, enable/disable, load order, one-click restore.</li>
                 <li><strong>Modpacks</strong>: all-or-nothing installs, <code>.underunepack</code> import and export.</li>
                 <li><strong>Community</strong>: accounts, creator profiles, publishing with review, reports, announcements, genuine download counts.</li>
-                <li><strong>Five themes</strong>: Purple (default), Cherry Blossom, Night Blossom, Pure White, Crimson; optional custom accent.</li>
+                <li><strong>Five themes</strong> (twelve since 0.1.1): Purple (default), Cherry Blossom, Night Blossom, Pure White, Crimson; optional custom accent.</li>
                 <li>Live <strong>Activity</strong> list in the sidebar, desktop notifications and a tray option.</li>
               </ul>
 
-              <h3 id="known-limitations">Known limitations</h3>
+              <h3>Known limitations</h3>
               <ul class="limit-list">
                 <li>The installer is <strong>not code-signed</strong>: Windows SmartScreen shows "Windows protected your PC" &rarr; <em>More info</em> &rarr; <em>Run anyway</em>.</li>
                 <li><strong>Undertale instances need Steam running</strong> (Steam checks ownership), and Undertale instances with separate saves run <strong>one at a time</strong>. Deltarune instances can run together.</li>
@@ -65,9 +110,8 @@
               <p>Ideas the developers intend to work on. These are plans, not promises or dates.</p>
               <ul class="todo-list mt-m">
                 <li><strong>Code signing</strong> for the installer, so Windows stops warning.</li>
-                <li><strong>Automatic updates</strong> once releases are hosted online.</li>
                 <li><strong>Translations</strong> &mdash; the interface is English only today.</li>
-                <li><strong>macOS and Linux</strong> builds (the code is portable, but only Windows has been built and tested).</li>
+                <li>Published <strong>macOS and Linux</strong> builds (the code supports them since 0.1.1; only Windows is built and tested).</li>
                 <li>A <strong>hosted community server</strong>.</li>
                 <li>Separate Undertale saves for several instances <strong>at the same time</strong>.</li>
               </ul>

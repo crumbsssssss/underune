@@ -9,9 +9,46 @@
 import { GAME_IDS, type GameId } from './games';
 import type { ModSourceId } from './types';
 
-/** purple = Purple (default), blossom = Cherry Blossom, dark = Night Blossom, white = Pure White, crimson = Crimson (red, black, white). */
-export type ThemeId = 'purple' | 'blossom' | 'dark' | 'white' | 'crimson';
-export const THEME_IDS: readonly ThemeId[] = ['purple', 'blossom', 'dark', 'white', 'crimson'];
+/**
+ * purple = Purple (default), blossom = Cherry Blossom, dark = Night Blossom, white = Pure White,
+ * crimson = Crimson (red, black, white), white-purple = White Purple, ocean, emerald, sunset, golden, sky,
+ * caramel (#CF7724 on cream #FFEEC5), custom = the user's own main + side colour (shared/themePalette.ts).
+ * Every theme has its own logo (src/renderer/src/assets/logos/<id>.svg, generated for custom) and app icon.
+ */
+export type ThemeId =
+  | 'purple' | 'blossom' | 'dark' | 'white' | 'crimson'
+  | 'white-purple' | 'ocean' | 'emerald' | 'sunset' | 'golden' | 'sky' | 'caramel'
+  | 'custom';
+export const THEME_IDS: readonly ThemeId[] = [
+  'purple', 'blossom', 'dark', 'white', 'crimson', 'white-purple', 'ocean', 'emerald', 'sunset', 'golden', 'sky', 'caramel', 'custom'
+];
+
+export interface ThemeInfo {
+  label: string;
+  /** Light or dark surfaces (CSS: :root[data-tone]). */
+  tone: 'light' | 'dark';
+  /** Shows the cherry-blossom branch decoration (CSS: :root[data-blossoms]). */
+  blossoms: boolean;
+  /** Window colours before the UI paints, and the Windows/Linux caption-button symbols. */
+  window: { background: string; symbols: string };
+}
+
+export const THEMES: Record<ThemeId, ThemeInfo> = {
+  purple: { label: 'Purple', tone: 'dark', blossoms: false, window: { background: '#100D19', symbols: '#C4B5FD' } },
+  blossom: { label: 'Cherry Blossom', tone: 'light', blossoms: true, window: { background: '#FFF6F9', symbols: '#9D174D' } },
+  dark: { label: 'Night Blossom', tone: 'dark', blossoms: true, window: { background: '#130D11', symbols: '#F9A8D4' } },
+  white: { label: 'Pure White', tone: 'light', blossoms: true, window: { background: '#FBFAFB', symbols: '#9D174D' } },
+  crimson: { label: 'Crimson', tone: 'dark', blossoms: false, window: { background: '#0A0A0A', symbols: '#FCA5A5' } },
+  'white-purple': { label: 'White Purple', tone: 'light', blossoms: false, window: { background: '#FAF9FE', symbols: '#5B21B6' } },
+  ocean: { label: 'Ocean', tone: 'dark', blossoms: false, window: { background: '#07111F', symbols: '#7DD3FC' } },
+  emerald: { label: 'Emerald', tone: 'dark', blossoms: false, window: { background: '#06110D', symbols: '#6EE7B7' } },
+  sunset: { label: 'Sunset', tone: 'dark', blossoms: false, window: { background: '#140C08', symbols: '#FDBA74' } },
+  golden: { label: 'Golden', tone: 'dark', blossoms: false, window: { background: '#0E0C06', symbols: '#FDE68A' } },
+  sky: { label: 'Sky', tone: 'light', blossoms: false, window: { background: '#F5FAFF', symbols: '#075985' } },
+  caramel: { label: 'Caramel', tone: 'light', blossoms: false, window: { background: '#FFF8E9', symbols: '#9A5214' } },
+  // tone and window colours of "custom" are computed from the user's colours (customPalette()).
+  custom: { label: 'Custom', tone: 'dark', blossoms: false, window: { background: '#100D19', symbols: '#C4B5FD' } }
+};
 export type CloseBehavior = 'quit' | 'minimize-to-tray';
 
 export interface Settings {
@@ -24,6 +61,8 @@ export interface Settings {
     sidebarCollapsed: boolean;
     profileName: string;
     profileColor: string;
+    /** Check for new Underune versions and download them in the background. */
+    autoUpdate: boolean;
   };
   games: {
     /** Manual install paths. null = use Steam detection. */
@@ -62,6 +101,8 @@ export interface Settings {
     theme: ThemeId;
     /** Custom accent colour, or null to use the theme's own colour. */
     accent: string | null;
+    /** The Custom theme's two colours: main = accent / logo, side = surfaces. */
+    customColors: { main: string; side: string };
     animations: boolean;
     backgroundGlow: boolean;
     customArtwork: Record<GameId, string | null>;
@@ -89,7 +130,8 @@ export const DEFAULT_SETTINGS: Settings = {
     closeBehavior: 'quit',
     sidebarCollapsed: false,
     profileName: 'Player',
-    profileColor: '#8B5CF6'
+    profileColor: '#8B5CF6',
+    autoUpdate: true
   },
   games: {
     manualPaths: perGame<string | null>(null),
@@ -124,6 +166,7 @@ export const DEFAULT_SETTINGS: Settings = {
   appearance: {
     theme: 'purple',
     accent: null,
+    customColors: { main: '#CF7724', side: '#FFEEC5' },
     animations: true,
     backgroundGlow: true,
     customArtwork: perGame<string | null>(null),
@@ -206,7 +249,8 @@ export function sanitizeSettings(input: unknown): Settings {
       closeBehavior: oneOf(g.closeBehavior, ['quit', 'minimize-to-tray'] as const, d.general.closeBehavior),
       sidebarCollapsed: bool(g.sidebarCollapsed, d.general.sidebarCollapsed),
       profileName: str(g.profileName, d.general.profileName, 40).trim() || d.general.profileName,
-      profileColor: color(g.profileColor, d.general.profileColor)
+      profileColor: color(g.profileColor, d.general.profileColor),
+      autoUpdate: bool(g.autoUpdate, d.general.autoUpdate)
     },
     games: {
       manualPaths: perGameMap(gm.manualPaths, d.games.manualPaths, (v, def) => nullableStr(v, def)),
@@ -241,6 +285,10 @@ export function sanitizeSettings(input: unknown): Settings {
     appearance: {
       theme: oneOf(a.theme, THEME_IDS, d.appearance.theme),
       accent: accent(a.accent),
+      customColors: {
+        main: color(obj(a.customColors).main, d.appearance.customColors.main),
+        side: color(obj(a.customColors).side, d.appearance.customColors.side)
+      },
       animations: bool(a.animations, d.appearance.animations),
       backgroundGlow: bool(a.backgroundGlow, d.appearance.backgroundGlow),
       customArtwork: perGameMap(a.customArtwork, d.appearance.customArtwork, (v, def) => nullableStr(v, def)),

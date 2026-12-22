@@ -1,7 +1,7 @@
 {
   "name": "underune",
   "productName": "Underune",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Underune - launcher, mod manager, modpack installer and community hub for Undertale and Deltarune.",
   "author": "Crumbs and 21kid",
   "license": "MIT",
@@ -21,11 +21,15 @@
     "test:e2e": "playwright test",
     "server:build": "node scripts/build-server.mjs",
     "server:start": "node server/dist/underune-server.mjs",
-    "dist": "electron-vite build && electron-builder --win --x64",
-    "dist:dir": "electron-vite build && electron-builder --win --x64 --dir"
+    "dist": "electron-vite build && electron-builder --win --x64 --publish never -c.electronDist=node_modules/electron/dist",
+    "dist:dir": "electron-vite build && electron-builder --win --x64 --dir --publish never -c.electronDist=node_modules/electron/dist",
+    "dist:mac": "electron-vite build && electron-builder --mac --publish never",
+    "dist:linux": "electron-vite build && electron-builder --linux --publish never",
+    "icons": "electron scripts/make-icons.cjs"
   },
   "dependencies": {
     "7z-wasm": "1.2.0",
+    "electron-updater": "6.8.11",
     "yauzl": "3.4.0",
     "yazl": "3.3.1"
   },
@@ -53,5 +57,6 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true
-  }
+  },
+  "homepage": "https://underune.pages.dev"
 }

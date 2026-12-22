@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, Sunset theme: a dusk-sky badge (orange to rose to violet), the U cradles a setting sun. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FDBA74"/><stop offset="0.38" stop-color="#F97316"/><stop offset="0.72" stop-color="#E11D48"/><stop offset="1" stop-color="#4C1D95"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="40" cy="22" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.45"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.9"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="64" y1="38" x2="64" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FEF3C7"/><stop offset="1" stop-color="#FB923C"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#4C0519" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#shine)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="30.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g stroke="#FEF3C7" stroke-width="2.4" stroke-linecap="round" opacity="0.85">
+    <path d="M64 24v-6M50 29l-3-5M78 29l3-5"/>
+  </g>
+  <g filter="url(#sh)">
+    <path d="M41 34v31a23 23 0 0 0 46 0V34" fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"/>
+    <path d="M52 58a12 12 0 0 1 24 0z" fill="url(#sun)"/>
+  </g>
+  <path d="M51 61h26M55 65.5h18" stroke="#FEF3C7" stroke-width="2" stroke-linecap="round" opacity="0.9"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->

@@ -24,6 +24,7 @@ import { findSteamRoots, defaultLocatorEnv, type SteamLocatorEnv } from '../stea
 import { scanSteamLibraries, type SteamAppManifest } from '../steam/libraryScanner';
 import { findSteamArtwork } from '../steam/artwork';
 import { verifyInstallation } from './verifier';
+import { dataPath as layoutDataPath, detectLayout } from './layout';
 
 export interface InstanceStats {
   count: number;
@@ -407,8 +408,9 @@ export class GameService {
 
   async computeDataHash(gameId: GameId): Promise<string> {
     const inst = this.requireInstalled(gameId);
-    const data = join(inst.path!, GAMES[gameId].windows.dataFile);
-    if (!(await pathExists(data))) throw new UnderuneError('GAME_FILES_MISSING', 'data.win is missing.');
+    const layout = await detectLayout(inst.path!, GAMES[gameId]);
+    const data = layout ? layoutDataPath(layout) : join(inst.path!, GAMES[gameId].windows.dataFile);
+    if (!(await pathExists(data))) throw new UnderuneError('GAME_FILES_MISSING', `${layout?.dataFile ?? 'data.win'} is missing.`);
     const hash = await hashFile(data);
     inst.version.dataSha256 = hash;
     this.saveInstallation(inst);

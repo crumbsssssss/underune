@@ -6,12 +6,15 @@
  * and start-up tasks (save-swap recovery, Steam scan).
  */
 import { app, BrowserWindow, ipcMain, Menu, nativeImage, net, Notification, protocol, safeStorage, shell, Tray } from 'electron';
+import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { toErrorInfo } from '@shared/errors';
 import { IPC_EVENT_CHANNEL, IPC_INVOKE_CHANNEL } from '@shared/ipc';
-import type { ThemeId } from '@shared/settings';
+import { THEMES, type Settings, type ThemeId } from '@shared/settings';
+import { customPalette } from '@shared/themePalette';
 import { createServices, type Services } from './services';
+import { createElectronEngine } from './updates/electronEngine';
 import { createHandlers, isSafeExternalUrl, type Handlers } from './ipc/handlers';
 
 protocol.registerSchemesAsPrivileged([
@@ -25,22 +28,50 @@ let tray: Tray | null = null;
 let services: Services | null = null;
 let quitting = false;
 
-const iconPath = (): string => join(app.isPackaged ? process.resourcesPath : join(__dirname, '../../build'), 'icon.png');
+const isMac = process.platform === 'darwin';
+let currentTheme: ThemeId = 'purple';
+
+/**
+ * Each theme has its own logo (src/renderer/src/assets/logos). The icons are
+ * pre-rendered to build/theme-icons/<theme>.png by scripts/make-icons.cjs and
+ * shipped as extra resources, so the window / taskbar / Dock / tray icon can
+ * follow the theme at run time.
+ */
+const iconPath = (theme: ThemeId = currentTheme): string => {
+  if (theme === 'custom' && services) {
+    // Rendered by the UI from the user's two colours (see 'app.setCustomIcon').
+    const custom = join(services.paths.root, 'custom-icon.png');
+    if (existsSync(custom)) return custom;
+  }
+  const id = theme === 'custom' ? 'purple' : theme;
+  return join(app.isPackaged ? process.resourcesPath : join(__dirname, '../../build'), 'theme-icons', `${id}.png`);
+};
+
+function trayImage(theme: ThemeId): Electron.NativeImage {
+  const size = isMac ? 18 : process.platform === 'linux' ? 22 : 16;
+  return nativeImage.createFromPath(iconPath(theme)).resize({ width: size, height: size, quality: 'best' });
+}
+
+/** Switches every app icon Underune controls to the theme's logo. */
+function applyThemeIcon(theme: ThemeId): void {
+  currentTheme = theme;
+  const image = nativeImage.createFromPath(iconPath(theme));
+  if (image.isEmpty()) return;
+  if (isMac) app.dock?.setIcon(image);
+  else if (mainWindow && !mainWindow.isDestroyed()) mainWindow.setIcon(image);
+  tray?.setImage(trayImage(theme));
+}
 
 /** Window colours for a theme: the background shown before the UI paints, and the caption-button symbols. */
-function windowColors(theme: ThemeId): { background: string; symbols: string } {
-  switch (theme) {
-    case 'blossom': return { background: '#FFF6F9', symbols: '#9D174D' };
-    case 'white': return { background: '#FBFAFB', symbols: '#9D174D' };
-    case 'dark': return { background: '#130D11', symbols: '#F9A8D4' };
-    case 'crimson': return { background: '#0A0A0A', symbols: '#FCA5A5' };
-    default: return { background: '#100D19', symbols: '#C4B5FD' };
-  }
+function windowColors(appearance: Settings['appearance']): { background: string; symbols: string } {
+  if (appearance.theme === 'custom') return customPalette(appearance.customColors.main, appearance.customColors.side).window;
+  return (THEMES[appearance.theme] ?? THEMES.purple).window;
 }
 
 function createWindow(): void {
   const s = services!;
-  const colors = windowColors(s.settings.get().appearance.theme);
+  const theme = s.settings.get().appearance.theme;
+  const colors = windowColors(s.settings.get().appearance);
   mainWindow = new BrowserWindow({
     width: 1400,
     height: 880,
@@ -49,9 +80,12 @@ function createWindow(): void {
     show: false,
     title: 'Underune',
     backgroundColor: colors.background,
-    icon: iconPath(),
-    titleBarStyle: 'hidden',
-    titleBarOverlay: { color: '#00000000', symbolColor: colors.symbols, height: 40 },
+    icon: iconPath(theme),
+    // Windows / Linux: our own title bar with the system caption buttons drawn on top.
+    // macOS: the standard traffic lights, inset into the sidebar.
+    ...(isMac
+      ? { titleBarStyle: 'hiddenInset' as const, trafficLightPosition: { x: 16, y: 16 } }
+      : { titleBarStyle: 'hidden' as const, titleBarOverlay: { color: '#00000000', symbolColor: colors.symbols, height: 40 } }),
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
       sandbox: true,
@@ -94,7 +128,7 @@ function createWindow(): void {
 
 function ensureTray(): void {
   if (tray) return;
-  tray = new Tray(nativeImage.createFromPath(iconPath()).resize({ width: 16, height: 16 }));
+  tray = new Tray(trayImage(currentTheme));
   tray.setToolTip('Underune');
   tray.setContextMenu(
     Menu.buildFromTemplate([
@@ -107,6 +141,9 @@ function ensureTray(): void {
 }
 
 function showWindow(): void {
+  // Opening Underune again while it is still starting: the window is created
+  // (and shown) as soon as start-up finishes, so there is nothing to do yet.
+  if (!services) return;
   if (!mainWindow) createWindow();
   mainWindow?.show();
   if (mainWindow?.isMinimized()) mainWindow.restore();
@@ -156,12 +193,15 @@ function registerArtworkProtocol(): void {
 
 const gotLock = app.requestSingleInstanceLock();
 if (!gotLock) {
-  app.quit();
+  // Another Underune is already open (it brings its window to the front).
+  // Exit at once: app.quit() before "ready" could leave this copy hanging in
+  // the background, which then blocks installing or uninstalling Underune.
+  app.exit(0);
 } else {
   app.on('second-instance', () => showWindow());
 
   app.whenReady().then(async () => {
-    app.setAppUserModelId('com.underune.launcher');
+    if (process.platform === 'win32') app.setAppUserModelId('com.underune.launcher');
     services = createServices({
       dataDir: app.getPath('userData'),
       appVersion: app.getVersion(),
@@ -178,7 +218,7 @@ if (!gotLock) {
     });
     const s = services;
     registerArtworkProtocol();
-    registerIpc(createHandlers(s, () => mainWindow));
+    registerIpc(createHandlers(s, () => mainWindow, { onCustomIcon: () => { if (currentTheme === 'custom') applyThemeIcon('custom'); } }));
 
     // Forward service events to the UI.
     s.events.subscribe((event, payload) => {
@@ -196,13 +236,24 @@ if (!gotLock) {
     s.settings.onChange(applyStartup);
     // Keep the window background and caption buttons in step with the theme.
     s.settings.onChange((next, prev) => {
-      if (next.appearance.theme === prev.appearance.theme || !mainWindow || mainWindow.isDestroyed()) return;
-      const c = windowColors(next.appearance.theme);
+      const same = next.appearance.theme === prev.appearance.theme &&
+        (next.appearance.theme !== 'custom' || JSON.stringify(next.appearance.customColors) === JSON.stringify(prev.appearance.customColors));
+      if (same || !mainWindow || mainWindow.isDestroyed()) return;
+      const c = windowColors(next.appearance);
       mainWindow.setBackgroundColor(c.background);
-      mainWindow.setTitleBarOverlay({ color: '#00000000', symbolColor: c.symbols, height: 40 });
+      if (!isMac) mainWindow.setTitleBarOverlay({ color: '#00000000', symbolColor: c.symbols, height: 40 });
+    });
+    // ...and the app icon (window, taskbar, Dock, tray) in step with the theme's logo.
+    s.settings.onChange((next, prev) => {
+      if (next.appearance.theme !== prev.appearance.theme) applyThemeIcon(next.appearance.theme);
     });
 
     createWindow();
+    applyThemeIcon(s.settings.get().appearance.theme);
+
+    // App updates from GitHub Releases (checked shortly after start-up, then every 6 hours).
+    s.updates.attach(createElectronEngine(s.log.child('updater'), () => { quitting = true; }));
+    s.updates.start();
 
     await s.launcher.recoverSaveSwap().catch((err) => s.log.error('Save swap recovery failed', { error: String(err) }));
     await s.mods.cleanupTemp().catch(() => undefined);
@@ -216,6 +267,10 @@ if (!gotLock) {
     quitting = true;
     const warning = services?.launcher.shutdownWarning();
     if (warning) services?.log.warn(warning);
+  });
+  // macOS: clicking the Dock icon re-opens the window.
+  app.on('activate', () => {
+    if (services) showWindow();
   });
   app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();

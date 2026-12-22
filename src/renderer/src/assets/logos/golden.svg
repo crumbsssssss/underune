@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, Golden theme: a black badge with a gold rim, a polished gold U and a crown-cut gem. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2A2210"/><stop offset="0.55" stop-color="#14110A"/><stop offset="1" stop-color="#070604"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="30" y1="20" x2="98" y2="108" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FEF3C7"/><stop offset="0.3" stop-color="#FACC15"/><stop offset="0.6" stop-color="#CA8A04"/><stop offset="0.8" stop-color="#FDE68A"/><stop offset="1" stop-color="#A16207"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="64" cy="58" r="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#EAB308" stop-opacity="0.22"/><stop offset="1" stop-color="#EAB308" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.4" flood-color="#000000" flood-opacity="0.6"/></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#halo)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="30.5" fill="none" stroke="url(#gold)" stroke-width="3"/>
+  <rect x="16" y="16" width="96" height="96" rx="25" fill="none" stroke="#CA8A04" stroke-width="0.8" opacity="0.45"/>
+  <g filter="url(#sh)">
+    <path d="M41 36v29a23 23 0 0 0 46 0V36" fill="none" stroke="url(#gold)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M54 46l5 5 5-9 5 9 5-5-2 13H56z" fill="url(#gold)"/>
+  </g>
+  <path d="M56 59h16" stroke="#713F12" stroke-width="1.4"/>
+  <path d="M96 20l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#FDE68A"/>
+  <circle cx="28" cy="100" r="1.8" fill="#FDE68A" opacity="0.8"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->

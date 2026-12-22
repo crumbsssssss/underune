@@ -31,6 +31,7 @@ import { SecretStore, plainCipher, type Cipher } from './community/secrets';
 import { CommunityService } from './community/communityService';
 import { UnderuneProvider } from './sources/underune';
 import { ModpackService } from './modpacks/modpackService';
+import { UpdateService } from './updates/updateService';
 
 export interface ServicesOptions {
   dataDir: string;
@@ -63,6 +64,7 @@ export interface Services {
   secrets: SecretStore;
   community: CommunityService;
   modpacks: ModpackService;
+  updates: UpdateService;
   appVersion: string;
   userAgent: string;
 }
@@ -113,6 +115,7 @@ export function createServices(opts: ServicesOptions): Services {
     return h ? [h] : [];
   };
   const modpacks = new ModpackService(db, paths, instances, mods, backups, community, settings, events, log.child('modpacks'), notifications, tasks);
+  const updates = new UpdateService(opts.appVersion, settings, http, events, notifications, log.child('updates'));
 
   if (db.recoveredFromCorruption) {
     notifications.add('warning', 'Database repaired', `Underune's database was damaged and has been recreated. The damaged copy was kept at ${db.recoveredFromCorruption}.`);
@@ -129,7 +132,7 @@ export function createServices(opts: ServicesOptions): Services {
 
   return {
     paths, logSink, log, db, events, notifications, tasks, settings, games, instances, launcher, saveSwap, http, downloads, sources, mods, backups, images,
-    secrets, community, modpacks, appVersion: opts.appVersion, userAgent
+    secrets, community, modpacks, updates, appVersion: opts.appVersion, userAgent
   };
 }
 /* Made by Crumbs + 21kid */

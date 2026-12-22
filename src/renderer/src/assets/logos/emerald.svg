@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, Emerald theme: a forest badge, a mint U holding an emerald-cut gem, and a leaf. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#14532D"/><stop offset="0.55" stop-color="#0B2A1D"/><stop offset="1" stop-color="#04110B"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6EE7B7" stop-opacity="0.95"/><stop offset="1" stop-color="#047857" stop-opacity="0.35"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="64" y1="30" x2="64" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#D1FAE5"/><stop offset="1" stop-color="#10B981"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="56" y1="38" x2="72" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A7F3D0"/><stop offset="1" stop-color="#047857"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="64" cy="56" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#10B981" stop-opacity="0.35"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#halo)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="30.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g filter="url(#glow)">
+    <path d="M41 34v31a23 23 0 0 0 46 0V34" fill="none" stroke="url(#glyph)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M59 37h10l5 6v14l-5 6H59l-5-6V43z" fill="url(#gem)"/>
+  </g>
+  <path d="M59 37h10l5 6H54z" fill="#FFFFFF" opacity="0.5"/>
+  <path d="M59 43h10v14H59z" fill="#FFFFFF" opacity="0.12"/>
+  <path d="M92 32c2-9 9-13 15-13-1 7-5 14-15 13z" fill="#34D399"/>
+  <path d="M92 32c4-4 8-7 12-10" stroke="#064E3B" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->

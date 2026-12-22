@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, White Purple theme: a white porcelain badge with a violet U and an amethyst gem. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1ECFF"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C4B5FD"/><stop offset="1" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="glyph" x1="41" y1="30" x2="87" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A78BFA"/><stop offset="1" stop-color="#5B21B6"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="54" y1="38" x2="74" y2="63" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#DDD6FE"/><stop offset="1" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#5B21B6" flood-opacity="0.22"/></filter>
+  </defs>
+  <g filter="url(#lift)">
+    <rect x="9" y="9" width="110" height="110" rx="31" fill="url(#bg)" stroke="url(#rim)" stroke-width="2.5"/>
+  </g>
+  <rect x="17" y="17" width="94" height="94" rx="24" fill="none" stroke="#C4B5FD" stroke-width="1" opacity="0.7"/>
+  <path d="M41 34v31a23 23 0 0 0 46 0V34" fill="none" stroke="url(#glyph)" stroke-width="13" stroke-linecap="round"/>
+  <path d="M64 38l9.5 12.5L64 63l-9.5-12.5z" fill="url(#gem)"/>
+  <path d="M64 38l9.5 12.5h-19z" fill="#FFFFFF" opacity="0.55"/>
+  <path d="M96 20l1.6 4.2 4.2 1.6-4.2 1.6-1.6 4.2-1.6-4.2-4.2-1.6 4.2-1.6z" fill="#8B5CF6"/>
+  <circle cx="28" cy="100" r="2" fill="#A78BFA"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->

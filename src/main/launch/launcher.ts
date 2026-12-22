@@ -10,14 +10,19 @@
  *  - No chapter: DELTARUNE.exe from the game folder (opens chapter select).
  *
  * Separate saves:
- *  - Deltarune: LOCALAPPDATA is pointed at the instance's saves folder for
- *    the game process only. Several Deltarune instances can run at once.
- *  - Undertale: the SaveSwap moves saves in/out (one swapped game at a time).
+ *  - Deltarune on Windows: LOCALAPPDATA is pointed at the instance's saves
+ *    folder for the game process only. Several Deltarune instances can run at once.
+ *  - Undertale, and every game on macOS / Linux: the SaveSwap moves saves
+ *    in/out (one swapped game at a time).
+ *
+ * macOS / Linux (see games/layout.ts and launch/compat.ts): the native build
+ * runs directly; the Windows build (what Steam installs for Proton) runs
+ * through Steam's Proton in the game's own prefix, or through Wine.
  */
 import { spawn, type ChildProcess, type SpawnOptions } from 'node:child_process';
-import { join } from 'node:path';
-import { writeFile } from 'node:fs/promises';
-import { DELTARUNE_CHAPTER_ARGS, GAMES, chapterFolderName, isGameId, steamRunUri, type GameId } from '@shared/games';
+import { basename, dirname, join } from 'node:path';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { DELTARUNE_CHAPTER_ARGS, GAMES, chapterArgs, chapterFolderName, isGameId, steamRunUri, type GameId } from '@shared/games';
 import { UnderuneError } from '@shared/errors';
 import type { LaunchRequest, RecentLaunch, RunningProcess, SaveMode } from '@shared/types';
 import type { Database } from '../db/database';
@@ -28,6 +33,8 @@ import type { SettingsService } from '../settings/settingsService';
 import type { GameService } from '../games/gameService';
 import type { InstanceManager } from '../instances/instanceManager';
 import { isFile, newId, nowIso } from '../core/fsx';
+import { chapterDataFile, detectLayout, nativeLayoutKind, type LayoutKind } from '../games/layout';
+import { compatDataDir, findCompatRunner, liveSaveDir as liveSaveDirFor, type CompatRunner } from './compat';
 import type { ProcessProbe } from './processes';
 import type { SaveSwap } from './saveSwap';
 
@@ -46,6 +53,12 @@ export interface LaunchPlan {
   args: string[];
   cwd: string;
   env: Record<string, string>;
+  /** Process names to look for (the game itself, also when started through Proton / Wine). */
+  processNames: string[];
+  /** Folder the game writes its saves to (used by the save swap). */
+  liveSaveDir: string;
+  /** How the game is run: natively, or the Windows build through Proton / Wine. */
+  via: 'native' | 'proton' | 'wine';
 }
 
 export class Launcher {
@@ -64,7 +77,8 @@ export class Launcher {
     private readonly probe: ProcessProbe,
     private readonly openExternal: (url: string) => Promise<void>,
     private readonly spawnFn: SpawnFn = spawn,
-    private readonly baseEnv: NodeJS.ProcessEnv = process.env
+    private readonly baseEnv: NodeJS.ProcessEnv = process.env,
+    private readonly platform: NodeJS.Platform = process.platform
   ) {
     instances.isRunning = (id) => this.isInstanceRunning(id);
   }
@@ -100,7 +114,7 @@ export class Launcher {
   }
 
   /** Works out exactly what would be executed. Exposed for tests and diagnostics. */
-  async plan(req: LaunchRequest): Promise<{ plan: LaunchPlan; instanceName: string; saveMode: SaveMode; chapter: number | null; usesSwap: boolean; dir: string }> {
+  async plan(req: LaunchRequest): Promise<{ plan: LaunchPlan; instanceName: string; saveMode: SaveMode; chapter: number | null; usesSwap: boolean; dir: string; gameFolder: string }> {
     if (!isGameId(req.gameId)) throw new UnderuneError('INVALID_INPUT', 'Unknown game.');
     const def = GAMES[req.gameId];
     const installation = this.games.requireInstalled(req.gameId);
@@ -124,65 +138,139 @@ export class Launcher {
       defaultChapter = inst.selectedChapter;
     }
 
-    const executable = join(dir, def.windows.executable);
-    if (!(await isFile(executable))) {
-      throw new UnderuneError('GAME_FILES_MISSING', `${def.windows.executable} is missing from ${dir}.`, { hint: 'Verify the installation or recreate the instance.' });
+    const layout = await detectLayout(dir, def, this.platform);
+    if (!layout || !(await isFile(layout.executable))) {
+      const what = layout ? basename(layout.executable) : `${def.windows.executable} (or the macOS / Linux build of the game)`;
+      throw new UnderuneError('GAME_FILES_MISSING', `${what} is missing from ${dir}.`, { hint: 'Verify the installation or recreate the instance.' });
     }
 
     const chapter = def.hasChapters ? (req.chapter === undefined ? defaultChapter : req.chapter) : null;
-    let args: string[] = [];
-    let cwd = dir;
+    let gameArgs: string[] = [];
+    // Windows / Linux builds start in the game folder; the macOS runner in its Resources folder.
+    let cwd = layout.kind === 'mac' ? layout.dataDir : dir;
     if (chapter !== null && chapter !== undefined) {
       const known = installation.chapters.find((c) => c.number === chapter);
-      const chapterDir = join(dir, chapterFolderName(chapter));
-      if (!known || !known.available || !(await isFile(join(chapterDir, 'data.win')))) {
+      const chapterDir = join(layout.dataDir, known?.folder ?? chapterFolderName(chapter));
+      const dataName = known?.available ? await chapterDataFile(chapterDir) : null;
+      if (!known || !known.available || !dataName) {
         throw new UnderuneError('CHAPTER_UNAVAILABLE', 'This chapter is not available through your installed Deltarune version.', {
           hint: known?.reason ?? `No chapter ${chapter} data was found in ${dir}.`
         });
       }
       cwd = chapterDir;
-      args = [...DELTARUNE_CHAPTER_ARGS];
+      gameArgs = layout.kind === 'windows' ? [...DELTARUNE_CHAPTER_ARGS] : chapterArgs(dataName);
     }
 
     const env: Record<string, string> = {};
     for (const [k, v] of Object.entries(this.baseEnv)) if (typeof v === 'string') env[k] = v;
-    const usesSwap = saveMode === 'isolated' && req.instanceId !== 'vanilla' && def.saveIsolation === 'swap';
-    if (saveMode === 'isolated' && req.instanceId !== 'vanilla' && def.saveIsolation === 'environment' && savesPath) {
+
+    // --- how to run it on this computer -------------------------------------
+    let executable = layout.executable;
+    let args = gameArgs;
+    let via: LaunchPlan['via'] = 'native';
+    let runner: CompatRunner | null = null;
+    let compatData: string | null = null;
+    if (layout.kind !== nativeLayoutKind(this.platform)) {
+      if (layout.kind !== 'windows') {
+        throw new UnderuneError('INCOMPATIBLE', `This copy of ${def.title} is the ${layout.kind === 'mac' ? 'macOS' : 'Linux'} version, which cannot run on this computer.`, {
+          hint: 'Install the game through Steam on this computer, or select a folder with the matching version.'
+        });
+      }
+      const steamRoot = this.games.getSteamRoot();
+      runner = findCompatRunner({ platform: this.platform, steamRoot, libraries: (this.games.lastScan()?.libraries ?? []).map((l) => l.path), env: this.baseEnv });
+      if (!runner) {
+        throw new UnderuneError('MISSING_DEPENDENCY', `This is the Windows version of ${def.title}, and ${this.platform === 'linux' ? 'neither Proton nor Wine' : 'Wine'} was found to run it.`, {
+          hint: this.platform === 'linux'
+            ? 'Install Proton in Steam (Library > Tools, or start the game once with Proton), or install Wine, then try again.'
+            : 'Install the macOS version of the game through Steam, or install Wine (for example with Homebrew), then try again.'
+        });
+      }
+      executable = runner.program;
+      if (runner.kind === 'proton') {
+        const library = installation.steamLibrary ?? steamRoot;
+        if (!library || !steamRoot) throw new UnderuneError('MISSING_DEPENDENCY', 'Proton needs Steam, but the Steam folder was not found.', { hint: 'Scan for games again in Settings > Games.' });
+        compatData = compatDataDir(library, def.steamAppId);
+        await mkdir(compatData, { recursive: true });
+        env.STEAM_COMPAT_DATA_PATH = compatData;
+        env.STEAM_COMPAT_CLIENT_INSTALL_PATH = steamRoot;
+        env.SteamAppId = String(def.steamAppId);
+        env.SteamGameId = String(def.steamAppId);
+        args = ['run', layout.executable, ...gameArgs];
+        via = 'proton';
+      } else {
+        args = [layout.executable, ...gameArgs];
+        via = 'wine';
+      }
+    }
+
+    // Deltarune's Windows build reads LOCALAPPDATA from the environment (verified on Windows);
+    // everywhere else separate saves use the save swap.
+    const isolation = this.saveIsolationFor(req.gameId, layout.kind);
+    const usesSwap = saveMode === 'isolated' && req.instanceId !== 'vanilla' && isolation === 'swap';
+    if (saveMode === 'isolated' && req.instanceId !== 'vanilla' && isolation === 'environment' && savesPath) {
       env.LOCALAPPDATA = savesPath;
     }
-    return { plan: { executable, args, cwd, env }, instanceName, saveMode, chapter: chapter ?? null, usesSwap, dir };
+    const liveSaveDir = this.platform === 'win32' && layout.kind === 'windows'
+      ? this.saveSwap.liveFolder(def.saveFolderName)
+      : liveSaveDirFor({ def, layout: layout.kind, platform: this.platform, env: this.baseEnv, runner, compatData });
+    const processNames = [basename(layout.executable)];
+    return {
+      plan: { executable, args, cwd, env, processNames, liveSaveDir, via },
+      instanceName, saveMode, chapter: chapter ?? null, usesSwap, dir, gameFolder: layout.kind === 'mac' ? dirname(layout.executable) : dir
+    };
+  }
+
+  /** 'environment' only where verified (Deltarune's Windows build on Windows); otherwise the save swap. */
+  private saveIsolationFor(gameId: GameId, layout: LayoutKind): 'environment' | 'swap' {
+    const def = GAMES[gameId];
+    return def.saveIsolation === 'environment' && layout === 'windows' && this.platform === 'win32' ? 'environment' : 'swap';
+  }
+
+  private async findRunning(names: string[]): Promise<number[]> {
+    const pids: number[] = [];
+    for (const n of names) pids.push(...(await this.probe.findByImageName(n)));
+    return [...new Set(pids)];
+  }
+
+  /** Process names of an installation (for games started through Steam, or after a restart). */
+  private async processNamesFor(gameId: GameId, dir: string | null): Promise<string[]> {
+    const def = GAMES[gameId];
+    const layout = dir ? await detectLayout(dir, def, this.platform).catch(() => null) : null;
+    return [...new Set([layout ? basename(layout.executable) : def.windows.executable, def.windows.executable])];
   }
 
   async start(req: LaunchRequest): Promise<RunningProcess> {
     const def = GAMES[req.gameId];
     if (req.viaSteam) return this.startViaSteam(req);
-    const { plan, instanceName, saveMode, chapter, usesSwap, dir } = await this.plan(req);
+    const { plan, instanceName, saveMode, chapter, usesSwap, dir, gameFolder } = await this.plan(req);
 
     // --- concurrency rules -------------------------------------------------
     const sameGame = [...this.tracked.values()].filter((t) => t.info.gameId === req.gameId && t.info.state === 'running');
     if (sameGame.some((t) => t.info.instanceId === req.instanceId)) {
       throw new UnderuneError('ALREADY_RUNNING', `${instanceName} is already running.`, { hint: 'Use "Stop" first if the game window is stuck.' });
     }
-    if (def.saveIsolation === 'swap') {
-      if (this.saveSwap.current()) {
-        throw new UnderuneError('SAVE_CONFLICT', 'An Undertale instance with separate saves is running, and its saves are in the shared save folder right now.', {
-          hint: 'Close that game first. Undertale always uses one save folder, so only one copy can use it at a time.'
+    const swapJournal = this.saveSwap.current();
+    if (swapJournal && (usesSwap || GAMES[swapJournal.gameId].saveFolderName === def.saveFolderName)) {
+      throw new UnderuneError('SAVE_CONFLICT', `An instance with separate saves ("${swapJournal.instanceName}") is running, and its saves are in the normal save folder right now.`, {
+        hint: `Close that game first. ${def.title} uses one save folder here, so only one copy can use it at a time.`
+      });
+    }
+    if (usesSwap) {
+      const others = await this.findRunning(plan.processNames);
+      if (others.length > 0) {
+        throw new UnderuneError('SAVE_CONFLICT', `Close every running copy of ${def.title} before starting an instance with separate saves.`, {
+          hint: `${def.title} keeps all saves in one folder here; Underune swaps this instance's saves in only while no other copy is running.`
         });
-      }
-      if (usesSwap) {
-        const others = await this.probe.findByImageName(def.windows.executable);
-        if (others.length > 0) {
-          throw new UnderuneError('SAVE_CONFLICT', 'Close every running copy of Undertale before starting an instance with separate saves.', {
-            hint: 'Undertale keeps all saves in one folder; Underune swaps this instance\'s saves in only while no other copy is running.'
-          });
-        }
       }
     }
 
     // --- Steam ownership check for Undertale instances -----------------------
     if (def.needsSteamAppIdFile && req.instanceId !== 'vanilla') {
-      const appIdFile = join(dir, 'steam_appid.txt');
-      if (!(await isFile(appIdFile))) await writeFile(appIdFile, String(def.steamAppId), 'ascii');
+      // Steam reads steam_appid.txt from the working folder or the program's folder.
+      for (const folder of new Set([dir, gameFolder])) {
+        const appIdFile = join(folder, 'steam_appid.txt');
+        if (!(await isFile(appIdFile))) await writeFile(appIdFile, String(def.steamAppId), 'ascii');
+      }
       if (!(await this.probe.isSteamRunning())) {
         throw new UnderuneError('STEAM_NOT_RUNNING', 'Start Steam first, then launch this instance again.', {
           hint: 'Undertale asks Steam to confirm you own the game when it starts.'
@@ -192,12 +280,13 @@ export class Launcher {
 
     if (usesSwap) {
       const inst = this.instances.get(req.instanceId);
-      await this.saveSwap.activate({ gameId: req.gameId, saveFolderName: def.saveFolderName, instanceId: inst.id, instanceName: inst.name, instanceSavesDir: inst.savesPath });
+      await this.saveSwap.activate({ gameId: req.gameId, saveFolderName: def.saveFolderName, instanceId: inst.id, instanceName: inst.name, instanceSavesDir: inst.savesPath, liveDir: plan.liveSaveDir, processNames: plan.processNames });
     }
 
     let child: ChildProcess;
     try {
-      child = this.spawnFn(plan.executable, plan.args, { cwd: plan.cwd, env: plan.env, stdio: 'ignore', windowsHide: false, detached: false });
+      // On Linux / macOS the game gets its own process group, so "Stop" also ends Proton / Wine helpers.
+      child = this.spawnFn(plan.executable, plan.args, { cwd: plan.cwd, env: plan.env, stdio: 'ignore', windowsHide: false, detached: this.platform !== 'win32' });
     } catch (err) {
       if (usesSwap) await this.saveSwap.restore();
       throw new UnderuneError('INTERNAL', `The game could not be started: ${(err as Error).message}`);
@@ -232,7 +321,7 @@ export class Launcher {
     });
     child.once('exit', (code) => void this.finish(runId, code ?? 0));
 
-    this.log.info('Game launched', { game: req.gameId, instance: instanceName, chapter, pid: child.pid, args: plan.args, cwd: plan.cwd, saveMode, usesSwap });
+    this.log.info('Game launched', { game: req.gameId, instance: instanceName, chapter, pid: child.pid, via: plan.via, program: plan.executable, args: plan.args, cwd: plan.cwd, saveMode, usesSwap });
     this.emit();
     return { ...info };
   }
@@ -242,7 +331,8 @@ export class Launcher {
       throw new UnderuneError('INVALID_INPUT', 'Only the original (Vanilla) game can be started through Steam.', { hint: 'Instances are started directly by Underune.' });
     }
     const def = GAMES[req.gameId];
-    this.games.requireInstalled(req.gameId);
+    const installation = this.games.requireInstalled(req.gameId);
+    const processNames = await this.processNamesFor(req.gameId, installation.path);
     if ([...this.tracked.values()].some((t) => t.info.gameId === req.gameId && t.info.instanceId === 'vanilla' && t.info.state === 'running')) {
       throw new UnderuneError('ALREADY_RUNNING', `${def.title} is already running.`);
     }
@@ -261,7 +351,7 @@ export class Launcher {
     let checks = 0;
     tracked.poll = setInterval(async () => {
       checks++;
-      const pids = await this.probe.findByImageName(def.windows.executable);
+      const pids = await this.findRunning(processNames);
       if (pids.length > 0) {
         seen = true;
         if (info.pid === null) {
@@ -321,9 +411,9 @@ export class Launcher {
   async recoverSaveSwap(): Promise<void> {
     const journal = this.saveSwap.current();
     if (!journal) return;
-    const exe = GAMES[journal.gameId].windows.executable;
+    const names = journal.processNames?.length ? journal.processNames : [GAMES[journal.gameId].windows.executable];
     const tryRestore = async (): Promise<boolean> => {
-      if ((await this.probe.findByImageName(exe)).length > 0) return false;
+      if ((await this.findRunning(names)).length > 0) return false;
       await this.saveSwap.restore();
       this.notifications.add('info', 'Normal saves restored', `Your normal ${GAMES[journal.gameId].title} saves were put back after the "${journal.instanceName}" session.`);
       return true;

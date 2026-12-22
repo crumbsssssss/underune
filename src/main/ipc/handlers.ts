@@ -31,7 +31,14 @@ export function isSafeExternalUrl(url: string): boolean {
   }
 }
 
-export function createHandlers(s: Services, getWindow: () => BrowserWindow | null): Handlers {
+export interface HandlerHooks {
+  /** Called after the Custom theme's icon was saved (the main process re-applies the app icon). */
+  onCustomIcon?: () => void;
+}
+
+const PNG_SIGNATURE = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+
+export function createHandlers(s: Services, getWindow: () => BrowserWindow | null, hooks: HandlerHooks = {}): Handlers {
   const openDialog = async (options: Electron.OpenDialogOptions): Promise<string[]> => {
     const win = getWindow();
     const r = win ? await dialog.showOpenDialog(win, options) : await dialog.showOpenDialog(options);
@@ -50,6 +57,22 @@ export function createHandlers(s: Services, getWindow: () => BrowserWindow | nul
 
   return {
     // --- application -----------------------------------------------------
+    'app.setCustomIcon': async (pngDataUrl) => {
+      const prefix = 'data:image/png;base64,';
+      if (typeof pngDataUrl !== 'string' || !pngDataUrl.startsWith(prefix) || pngDataUrl.length > 3_000_000) {
+        throw new UnderuneError('INVALID_INPUT', 'Invalid icon image.');
+      }
+      const png = Buffer.from(pngDataUrl.slice(prefix.length), 'base64');
+      if (!png.subarray(0, 8).equals(PNG_SIGNATURE)) throw new UnderuneError('INVALID_INPUT', 'Invalid icon image.');
+      await writeFile(join(s.paths.root, 'custom-icon.png'), png);
+      hooks.onCustomIcon?.();
+    },
+    'updates.status': () => s.updates.status(),
+    'updates.check': () => s.updates.check(true),
+    'updates.download': () => s.updates.download(),
+    'updates.install': () => s.updates.install(),
+    'updates.releases': () => s.updates.releases(),
+    'updates.installVersion': (version) => s.updates.installVersion(String(version)),
     'app.getInfo': () => ({
       name: 'Underune',
       version: s.appVersion,
@@ -114,7 +137,7 @@ export function createHandlers(s: Services, getWindow: () => BrowserWindow | nul
     },
     'settings.chooseDirectory': async (title) => (await openDialog({ title: String(title), properties: ['openDirectory', 'createDirectory'] }))[0] ?? null,
     'settings.chooseFile': async (title, extensions) =>
-      (await openDialog({ title: String(title), properties: ['openFile'], filters: [{ name: 'Files', extensions: (extensions ?? []).map(String) }] }))[0] ?? null,
+      (await openDialog({ title: String(title), properties: ['openFile'], ...((extensions ?? []).length ? { filters: [{ name: 'Files', extensions: (extensions ?? []).map(String) }] } : {}) }))[0] ?? null,
 
     // --- games -----------------------------------------------------------
     'games.list': () => s.games.list(),
@@ -293,7 +316,7 @@ export function createHandlers(s: Services, getWindow: () => BrowserWindow | nul
           ? [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp'] }]
           : kind === 'modpack'
             ? [{ name: 'Underune modpack', extensions: ['underunepack', 'zip'] }]
-            : [{ name: 'Mod files', extensions: ['zip', '7z', 'rar', 'xdelta', 'vcdiff'] }, { name: 'data.win', extensions: ['win'] }];
+            : [{ name: 'Mod files', extensions: ['zip', '7z', 'rar', 'xdelta', 'vcdiff'] }, { name: 'Game data (data.win, game.ios, game.unx)', extensions: ['win', 'ios', 'unx'] }];
       return (await openDialog({ title: 'Choose a file', properties: ['openFile'], filters }))[0] ?? null;
     },
     'publish.chooseImages': async () => openDialog({ title: 'Choose screenshots', properties: ['openFile', 'multiSelections'], filters: [{ name: 'Images', extensions: ['png', 'jpg', 'jpeg', 'webp'] }] }),

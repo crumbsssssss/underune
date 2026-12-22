@@ -174,7 +174,36 @@ export async function copyTree(
       opts.onProgress({ ...progress });
     }
   }
+  if (process.platform !== 'win32') await copyInternalLinks(src, dest, opts.filter);
   return progress;
+}
+
+/**
+ * Recreates symbolic links that point to somewhere *inside* the copied tree
+ * (macOS .app bundles use them for their frameworks: Versions/Current -> A).
+ * Links that point outside the tree are never copied or followed.
+ */
+async function copyInternalLinks(src: string, dest: string, filter?: (rel: string) => boolean): Promise<void> {
+  const srcRoot = resolve(src);
+  const visit = async (dir: string): Promise<void> => {
+    for (const e of await fs.readdir(dir, { withFileTypes: true })) {
+      const abs = join(dir, e.name);
+      if (e.isDirectory()) {
+        await visit(abs);
+        continue;
+      }
+      if (!e.isSymbolicLink()) continue;
+      const rel = toPosix(relative(srcRoot, abs));
+      if (filter && !filter(rel)) continue;
+      const target = await fs.readlink(abs);
+      if (isAbsolute(target) || !isInside(srcRoot, resolve(dirname(abs), target))) continue;
+      const out = safeJoin(dest, rel);
+      await ensureDir(dirname(out));
+      await fs.rm(out, { force: true, recursive: true });
+      await fs.symlink(target, out);
+    }
+  };
+  await visit(srcRoot);
 }
 
 export async function readJsonFile<T>(p: string): Promise<T | null> {

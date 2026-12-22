@@ -4,7 +4,7 @@
  */
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, Boxes, CircleCheck, FileUp, GitCompare, Image, Package, Pencil, Send, Upload, XCircle } from 'lucide-react';
-import { GAMES, type GameId } from '@shared/games';
+import { GAMES, dataLocation, type GameId } from '@shared/games';
 import { formatBytes, formatDate, formatRelative } from '@shared/format';
 import type { MyListing, PatchCreationResult, PublishModInput, ValidationReport } from '@shared/types';
 import { api, errorText } from '../api';
@@ -333,10 +333,13 @@ function PatchTool() {
   const [result, setResult] = useState<PatchCreationResult | null>(null);
   const quick = games
     .filter((g) => !g.locked && g.installation.path)
-    .flatMap((g) => [
-      { label: `${g.definition.title} · data.win`, path: `${g.installation.path}\\data.win` },
-      ...g.installation.chapters.filter((c) => c.available).map((c) => ({ label: `${g.definition.title} · Chapter ${c.number} data.win`, path: `${g.installation.path}\\${c.folder}\\data.win` }))
-    ]);
+    .flatMap((g) => {
+      const d = dataLocation(g.installation.path!, g.installation.executable);
+      return [
+        { label: `${g.definition.title} · ${d.file}`, path: `${d.dir}${d.sep}${d.file}` },
+        ...g.installation.chapters.filter((c) => c.available).map((c) => ({ label: `${g.definition.title} · Chapter ${c.number} ${d.file}`, path: `${d.dir}${d.sep}${c.folder}${d.sep}${d.file}` }))
+      ];
+    });
   return (
     <div className="card" style={{ maxWidth: 900 }}>
       <div className="card-head"><div className="icon-tile"><GitCompare size={16} /></div><h3>Create an xdelta patch</h3></div>

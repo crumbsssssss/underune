@@ -7,31 +7,61 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from 'lucide-react';
 import type { InstallStatus } from '@shared/types';
 import type { ThemeId } from '@shared/settings';
 import { useApp } from '../store';
-import logoUrl from '../assets/logo.svg';
-import logoBlossomUrl from '../assets/logo-blossom.svg';
-import logoCrimsonUrl from '../assets/logo-crimson.svg';
+import logoPurple from '../assets/logos/purple.svg';
+import logoBlossom from '../assets/logos/blossom.svg';
+import logoDark from '../assets/logos/dark.svg';
+import logoWhite from '../assets/logos/white.svg';
+import logoCrimson from '../assets/logos/crimson.svg';
+import logoWhitePurple from '../assets/logos/white-purple.svg';
+import logoOcean from '../assets/logos/ocean.svg';
+import logoEmerald from '../assets/logos/emerald.svg';
+import logoSunset from '../assets/logos/sunset.svg';
+import logoGolden from '../assets/logos/golden.svg';
+import logoSky from '../assets/logos/sky.svg';
+import logoCaramel from '../assets/logos/caramel.svg';
+import { customLogoSvg } from '@shared/themePalette';
 
 // ---------------------------------------------------------------- Logo
 
-/** Each theme shows the logo in its own colours (purple is the default and the app icon). */
-const LOGOS: Record<ThemeId, string> = {
-  purple: logoUrl,
-  blossom: logoBlossomUrl,
-  dark: logoBlossomUrl,
-  white: logoBlossomUrl,
-  crimson: logoCrimsonUrl
+/**
+ * Every theme has its own logo. The main process switches the window,
+ * taskbar / Dock and tray icon to the same design (build/theme-icons).
+ */
+const LOGOS: Record<Exclude<ThemeId, 'custom'>, string> = {
+  purple: logoPurple,
+  blossom: logoBlossom,
+  dark: logoDark,
+  white: logoWhite,
+  crimson: logoCrimson,
+  'white-purple': logoWhitePurple,
+  ocean: logoOcean,
+  emerald: logoEmerald,
+  sunset: logoSunset,
+  golden: logoGolden,
+  sky: logoSky,
+  caramel: logoCaramel
 };
 
+/** The logo image for a theme; the Custom theme's logo is drawn from the user's two colours. */
+export function logoFor(theme: ThemeId, colors?: { main: string; side: string }): string {
+  if (theme === 'custom') {
+    const c = colors ?? { main: '#8B5CF6', side: '#14101F' };
+    return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(customLogoSvg(c.main, c.side))}`;
+  }
+  return LOGOS[theme] ?? logoPurple;
+}
+
 /**
- * Original Underune mark: a faceted rune-stone gem with a carved "U". The
- * artwork lives in assets/logo*.svg so the app icon (scripts/make-icons.cjs)
- * and the UI always use the exact same design.
+ * Original Underune mark: a rune badge whose "U" holds a gem (or a blossom).
+ * The artwork lives in assets/logos/<theme>.svg so the app icons
+ * (scripts/make-icons.cjs) and the UI always use the exact same design.
  */
 export function Logo({ size = 34, glow = false }: { size?: number; glow?: boolean }) {
   const theme = useApp((s) => s.settings?.appearance.theme) ?? 'purple';
+  const colors = useApp((s) => s.settings?.appearance.customColors);
   return (
     <img
-      src={LOGOS[theme] ?? logoUrl}
+      src={logoFor(theme, colors)}
       width={size}
       height={size}
       alt=""

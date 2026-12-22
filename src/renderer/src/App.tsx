@@ -7,6 +7,24 @@ import { useApp, type PageId } from './store';
 import { Sidebar } from './components/Sidebar';
 import { CreditFooter, Toasts, TopBar } from './components/Chrome';
 import { Logo, Spinner } from './components/ui';
+import { THEMES } from '@shared/settings';
+import { CUSTOM_TOKEN_NAMES, customLogoSvg, customPalette } from '@shared/themePalette';
+import { api } from './api';
+
+/** Draws the Custom theme's logo into a 256 px PNG (data: URL) for the app icon. */
+function renderCustomIcon(main: string, side: string): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 256;
+      canvas.getContext('2d')!.drawImage(img, 0, 0, 256, 256);
+      resolve(canvas.toDataURL('image/png'));
+    };
+    img.onerror = () => reject(new Error('icon render failed'));
+    img.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(customLogoSvg(main, side))}`;
+  });
+}
 import { HomePage } from './pages/HomePage';
 import { GamesPage } from './pages/GamesPage';
 import { InstancesPage } from './pages/InstancesPage';
@@ -57,11 +75,33 @@ export function App() {
     if (!settings) return;
     const root = document.documentElement;
     root.dataset.theme = settings.appearance.theme;
+    root.dataset.platform = window.underune.platform;
+    const info = THEMES[settings.appearance.theme] ?? THEMES.purple;
+    root.dataset.blossoms = info.blossoms ? 'on' : 'off';
+    // Custom theme: every colour token is derived from the user's main + side colour.
+    for (const name of CUSTOM_TOKEN_NAMES) root.style.removeProperty(name);
+    root.style.removeProperty('color-scheme');
+    if (settings.appearance.theme === 'custom') {
+      const palette = customPalette(settings.appearance.customColors.main, settings.appearance.customColors.side);
+      for (const [name, value] of Object.entries(palette.tokens)) root.style.setProperty(name, value);
+      root.style.setProperty('color-scheme', palette.tone);
+      root.dataset.tone = palette.tone;
+    } else {
+      root.dataset.tone = info.tone;
+    }
     root.dataset.animations = settings.appearance.animations ? 'on' : 'off';
-    // a custom accent overrides the theme's own colour; null keeps the theme's
+    // A picked accent overrides the theme's own colour; null keeps the theme's.
+    // (--c-primary was already reset above, and set again for the Custom theme.)
     if (settings.appearance.accent) root.style.setProperty('--c-primary', settings.appearance.accent);
-    else root.style.removeProperty('--c-primary');
   }, [settings]);
+
+  // The Custom theme's logo also becomes the app icon (taskbar / Dock / tray).
+  const custom = settings?.appearance.theme === 'custom' ? settings.appearance.customColors : null;
+  useEffect(() => {
+    if (!custom) return;
+    const timer = setTimeout(() => void renderCustomIcon(custom.main, custom.side).then((png) => api('app.setCustomIcon', png)).catch(() => undefined), 300);
+    return () => clearTimeout(timer);
+  }, [custom?.main, custom?.side]);
 
   if (!ready || !settings) {
     return (

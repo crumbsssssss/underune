@@ -166,9 +166,10 @@ export function analyzeEntries(input: {
     }
     if (PATCH_EXTENSIONS.has(ext)) {
       const hint = chapterHint(entry.path);
-      let candidates = input.gameFiles.filter((p) => p.toLowerCase().endsWith('data.win'));
+      // data.win (Windows), game.ios (macOS) or game.unx (Linux): the same GameMaker data file.
+      let candidates = input.gameFiles.filter((p) => /(^|\/)(data\.win|game\.ios|game\.unx)$/i.test(p));
       if (/audiogroup/i.test(base)) candidates = input.gameFiles.filter((p) => /audiogroup\d*\.dat$/i.test(p));
-      const hinted = hint !== null ? candidates.filter((c) => c.toLowerCase().startsWith(`chapter${hint}_windows/`)) : [];
+      const hinted = hint !== null ? candidates.filter((c) => c.split('/').some((seg) => CHAPTER_FOLDER_PATTERN.test(seg) && Number(seg.match(CHAPTER_FOLDER_PATTERN)![1]) === hint)) : [];
       plan.ops.push({ kind: 'patch', entry: entry.path, size: entry.size, target: null, candidates: hinted.length ? hinted : candidates, replacesExisting: true, note: hinted.length ? `Name suggests chapter ${hint}` : null });
       plan.detectedFormat = 'xdelta patch';
       continue;
@@ -271,7 +272,7 @@ function finish(plan: DraftPlan, gameId: GameId): DraftPlan {
       plan.errors.push(`No files in this mod match ${GAMES[gameId].title}'s game files, so Underune cannot tell how to install it.`);
     }
   }
-  const replacesDataWin = (o: DraftOp) => [o.target, ...o.candidates].some((t) => !!t && t.toLowerCase().endsWith('data.win'));
+  const replacesDataWin = (o: DraftOp) => [o.target, ...o.candidates].some((t) => !!t && /(^|\/)(data\.win|game\.ios|game\.unx)$/i.test(t));
   if (plan.ops.some((o) => o.kind === 'overlay' && replacesDataWin(o))) {
     plan.warnings.push('This mod replaces a whole data.win (the main game data). It will only work with the game version it was made for.');
   }

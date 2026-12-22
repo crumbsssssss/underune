@@ -7,7 +7,7 @@
  */
 import { create } from 'zustand';
 import type { Settings } from '@shared/settings';
-import type { AppInfo, AppNotification, CommunityStatus, DownloadItem, GameState, Instance, RunningProcess, TaskProgress } from '@shared/types';
+import type { AppInfo, AppNotification, CommunityStatus, DownloadItem, GameState, Instance, RunningProcess, TaskProgress, UpdateStatus } from '@shared/types';
 import type { GameId } from '@shared/games';
 import { api, errorText, onEvent } from './api';
 
@@ -40,6 +40,7 @@ interface AppState {
   downloads: DownloadItem[];
   notifications: AppNotification[];
   community: CommunityStatus | null;
+  updates: UpdateStatus | null;
   route: Route;
   history: Route[];
   toasts: Toast[];
@@ -63,6 +64,7 @@ export const useApp = create<AppState>((set, get) => ({
   downloads: [],
   notifications: [],
   community: null,
+  updates: null,
   route: { page: 'home', params: {}, visit: 0 },
   history: [],
   toasts: [],
@@ -107,6 +109,7 @@ export async function bootstrap(): Promise<void> {
   onEvent('settings.changed', (settings) => set({ settings }));
   onEvent('downloads.changed', (downloads) => set({ downloads }));
   onEvent('community.changed', (community) => set({ community }));
+  onEvent('updates.changed', (updates) => set({ updates }));
   onEvent('notifications.added', (n) => {
     set((s) => ({ notifications: [n, ...s.notifications].slice(0, 200) }));
     const kind = n.level === 'error' ? 'error' : n.level === 'warning' ? 'warning' : n.level === 'success' ? 'success' : 'info';
@@ -131,5 +134,6 @@ export async function bootstrap(): Promise<void> {
   // Optional subsystems are loaded separately so a failure there never blocks start-up.
   api('downloads.list').then((downloads) => set({ downloads })).catch(() => undefined);
   api('community.status').then((community) => set({ community })).catch(() => undefined);
+  api('updates.status').then((updates) => set({ updates })).catch(() => undefined);
 }
 /* Made by Crumbs + 21kid */

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <!-- Underune logo, Caramel theme (#CF7724 and #FFEEC5): a glossy caramel badge, a cream U and a caramel drip. Original artwork. -->
+  <defs>
+    <linearGradient id="bg" x1="20" y1="8" x2="108" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F2B56B"/><stop offset="0.45" stop-color="#CF7724"/><stop offset="1" stop-color="#7A3F0E"/>
+    </linearGradient>
+    <radialGradient id="shine" cx="40" cy="22" r="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFEEC5" stop-opacity="0.6"/><stop offset="1" stop-color="#FFEEC5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="64" y1="8" x2="64" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFEEC5" stop-opacity="0.95"/><stop offset="1" stop-color="#FFEEC5" stop-opacity="0.15"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="64" y1="30" x2="64" y2="92" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF9EA"/><stop offset="1" stop-color="#FFEEC5"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.6" flood-color="#4A2508" flood-opacity="0.5"/></filter>
+  </defs>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#bg)"/>
+  <rect x="8" y="8" width="112" height="112" rx="32" fill="url(#shine)"/>
+  <rect x="9.5" y="9.5" width="109" height="109" rx="30.5" fill="none" stroke="url(#rim)" stroke-width="3"/>
+  <g filter="url(#sh)">
+    <path d="M41 34v31a23 23 0 0 0 46 0V34" fill="none" stroke="url(#cream)" stroke-width="14" stroke-linecap="round"/>
+    <path d="M55 40h18v8c0 3-2 4-3 2v3c0 3-3 3-3 0v-2c-1 4-4 4-4 0v-1c-1 2-4 2-4-1v1c0 2-4 2-4-1z" fill="#A85A16"/>
+  </g>
+  <path d="M57 42h14" stroke="#F2B56B" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+  <path d="M96 20l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#FFEEC5"/>
+</svg>
+<!-- Made by Crumbs + 21kid -->
